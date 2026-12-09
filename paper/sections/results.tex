@@ -35,14 +35,16 @@ $p = \cconeHthreeP$) and is reported descriptively only. All three SBR tests
 ($n = \cconeSBRn$ donors, \cconeSBRobs{} scans) were equivalent. No registered sensitivity analysis
 produced a supported result (\cconeSensSup{} of all sensitivity tests).
 
-\begin{figure}[!t]
+\begin{figure*}[!t]
 \centering
-\includegraphics[width=\columnwidth]{fig3_forest.pdf}
-\caption{Registration~1: partial correlation $r$ (\ref{eq:partialr}) with 90\% CI for the
-confirmatory tests of the all-cell phenotypes. Shaded: equivalence region $\pm 0.40$
-(\ref{eq:tost}). Class (\ref{eq:class}) is shown by colour and marker shape.}
+\includegraphics[width=\textwidth]{fig3_forest.pdf}
+\caption{Registration~1: confirmatory tests of the all-cell phenotypes. Each row gives the partial
+correlation $r$ (\ref{eq:partialr}) with its 90\% CI, the number of donors $n$, the BH $q$-value
+(\ref{eq:bh}) within the outcome family and the class (\ref{eq:class}), which is also shown by
+marker shape and colour. Shaded: equivalence region $|r| < 0.40$ (\ref{eq:tost}). Grey rows
+failed coherence (\ref{eq:a05}) and are descriptive only.}
 \label{fig:reg1}
-\end{figure}
+\end{figure*}
 
 \subsection{DA-Neuron Labels and Registration-II Gates}\label{sec:res_reg2gates}
 \emph{Labels.} Among neurons, the old rule (TH $\ge 1$ UMI) was not DA-specific: apart from TH,
@@ -106,11 +108,11 @@ The batch-adjusted estimate is smaller and no longer significant.
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.85\textwidth]{fig5_c2c2_forest.pdf}
-\caption{Registration~II: partial correlation $r$ (\ref{eq:partialr}) with 90\% CI for the primary
-test, its registered sensitivity analyses, the secondary family, H4 and the phenotypes not tested.
-Class (\ref{eq:class}) is shown by colour and marker shape; shaded: equivalence region
-$\pm 0.40$.}
+\includegraphics[width=\textwidth]{fig5_c2c2_forest.pdf}
+\caption{Registration~II: the primary test, its registered sensitivity analyses (re-estimates of
+the primary, not separate tests), the secondary family, H4 and the phenotypes not tested. Columns
+as in Fig.~\ref{fig:reg1}; the primary, its sensitivity analyses and H4 report $p$, the secondary
+family reports BH $q$ over its six tests. Grey rows failed a gate and are descriptive only.}
 \label{fig:reg2}
 \end{figure*}
 

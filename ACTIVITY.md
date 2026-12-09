@@ -8,6 +8,23 @@ Progress record for the FOUNDIN-PD (PPMI Project 150) cell-to-clinic analysis. T
 
 ---
 
+## 2026-12-09 (local session): Result figures rebuilt to IEEE print standard
+
+The forest plots (paper Figs. 2 and 3) were not legible at print size: most text printed at about 4-5 pt, the two figures used different tools and styles, and Fig. 2 was matplotlib output, which App Control now blocks.
+
+- New shared renderer `scripts/figures/forest_svg.py`. The figures are drawn at final size: 516 pt wide, equal to IEEE `\textwidth`, and placed at scale 1.0. Text is 8 pt, ticks 7.5 pt, Arial.
+- Text widths are measured from the Arial TTF. The script refuses to write a figure if any text overruns its column or a CI leaves the axis.
+- Layout is table-style: label, forest, n, r, 90% CI, p or q, and class.
+  - Class is shown by colour, marker shape and the word, so it reads in grayscale.
+  - Gated-out rows are grey, with no p or q.
+  - The shaded band is the equivalence region, |r| < 0.40.
+- `fig3_forest.py` now reads `results/c2c1_registration1.json` instead of `data/derived`. `fig5_forest.py` reads `results/c2c2_models_da.json`. Both read aggregates only.
+- Both figures are now `figure*` at `\textwidth`; Fig. 2 was previously at column width. The captions now explain the columns and say which rows report p and which report q.
+- The stale `fig3_forest.png` was removed.
+- Build: 7 pages, no overfull boxes.
+
+To rebuild: run `python -I scripts/figures/fig3_forest.py`, then `fig5_forest.py`, then `svg2pdf.py` on the two SVGs.
+
 ## 2026-12-09 (local session): Framing check: association, not prediction
 
 The user asked whether the study predicts or associates. **It tests association.** The registered LMM estimates β₃ in 47 donors. No model is fitted for new donors, there is no held-out or independent cohort, no prediction metric is used, and nothing is causal. The only predictive model is the A0-4 day-0 classifier, which predicts differentiation yield, not a clinical outcome. The user confirmed that no independent cohort and no several-hundred-donor sample are available.
