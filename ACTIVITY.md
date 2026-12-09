@@ -8,6 +8,32 @@ Progress record for the FOUNDIN-PD (PPMI Project 150) cell-to-clinic analysis. T
 
 ---
 
+## 2026-12-09 (local session): Framing check: association, not prediction
+
+The user asked whether the study predicts or associates. **It tests association.** The registered LMM estimates β₃ in 47 donors. No model is fitted for new donors, there is no held-out or independent cohort, no prediction metric is used, and nothing is causal. The only predictive model is the A0-4 day-0 classifier, which predicts differentiation yield, not a clinical outcome. The user confirmed that no independent cohort and no several-hundred-donor sample are available.
+
+The manuscript was read in full for wording that implies prediction, causation or more certainty than the data support. Fixed:
+- **Methods, problem formulation:**
+  - "whether $P_i$ predicts" is now "is associated with".
+  - New sentence: this is an association test in an observational sample, not a predictor; there is no out-of-sample evaluation and no causal claim; with these donors the tests mainly bound effect size.
+- **Methods, A0-4:** the elastic net is now labelled "the only predictive model in the study; it predicts differentiation yield, not clinical outcomes".
+- **Methods, LMM:** β₃ was "the change in progression rate per SD". It is now "the difference in progression rate between donors whose phenotypes differ by one SD, covariates fixed".
+- **Methods, phenotypes:** "effects are per SD" is now "estimates are per SD".
+- **Results, primary:**
+  - "In these donors" added.
+  - New sentence: an in-sample association, not evaluated as a predictor on other donors.
+- **Results, other wording:**
+  - "equivalent to zero" now reads "equivalent to zero within ±0.40" (H4).
+  - "primary effect" now reads "primary estimate".
+  - "therefore track" now reads "suggests … partly reflect" (DA-label calibration).
+  - "explains why" now reads "is consistent with" (batch check).
+- **Outline notes in `main.tex`:**
+  - The Introduction note now asks an association question.
+  - The Abstract note bans "predicts", "biomarker", "drives" and "protective".
+  - The Discussion note lists what a predictive claim would need: a frozen model, out-of-sample or independent-cohort evaluation, the gain over clinical covariates, and several hundred donors.
+
+No equations were added or removed, so the Fig. 1 equation numbers are unchanged. Build: 7 pages, clean.
+
 ## 2026-11-26 (local session): Fig. 1 redesigned as an IEEE-style system model; title shortened
 
 - **Title** (user's choice from five options): *Cell-to-Clinic: Gated Linkage of iPSC Neuron Phenotypes to Parkinson's Progression*.

@@ -52,8 +52,8 @@ neurons: TH \cctwoTH; SLC6A3, the weakest, \cctwoSLCthree) and depleted of the G
 GAD1 (\cctwoGADone). The calibration (\ref{eq:calib}) selected $t^\star = \cctwoT$, the lower edge
 of the grid $[\cctwoGridMin, \cctwoGridMax]$. Agreement with the published DA fractions was lower
 than for the old rule ($r = \cctwoCalR$ vs.\ \cctwoCalRold), and kept rising as the rule broadened.
-The published fractions therefore track how many neurons a run makes rather than DA identity, and
-we chose the new label for specificity, not for agreement. The median run had \cctwoDAcells{} DA
+This suggests that the published fractions partly reflect how many neurons a run makes rather
+than DA identity; we chose the new label for marker specificity, not for agreement. The median run had \cctwoDAcells{} DA
 neurons, and \cctwoDAlow{} runs fell below the G-cells threshold.
 
 \emph{Stability.} FOUNDIN control-run ICCs and the across-batch ICCs from the independent dataset
@@ -78,19 +78,20 @@ DA-specific than the alternatives.
 (descriptive $r = \cctwoDfourR$, $p = \cctwoDfourP$); the secondary family kept \cctwoSecN{} tests.
 
 \subsection{Registration II: Confirmatory Tests}\label{sec:res_reg2}
-\emph{Primary (H1-DA).} Higher SNCA expression in DA neurons was associated with slower motor
-progression: $\hat\beta_3 = \cctwoBeta$ UPDRS~III points per year per SD (SE \cctwoSE,
+\emph{Primary (H1-DA).} In these donors, higher SNCA expression in DA neurons was associated
+with slower motor progression: $\hat\beta_3 = \cctwoBeta$ UPDRS~III points per year per SD (SE \cctwoSE,
 $\nu = \cctwoDF$, $p = \cctwoP$), partial $r = \cctwoR$ (90\% CI \cctwoRlo{} to \cctwoRhi;
 $n = \cctwoN$ donors, \cctwoVisits{} visits). Under (\ref{eq:class}) the primary hypothesis is
 supported. Its CI excludes zero but does not exclude correlations near zero, and it overlaps the
-equivalence region (Fig.~\ref{fig:reg2}).
+equivalence region (Fig.~\ref{fig:reg2}). The estimate is an in-sample association; it was not
+evaluated as a predictor on donors outside this sample.
 
 \emph{Secondary and H4.} No secondary test was supported. The largest was SNCA by SAA status
 ($r = \cctwoSaaR$, $p = \cctwoSaaP$, $q = \cctwoSaaQ$; inconclusive). Bulk OXPHOS (H4) was
-equivalent to zero ($r = \cctwoHfourR$, $p = \cctwoHfourP$), so the registration-1 exploratory OXPHOS
-signal did not carry over to an independent assay of the same lines.
+equivalent to zero within $\pm 0.40$ ($r = \cctwoHfourR$, $p = \cctwoHfourP$), so the
+registration-1 exploratory OXPHOS signal was not seen in an independent assay of the same lines.
 
-\emph{Sensitivity.} The direction of the primary effect held in every registered sensitivity
+\emph{Sensitivity.} The direction of the primary estimate held in every registered sensitivity
 analysis, but its strength did not:
 \begin{itemize}
 \item old DA label: $\hat\beta_3 = \cctwoOldBeta$, $p = \cctwoOldP$;
@@ -122,5 +123,5 @@ association was $r = \cctwoRall$ overall and $r_W = \cctwoRwithin$ within batche
 ($p = \cctwoRwithinP$), which meets the pre-set rule for an association lying mainly within batches.
 The five batch means pointed the same way ($r_B = \cctwoRbetween$), so a partial between-batch
 contribution cannot be excluded. The registered medium covariate captured only
-\cctwoMediaShareD\% (D2) and \cctwoMediaShareS\% (slopes) of the between-batch variance, which
-explains why replacing it with batch dummies changed the estimate.
+\cctwoMediaShareD\% (D2) and \cctwoMediaShareS\% (slopes) of the between-batch variance, which is
+consistent with the change in the estimate when it was replaced by batch dummies.
