@@ -154,7 +154,7 @@ where $F_q$ is the $q$ quantile of $F(n_d - 1,\, n_w - 1)$, since
 $(1-\mathrm{ICC})\,S_d^2/S_w^2 \sim F(n_d-1, n_w-1)$. A phenotype passes at
 $\widehat{\mathrm{ICC}} \ge 0.5$ \cite{koo2016guideline}. Because the control runs may share
 batch effects, registration~II also requires an across-batch ICC $\ge 0.40$ for the same phenotype
-in an independent dataset of 199 lines differentiated in many batches \cite{jerber2021population}.
+in an independent dataset of 199 lines differentiated in many batches \cite{jerber2021population-scale}.
 
 \emph{Cell sufficiency (A0-3, G-cells).} A run needs $\ge 1{,}000$ QC cells (registration~1) and
 $\ge 100$ DA neurons (registration~II).
@@ -169,7 +169,7 @@ N_{\mathrm{link}} = \sum_i \mathbb{1}\!\left[n_i^{\mathrm{OFF}} \ge 3\ \wedge\
 \subsection{Genetic Positive Control (G-eQTL)}\label{sec:geqtl}
 If the new DA-neuron pseudobulks reflect DA neurons, they should carry the genetic regulation
 known from DA neurons. Lead eQTLs (gene $g$, SNP $v_g$, effect $b^{\mathrm{J}}_g$) were taken from
-day-52 untreated DA neurons of Jerber et al.\ \cite{jerber2021population}, one lead per gene,
+day-52 untreated DA neurons of Jerber et al.\ \cite{jerber2021population-scale}, one lead per gene,
 Benjamini--Hochberg (BH) FDR $< 5\%$ on the gene-level permutation $p$. In the 79 FOUNDIN donor
 lines, each pair is tested by
 \begin{equation}
