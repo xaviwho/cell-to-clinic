@@ -8,6 +8,11 @@ Progress record for the FOUNDIN-PD (PPMI Project 150) cell-to-clinic analysis. T
 
 ---
 
+## 2026-12-23 (local session): EMBC companion citation removed (user decision)
+
+- The placeholder `kanu2027embc` entry was removed from `c2c_refs.bib`, together with its Introduction sentence and the Discussion-outline cite.
+- The user will revisit once the EMBC paper is properly drafted. The Introduction now reads as it did before the citation was added.
+
 ## 2026-12-23 (local session): EMBC companion cited (placeholder entry)
 
 - Search: the companion EMBC 2027 paper is **not public**. Crossref and the web show nothing; it is not yet submitted (deadline 2027-01-24), and the repo has no `paper/embc/` draft.
