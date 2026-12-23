@@ -23,8 +23,10 @@ level (Section~\ref{sec:related}).
 Such a test can fail for reasons that have nothing to do with the disease. Phenotypes of iPSC-derived
 neurons vary between differentiations and batches, cultures contain cells other than the intended DA
 neurons \cite{fernandes2020single-cell,bardy2016predicting}, and reprogramming erases age-related
-features of the donor \cite{drouinouellet2022agerelated}. A phenotype that is not reproducible within
-a line cannot track differences between donors, and with a few dozen donors a flexible analysis can
+features of the donor \cite{drouinouellet2022agerelated}. A companion study \cite{kanu2027embc}
+quantifies how reliable such phenotypes are across differentiation batches and what this implies for
+the number of donors and replicates a study needs; this paper does not repeat those analyses. A phenotype
+that is not reproducible within a line cannot track differences between donors, and with a few dozen donors a flexible analysis can
 produce an association by chance. We therefore treat linkage as the last step of a sequence of
 \emph{gates}: tests of pipeline reproduction, technical stability, cell sufficiency, a positive
 control and coherence, each with a threshold fixed before any clinical data are touched. Hypotheses,
@@ -52,7 +54,6 @@ The study tests association, not prediction. No model is built for use on new do
 \cctwoN{} donors only large correlations are detectable. The value of the results lies as much in
 the gates that phenotypes failed, and in the bounds placed on the associations that were tested, as
 in the single supported test.
-% TODO: cite the EMBC 2027 companion (reliability and design) once it has a citable form.
 
 The rest of the paper is organized as follows. Section~\ref{sec:related} reviews related work.
 Section~\ref{sec:methods} describes the data, the gates and the models, Section~\ref{sec:results}

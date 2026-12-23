@@ -8,6 +8,16 @@ Progress record for the FOUNDIN-PD (PPMI Project 150) cell-to-clinic analysis. T
 
 ---
 
+## 2026-12-23 (local session): EMBC companion cited (placeholder entry)
+
+- Search: the companion EMBC 2027 paper is **not public**. Crossref and the web show nothing; it is not yet submitted (deadline 2027-01-24), and the repo has no `paper/embc/` draft.
+- Added `kanu2027embc` to `c2c_refs.bib` as `@unpublished`. It uses the **working title** from the 2026-11-25 content split. Its note reads "Manuscript in preparation for ... EMBC 2027".
+- Cited in the Introduction ("a companion study quantifies how reliable such phenotypes are across batches ... this paper does not repeat those analyses") and in the Discussion outline.
+- **To do:**
+  - Set the real title when the EMBC paper is finalized.
+  - After submission, change the note to "under review".
+  - Add the DOI and pages once it is published.
+
 ## 2026-12-23 (local session): Introduction written
 
 - `paper/sections/intro.tex`, input under Section I. Its argument runs in four steps:
