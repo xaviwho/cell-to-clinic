@@ -82,7 +82,7 @@ def main():
     gaps = []
     for e in re.split(r"\n(?=@)", s):
         m = re.match(r"\s*@(\w+)\s*\{\s*([^,\s]+)", e)
-        if m and m.group(1).lower() != "comment":
+        if m and m.group(1).lower() not in ("comment", "ieeetranbstctl"):
             miss = [f for f in ("volume", "pages", "doi") if not re.search(rf"^\s*{f}\s*=", e, re.M | re.I)]
             if miss:
                 gaps.append(f"  {m.group(2)}: no {', '.join(miss)}")

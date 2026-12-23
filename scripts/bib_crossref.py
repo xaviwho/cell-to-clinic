@@ -96,7 +96,7 @@ def main():
     out, report = [], []
     for e in chunks:
         m = re.match(r"\s*@(\w+)\s*\{\s*([^,\s]+)\s*,", e)
-        if not m or m.group(1).lower() in ("comment", "string", "preamble"):
+        if not m or m.group(1).lower() in ("comment", "string", "preamble", "ieeetranbstctl"):
             out.append(e)
             continue
         key = m.group(2)
