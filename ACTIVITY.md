@@ -8,6 +8,17 @@ Progress record for the FOUNDIN-PD (PPMI Project 150) cell-to-clinic analysis. T
 
 ---
 
+## 2026-12-23 (local session): Introduction written
+
+- `paper/sections/intro.tex`, input under Section I. Its argument runs in four steps:
+  - PD progression varies; iPSCs give access to a donor's DA neurons; FOUNDIN-PD makes per-donor linkage to PPMI possible.
+  - The question is posed as association. Evidence from AD, schizophrenia and ALS is cited, and PD is described as having only exploratory or group-level links.
+  - The design follows from the problem: in-vitro phenotypes vary, cultures are mixed and reprogramming resets age, which motivates gates, pre-registration and equivalence.
+  - Four contributions and the paper's organization close the section.
+- Numbers come from generated macros. The primary estimate is stated together with its batch-adjusted estimate. There is an explicit "association, not prediction" paragraph.
+- TODO in the source: cite the EMBC 2027 companion once it can be cited.
+- Build: 10 pages, the last of which is reference overflow. Discussion and Conclusion are still to come, so the page budget needs attention (see the J-BHI limits note in `main.tex`).
+
 ## 2026-12-23 (local session): Prior iPSC-to-clinic work searched; Related Work table
 
 - **Literature search** (Europe PMC API and web): studies relating a phenotype of patient-derived neurons to the same donor's clinical data.

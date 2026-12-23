@@ -1,0 +1,61 @@
+% Introduction. FRAMING: association in 47 donors, not prediction and not causation. Never
+% "predicts", "biomarker", "drives" or "protective" for our own result; the primary estimate is
+% always stated together with its batch-adjusted estimate. All numbers are generated macros.
+Parkinson's disease (PD) progresses at very different rates in different people, and the sources of
+this variation are poorly understood. Longitudinal cohorts such as the Parkinson's Progression
+Markers Initiative (PPMI) \cite{marek2011ppmi} measure progression with standardized clinical scales
+and imaging, but they cannot sample the cells that degenerate: the dopaminergic (DA) neurons of the
+substantia nigra. Induced pluripotent stem cells (iPSCs) offer an indirect route. Reprogrammed from
+a patient and differentiated into DA neurons, they carry the patient's genome into a cell type that
+is otherwise inaccessible in life \cite{torrent2015cells}.
+
+The Foundational Data Initiative for Parkinson's Disease (FOUNDIN-PD) \cite{bressan2023foundin} made
+a direct test of this idea possible. It derived iPSC lines from PPMI participants, differentiated them
+into DA neurons and profiled them by single-cell RNA sequencing, so that a phenotype of each donor's
+neurons can be set against the same donor's clinical course. This paper asks whether such phenotypes
+are associated with the donor's progression, and under which conditions an answer can be
+interpreted. In Alzheimer's disease, schizophrenia and ALS, phenotypes of patient-derived neurons
+have been associated with the donors' cognitive decline, clinical status or survival
+\cite{lagomarsino2021stem,page2022electrophysiological,bye2025largescale}. In PD, links between a
+donor's neurons and that donor's clinical data have so far been exploratory or made at the group
+level (Section~\ref{sec:related}).
+
+Such a test can fail for reasons that have nothing to do with the disease. Phenotypes of iPSC-derived
+neurons vary between differentiations and batches, cultures contain cells other than the intended DA
+neurons \cite{fernandes2020single-cell,bardy2016predicting}, and reprogramming erases age-related
+features of the donor \cite{drouinouellet2022agerelated}. A phenotype that is not reproducible within
+a line cannot track differences between donors, and with a few dozen donors a flexible analysis can
+produce an association by chance. We therefore treat linkage as the last step of a sequence of
+\emph{gates}: tests of pipeline reproduction, technical stability, cell sufficiency, a positive
+control and coherence, each with a threshold fixed before any clinical data are touched. Hypotheses,
+models and decision rules were pre-registered \cite{nosek2018prereg}, and every test is classified by
+an equivalence rule \cite{lakens2017equivalence}, so that a null result can be reported as evidence
+against a large association rather than as a mere failure to reject.
+
+The contributions of this paper are as follows.
+\begin{itemize}
+\item A gated framework for linking cellular phenotypes to clinical outcomes, formulated as a system
+of gates, linkage models and a registered decision rule (Section~\ref{sec:methods}, Fig.~\ref{fig:gates}).
+\item A first registration on all-cell phenotypes of the FOUNDIN-PD lines: none of
+\cconeNtests{} confirmatory tests was supported; \cconeNeq{} were equivalent to zero within
+$\pm 0.40$ and \cconeNinc{} were inconclusive.
+\item A refined DA-neuron label and a genetic positive control (G-eQTL) showing that published
+DA-neuron eQTLs replicate in the relabelled cells, used as gates for a second registration.
+\item A second registration on DA-neuron phenotypes, reported with all registered sensitivity
+analyses and deviations. Higher SNCA expression in DA neurons was associated with slower motor
+progression ($\hat\beta_3 = \cctwoBeta$ UPDRS~III points per year per SD, $p = \cctwoP$,
+$n = \cctwoN$ donors), but the estimate fell to $\cctwoBatchBeta$ ($p = \cctwoBatchP$) when
+differentiation batch was adjusted for.
+\end{itemize}
+
+The study tests association, not prediction. No model is built for use on new donors, and with
+\cctwoN{} donors only large correlations are detectable. The value of the results lies as much in
+the gates that phenotypes failed, and in the bounds placed on the associations that were tested, as
+in the single supported test.
+% TODO: cite the EMBC 2027 companion (reliability and design) once it has a citable form.
+
+The rest of the paper is organized as follows. Section~\ref{sec:related} reviews related work.
+Section~\ref{sec:methods} describes the data, the gates and the models, Section~\ref{sec:results}
+reports both registrations, and Section~\ref{sec:deviations} lists the deviations from them.
+Section~\ref{sec:discussion} discusses the results and their limits, and
+Section~\ref{sec:conclusion} concludes.
