@@ -8,6 +8,17 @@ Progress record for the FOUNDIN-PD (PPMI Project 150) cell-to-clinic analysis. T
 
 ---
 
+## 2026-12-23 (local session): Related Work drafted; bibliography completed
+
+- **Related Work** (`paper/sections/related.tex`, input after the Introduction), five subsections: iPSC DA-neuron models of PD; population-scale resources and genetic validation; linking cell phenotypes to the donor; clinical progression and its correlates; pre-registration and equivalence testing. 31 references. Each claim about a cited paper is taken from its published abstract (Crossref or Europe PMC). The section keeps the association framing and ends each part on how this study differs.
+- **Bibliography:**
+  - `newref.bib` was removed in the HiTeX push. The Lakens and Koo entries were restored into `c2c_refs.bib`, and the Jerber key was updated.
+  - `scripts/bib_clean.py` converts Unicode to LaTeX escapes and protects capitals.
+  - `scripts/bib_crossref.py` fills volume, issue, pages and DOIs from Crossref. Title-search matches need a title and first-author match.
+  - Hou and Ji now cite the published Nature Methods version.
+  - The IEEE et-al. rule is on: more than 6 authors prints as first author et al.
+- Build: 8 pages, no undefined references, no overfull boxes.
+
 ## 2026-12-09 (local session): Result figures rebuilt to IEEE print standard
 
 The forest plots (paper Figs. 2 and 3) were not legible at print size: most text printed at about 4-5 pt, the two figures used different tools and styles, and Fig. 2 was matplotlib output, which App Control now blocks.

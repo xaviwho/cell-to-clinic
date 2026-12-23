@@ -1,0 +1,85 @@
+% Related Work. Claims about each cited paper are taken from its published abstract
+% (Crossref / Europe PMC, retrieved 2026-12-23). FRAMING: our study tests association, not prediction.
+\section{Related Work}\label{sec:related}
+
+\subsection{iPSC-Derived Dopaminergic Neurons as Models of Parkinson's Disease}
+Induced pluripotent stem cells (iPSCs) reprogrammed from a patient carry that patient's genome and
+can be differentiated into midbrain dopaminergic (DA) neurons, the cell type lost in Parkinson's
+disease (PD). Such neurons reproduce disease-related phenotypes, including $\alpha$-synuclein
+accumulation, altered autophagy \cite{torrent2015cells} and a range of mitochondrial defects
+\cite{heger2021mitochondrial}. DNA methylation changes shared by LRRK2-associated and sporadic PD
+appear in iPSC-derived DA neurons but not in the parental fibroblasts or undifferentiated iPSCs
+\cite{fernndezsantiago2015aberrant}, which suggests that some disease signals are visible only in
+the affected cell type.
+
+Single-cell studies have shown that these cultures are heterogeneous. Fernandes et
+al.~\cite{fernandes2020single-cell} identified neuronal subtypes with different sensitivity to
+cytotoxic and genetic stress. Lang et al.~\cite{lang2018single-cell} ordered GBA-N370S neurons along
+an axis of expression change leading to endoplasmic-reticulum stress; ``progression'' there is a
+trajectory within the culture, not the clinical course of the donor. Further work has compared a
+PINK1 mutant line with a control line \cite{novak2022single-cell}, used lineage tracing to show
+selective loss of midbrain DA cells under MPP$^+$ \cite{cardo2023single-cell}, and modelled sporadic
+PD by MPP$^+$ exposure \cite{krauskopf2022transcriptomics}. Neurons mature at different rates in the
+same dish \cite{bardy2016predicting}, and standard protocols yield cells with fetal-like properties
+\cite{vera2016generating}. Surface markers of DA progenitors can be used to enrich the intended
+lineage \cite{xu2022human}. These studies compare cases with controls, isogenic pairs or
+treated with untreated cells in a small number of lines, and their outcomes are cellular. The
+heterogeneity they report in maturation and cell composition is the reason our framework checks
+reliability and cell identity before any phenotype is used (Section~\ref{sec:methods}).
+
+\subsection{Population-Scale Resources and Genetic Validation}
+Population-scale designs make per-donor analysis possible. Jerber et al.~\cite{jerber2021population-scale}
+differentiated 215 iPSC lines toward a midbrain fate and profiled over one million cells by
+single-cell RNA sequencing. The fraction of neurons each line produced was reproducible and could be
+predicted from expression in the pluripotent cells, and 1,284 of the expression quantitative trait
+loci (eQTL) they mapped colocalized with risk loci for neurological traits. FOUNDIN-PD
+\cite{bressan2023foundin} generated genetic, epigenetic, transcriptomic and imaging data from iPSC
+lines derived from participants of the Parkinson's Progression Markers Initiative (PPMI)
+\cite{marek2011ppmi}, which is what allows the cell data to be paired with the same donors' clinical
+records. On the genetic side, PD risk variants are enriched in regulatory regions of differentiated,
+but not undifferentiated, cells of a partly dopaminergic neuronal line \cite{pierce2018parkinson}, and
+single-nucleus eQTL mapping in human brain assigns many PD risk genes to glia as well as neurons
+\cite{lin2026single-cell}. We use the replication of published DA-neuron eQTL as a positive control
+(G-eQTL): it shows that genetic regulation is measurable in our cells, not that a phenotype is
+relevant to disease.
+
+\subsection{Linking Cellular Phenotypes to the Donor}
+Few studies relate a cellular phenotype to the clinical data of the donor who provided the cells.
+Corenblum et al.~\cite{corenblum2023parallel} found matching alterations in fibroblasts and iPSC-derived
+DA neurons from the same sporadic PD subjects and reported exploratory associations between clinical
+measures and cellular data. Van den Hurk et al.~\cite{hurk2022druggable} profiled reprogrammed
+midbrain neurons from 42 individuals and found the PD transcriptome enriched for genes linked to
+clinical features of PD; the link is made at the level of gene sets, not of individual donors.
+Vuidel et al.~\cite{vuidel2022high-content} classified neurons by genotype from image-based
+phenotypes, a cellular rather than clinical endpoint. In blood rather than neurons, a two-gene
+transcriptomic signature was associated with motor progression \cite{li2022transcriptome}. To our
+knowledge, no study has tested pre-specified, per-donor associations between iPSC DA-neuron
+phenotypes and the longitudinal progression of the same donors, with gates on reliability, cell
+identity and genetic validity applied before linkage.
+
+\subsection{Clinical Progression and Its Correlates}
+PPMI follows people with early PD with standardized assessments, including the MDS-UPDRS
+\cite{goetz2008mdsupdrs}, $\alpha$-synuclein seed amplification \cite{siderowf2023saa} and, more
+recently, biological staging \cite{simuni2024nsdiss}. Progression varies widely between patients.
+Latourelle et al.~\cite{latourelle2017large-scale} built predictive models of motor progression in
+PPMI: the cross-validated $R^2$ of 41\% within PPMI fell to 9\% in an independent cohort, which shows
+how in-sample performance can overstate what holds in new patients. Observational studies relate
+progression to hyposmia \cite{he2020olfactory}, mild cognitive impairment \cite{deng2024disease},
+physical activity \cite{ryu2026physical} and the peripheral neutrophil-to-lymphocyte ratio, where one
+standard deviation higher at baseline was associated with 0.35 additional UPDRS~III points per year
+in a linear mixed model \cite{kahveci2026striatal}. A proteomic index in PPMI was associated with
+progression but added little discrimination, and its authors present it explicitly as not a
+patient-level prediction tool \cite{wang2026neuroimmune-enriched}. Genetic subgroups such as
+GBA1-associated PD also differ in their course \cite{zhang2024clinical}. Our longitudinal model
+(\ref{eq:lmm}) belongs to the same family as these mixed models. Unlike them, it relates progression
+to a property of the donor's neurons measured in vitro, and with 47 donors it can detect only large
+correlations, so we report it as a test of association.
+
+\subsection{Pre-Registration and Equivalence Testing}
+Fixing hypotheses, models and decision rules before the data are seen separates confirmatory from
+exploratory results \cite{nosek2018prereg}. Equivalence tests distinguish evidence of no meaningful
+association from a merely non-significant one \cite{lakens2017equivalence}, and the intraclass
+correlation gives an interpretable scale for measurement reliability \cite{koo2016guideline}. We
+combine the three: phenotypes must pass reliability gates before linkage, every test is classified as
+supported, equivalent or inconclusive under a registered rule, and deviations and failed versions
+are reported (Section~\ref{sec:deviations}).
