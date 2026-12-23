@@ -150,7 +150,7 @@ def gates_table(r1, pre, c2):
         ("A0-5 Coherence (D4)", "$\\ge 80\\%$ member genes share sign",
          f"{pct(c2['m']['A0_5_D4']['share_same_sign'])}\\% of {c2['m']['A0_5_D4']['n_genes']}", "fail"),
     ]
-    out = [HEADER, "\\begin{table*}[!t]\n\\centering\n\\caption{Gates of both registrations: rule fixed before the data were seen, observed value, verdict.}\n",
+    out = [HEADER, "\\begin{table*}[t]\n\\centering\n\\caption{Gates of both registrations: rule fixed before the data were seen, observed value, verdict.}\n",
            "\\label{tab:gates}\n\\footnotesize\n\\begin{tabular}{p{2.9cm}p{5.4cm}p{5.6cm}p{2.4cm}}\n\\toprule\n",
            "Gate & Rule & Observed & Verdict \\\\\n\\midrule\n"]
     out += [(r[0] if len(r) == 1 else " & ".join(r)) + " \\\\\n" for r in rows]

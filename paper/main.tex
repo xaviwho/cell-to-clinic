@@ -15,6 +15,7 @@
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
 
@@ -63,8 +64,6 @@ pre-registration, disease progression, dopaminergic neurons, equivalence testing
 % deviations reported in full. Cite EMBC 2027 companion (under review) for reliability/design.
 % Refs: \cite{bressan2023foundin,marek2011ppmi,jerber2021population-scale,nosek2018prereg}
 
-% ---------------------------------------------------------------------------
-\input{sections/related}
 
 % ---------------------------------------------------------------------------
 \begin{figure*}[!t]
@@ -79,6 +78,9 @@ as not tested, and the labelled post-hoc analysis. Numbers in parentheses refer 
 Section~\ref{sec:methods}; observed gate values are in Table~\ref{tab:gates}.}
 \label{fig:gates}
 \end{figure*}
+
+% Related Work after the Fig. 1 float so Fig. 1 is queued first (float order).
+\input{sections/related}
 
 \input{sections/methods}
 

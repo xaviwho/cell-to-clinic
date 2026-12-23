@@ -8,6 +8,23 @@ Progress record for the FOUNDIN-PD (PPMI Project 150) cell-to-clinic analysis. T
 
 ---
 
+## 2026-12-23 (local session): Prior iPSC-to-clinic work searched; Related Work table
+
+- **Literature search** (Europe PMC API and web): studies relating a phenotype of patient-derived neurons to the same donor's clinical data.
+  - **Found outside PD:**
+    - Alzheimer's: Lagomarsino 2021 (53 donors, cognitive decline) and Ng 2022.
+    - Schizophrenia: Page 2022.
+    - Sporadic ALS: Bye 2025 (100 patients, donor survival).
+    - ALS8: Oliveira 2020.
+  - **In PD,** only exploratory or group-level links were found (Corenblum 2023, van den Hurk 2022). Drouin-Ouellet 2022 shows that iPSC reprogramming erases donor-age phenotypes that directly converted neurons keep, which is a limitation for this design.
+  - **Excluded:** Fujimori 2018 (no clinical link in the abstract). Also excluded: an unverified review mention of a PD UPDRS correlation (the primary paper was not found).
+  - All 6 new entries were added from Crossref with full author lists. Claims about them come from their abstracts.
+- **Related Work, subsection C** was rewritten: cross-disease evidence, then PD, then the iPSC age-reset caveat. The "to our knowledge" gap statement still holds after the search.
+- **New Table I** (`tab:related`): 12 studies and this work, compared by disease, cells (donors), readout and relation to the donor's clinical data.
+- **Float placement:** Related Work is now input after Fig. 1, and the generated tables use `[t]` instead of `[!t]` (in `paper_c2c1.py` and `paper_c2c2.py`). This removed two overfull float pages.
+- `bib_clean.py`: Vietnamese and Slavic accents added. A `@preamble` fallback for `\h` was added to the bib.
+- Build: 9 pages, no undefined references, no overfull boxes.
+
 ## 2026-12-23 (local session): Related Work drafted; bibliography completed
 
 - **Related Work** (`paper/sections/related.tex`, input after the Introduction), five subsections: iPSC DA-neuron models of PD; population-scale resources and genetic validation; linking cell phenotypes to the donor; clinical progression and its correlates; pre-registration and equivalence testing. 31 references. Each claim about a cited paper is taken from its published abstract (Crossref or Europe PMC). The section keeps the association framing and ends each part on how this study differs.

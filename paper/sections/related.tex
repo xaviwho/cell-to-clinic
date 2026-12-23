@@ -44,18 +44,62 @@ single-nucleus eQTL mapping in human brain assigns many PD risk genes to glia as
 relevant to disease.
 
 \subsection{Linking Cellular Phenotypes to the Donor}
-Few studies relate a cellular phenotype to the clinical data of the donor who provided the cells.
-Corenblum et al.~\cite{corenblum2023parallel} found matching alterations in fibroblasts and iPSC-derived
-DA neurons from the same sporadic PD subjects and reported exploratory associations between clinical
-measures and cellular data. Van den Hurk et al.~\cite{hurk2022druggable} profiled reprogrammed
-midbrain neurons from 42 individuals and found the PD transcriptome enriched for genes linked to
-clinical features of PD; the link is made at the level of gene sets, not of individual donors.
-Vuidel et al.~\cite{vuidel2022high-content} classified neurons by genotype from image-based
-phenotypes, a cellular rather than clinical endpoint. In blood rather than neurons, a two-gene
-transcriptomic signature was associated with motor progression \cite{li2022transcriptome}. To our
-knowledge, no study has tested pre-specified, per-donor associations between iPSC DA-neuron
-phenotypes and the longitudinal progression of the same donors, with gates on reliability, cell
-identity and genetic validity applied before linkage.
+The closest prior work relates a phenotype measured in a donor's cells to that donor's clinical
+data. Outside PD this has been shown in several diseases. In Alzheimer's disease, Lagomarsino et
+al.~\cite{lagomarsino2021stem} derived neurons from 53 deeply phenotyped individuals and found
+specific amyloid-$\beta$ and tau species associated with the donors' plaque and tangle burden and with
+their trajectory of cognitive decline, and Ng et al.~\cite{ng2022neurons} matched the vulnerability of
+neurons to extrinsic amyloid-$\beta$ with the donors' cognitive vulnerability in life. In
+schizophrenia, electrophysiological measures in neurons from 28 individuals were associated with
+clinical status and individual cognitive performance \cite{page2022electrophysiological}. In
+sporadic ALS, a library from 100 patients showed accelerated neurite degeneration that correlated
+with donor survival \cite{bye2025largescale}, and in a family carrying one ALS8 mutation, motor
+neurons from mildly and severely affected members differed in survival and expression
+\cite{oliveira2020different}.
+
+In PD the evidence is thinner. Corenblum et al.~\cite{corenblum2023parallel} found matching
+alterations in fibroblasts and iPSC-derived DA neurons from the same sporadic PD subjects and
+reported exploratory associations with clinical measures. Van den Hurk et
+al.~\cite{hurk2022druggable} profiled reprogrammed midbrain neurons from 42 individuals and found the
+PD transcriptome enriched for genes linked to clinical features of PD, a link at the level of gene
+sets rather than donors. Vuidel et al.~\cite{vuidel2022high-content} classified neurons by genotype
+from image-based phenotypes, and in blood a two-gene signature was associated with motor progression
+\cite{li2022transcriptome}. One limitation is specific to iPSCs: DA neurons converted directly from
+patient fibroblasts kept age-related properties of the donor and accumulated phosphorylated
+$\alpha$-synuclein, whereas iPSC-derived neurons of the same patients did not
+\cite{drouinouellet2022agerelated}. A donor signal in iPSC neurons therefore has to survive this
+reset. Table~\ref{tab:related} summarizes these studies. To our knowledge, none has tested
+pre-specified, per-donor associations between iPSC DA-neuron phenotypes and the longitudinal clinical
+progression of the same donors, with gates on reliability, cell identity and genetic validity applied
+before linkage.
+
+\begin{table*}[t]
+\centering
+\caption{Studies relating patient-derived neurons to disease, and the position of this work.}
+\label{tab:related}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.75cm}>{\raggedright\arraybackslash}p{1.85cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.15cm}>{\raggedright\arraybackslash}p{4.95cm}@{}}
+\toprule
+Study & Disease & Cells (donors) & Cellular readout & Relation to the donor's clinical data \\
+\midrule
+Fernandes et al.~\cite{fernandes2020single-cell} & PD & iPSC DA neurons, isogenic SNCA-A53T & scRNA-seq stress responses & None; cell-type and genotype effects \\
+Lang et al.~\cite{lang2018single-cell} & PD (GBA-N370S) & iPSC DA neurons & scRNA-seq trajectory in culture & None; ``progression'' is an in-vitro axis \\
+Fern\'andez-Santiago et al.~\cite{fernndezsantiago2015aberrant} & PD (LRRK2, sporadic) & iPSC DA neurons & DNA methylation, expression & Case vs.\ control \\
+Vuidel et al.~\cite{vuidel2022high-content} & PD (LRRK2) & iPSC DA neurons & Imaging, ML classification & Genotype, not clinical course \\
+van den Hurk et al.~\cite{hurk2022druggable} & PD & Reprogrammed midbrain neurons (42) & Transcriptome, patch-clamp & Gene-set enrichment for clinical features \\
+Corenblum et al.~\cite{corenblum2023parallel} & PD (sporadic) & Fibroblasts and iPSC DA neurons & Growth, mitochondria, autophagy, $\alpha$-syn & Exploratory associations with clinical measures \\
+Drouin-Ouellet et al.~\cite{drouinouellet2022agerelated} & PD (idiopathic) & Directly induced vs.\ iPSC DA neurons & Autophagy, p-$\alpha$-syn & None; age phenotype lost after iPSC reprogramming \\
+Jerber et al.~\cite{jerber2021population-scale} & Population & iPSC midbrain cells (215 lines) & scRNA-seq, eQTL & None; genetic architecture \\
+Lagomarsino et al.~\cite{lagomarsino2021stem} & AD & iPSC neurons (53) & A$\beta$, tau, proteomics & Per donor: neuropathology and cognitive decline \\
+Ng et al.~\cite{ng2022neurons} & AD (early) & iPSC cortical neurons & Synapse loss under A$\beta$ & Per donor: clinical vulnerability \\
+Page et al.~\cite{page2022electrophysiological} & SCZ & iPSC neurons (28) & Electrophysiology & Per donor: clinical status, cognition \\
+Bye et al.~\cite{bye2025largescale} & ALS (sporadic) & iPSC motor neurons (100) & Survival, neurite degeneration & Per donor: survival \\
+\midrule
+\textbf{This work} & PD & iPSC DA neurons, FOUNDIN-PD (\cctwoN{} PD donors linked) & scRNA-seq: DA-neuron SNCA, OXPHOS, lysosome scores & Per donor, longitudinal: UPDRS~III slope, putamen SBR slope, SAA status, NSD-ISS; pre-registered, gated before linkage, classified by equivalence \\
+\bottomrule
+\end{tabular}
+\end{table*}
 
 \subsection{Clinical Progression and Its Correlates}
 PPMI follows people with early PD with standardized assessments, including the MDS-UPDRS

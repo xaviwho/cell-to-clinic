@@ -26,6 +26,10 @@ CHARS = {
     "ñ": "{\\~n}", "ã": "{\\~a}", "õ": "{\\~o}", "ç": "{\\c{c}}", "ş": "{\\c{s}}",
     "ı": "{\\i}", "ß": "{\\ss}", "ø": "{\\o}", "å": "{\\aa}",
     "α": "$\\alpha$", "β": "$\\beta$", "Β": "B", "κ": "$\\kappa$",
+    "ả": "{\\h{a}}",                  # hook above: \h falls back via @preamble in the bib
+    "ầ": "{\\`{\\^a}}", "ấ": "{\\'{\\^a}}", "ệ": "{\\d{\\^e}}", "ể": "{\\h{\\^e}}",
+    "đ": "{\\dj}", "Đ": "{\\DJ}", "ć": "{\\'c}", "č": "{\\v{c}}", "š": "{\\v{s}}",
+    "ž": "{\\v{z}}", "ł": "{\\l}",
 }
 PROPER = {"Parkinson", "Parkinson's", "Alzheimer", "Alzheimer's", "Lewy", "Python", "Singapore"}
 # multi-word proper names whose capitals must survive (braced as a whole)
@@ -82,7 +86,7 @@ def main():
     gaps = []
     for e in re.split(r"\n(?=@)", s):
         m = re.match(r"\s*@(\w+)\s*\{\s*([^,\s]+)", e)
-        if m and m.group(1).lower() not in ("comment", "ieeetranbstctl"):
+        if m and m.group(1).lower() not in ("comment", "ieeetranbstctl", "preamble"):
             miss = [f for f in ("volume", "pages", "doi") if not re.search(rf"^\s*{f}\s*=", e, re.M | re.I)]
             if miss:
                 gaps.append(f"  {m.group(2)}: no {', '.join(miss)}")
