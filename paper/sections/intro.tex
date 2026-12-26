@@ -48,6 +48,34 @@ $n = \cctwoN$ donors), but the estimate fell to $\cctwoBatchBeta$ ($p = \cctwoBa
 differentiation batch was adjusted for.
 \end{itemize}
 
+\begin{table*}[t]
+\centering
+\caption{studies relating patient-derived neurons to disease, and the position of this work.}
+\label{tab:related}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.75cm}>{\raggedright\arraybackslash}p{1.85cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.15cm}>{\raggedright\arraybackslash}p{4.95cm}@{}}
+\toprule
+Study & Disease & Cells (donors) & Cellular readout & Relation to the donor's clinical data \\
+\midrule
+Fernandes et al.~\cite{fernandes2020single-cell} & PD & iPSC DA neurons, isogenic SNCA-A53T & scRNA-seq stress responses & None; cell-type and genotype effects \\
+Lang et al.~\cite{lang2018single-cell} & PD (GBA-N370S) & iPSC DA neurons & scRNA-seq trajectory in culture & None; ``progression'' is an in-vitro axis \\
+Fern\'andez-Santiago et al.~\cite{fernndezsantiago2015aberrant} & PD (LRRK2, sporadic) & iPSC DA neurons & DNA methylation, expression & Case vs.\ control \\
+Vuidel et al.~\cite{vuidel2022high-content} & PD (LRRK2) & iPSC DA neurons & Imaging, ML classification & Genotype, not clinical course \\
+van den Hurk et al.~\cite{hurk2022druggable} & PD & Reprogrammed midbrain neurons (42) & Transcriptome, patch-clamp & Gene-set enrichment for clinical features \\
+Corenblum et al.~\cite{corenblum2023parallel} & PD (sporadic) & Fibroblasts and iPSC DA neurons & Growth, mitochondria, autophagy, $\alpha$-syn & Exploratory associations with clinical measures \\
+Drouin-Ouellet et al.~\cite{drouinouellet2022agerelated} & PD (idiopathic) & Directly induced vs.\ iPSC DA neurons & Autophagy, p-$\alpha$-syn & None; age phenotype lost after iPSC reprogramming \\
+Jerber et al.~\cite{jerber2021population-scale} & Population & iPSC midbrain cells (215 lines) & scRNA-seq, eQTL & None; genetic architecture \\
+Lagomarsino et al.~\cite{lagomarsino2021stem} & AD & iPSC neurons (53) & A$\beta$, tau, proteomics & Per donor: neuropathology and cognitive decline \\
+Ng et al.~\cite{ng2022neurons} & AD (early) & iPSC cortical neurons & Synapse loss under A$\beta$ & Per donor: clinical vulnerability \\
+Page et al.~\cite{page2022electrophysiological} & SCZ & iPSC neurons (28) & Electrophysiology & Per donor: clinical status, cognition \\
+Bye et al.~\cite{bye2025largescale} & ALS (sporadic) & iPSC motor neurons (100) & Survival, neurite degeneration & Per donor: survival \\
+\midrule
+\textbf{This work} & PD & iPSC DA neurons, FOUNDIN-PD (\cctwoN{} PD donors linked) & scRNA-seq: DA-neuron SNCA, OXPHOS, lysosome scores & Per donor, longitudinal: UPDRS~III slope, putamen SBR slope, SAA status, NSD-ISS; pre-registered, gated before linkage, classified by equivalence \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
 The study tests association, not prediction. No model is built for use on new donors, and with
 \cctwoN{} donors only large correlations are detectable. The value of the results lies as much in
 the gates that phenotypes failed, and in the bounds placed on the associations that were tested, as
