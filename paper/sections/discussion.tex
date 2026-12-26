@@ -1,0 +1,89 @@
+% Discussion. FRAMING: association in 47 donors, not prediction and not causation. Never
+% "predicts", "biomarker", "drives" or "protective" for our own result; the primary estimate is
+% always stated together with its batch-adjusted estimate. All numbers are generated macros.
+\section{Discussion}\label{sec:discussion}
+
+Across two pre-registered analyses of the same \cctwoN{} donors, one confirmatory test was
+supported. Higher SNCA expression in DA neurons was associated with slower motor progression
+($\hat\beta_3 = \cctwoBeta$ UPDRS~III points per year per SD, $p = \cctwoP$), and the estimate fell
+to \cctwoBatchBeta{} ($p = \cctwoBatchP$) when differentiation batch was adjusted for. Most other
+tests either bounded the association within $\pm 0.40$ or could not be run because the phenotype
+failed a gate. We read the supported result as a weak, batch-sensitive association that needs
+replication, and the gates and equivalence bounds as the main findings of the study.
+
+\subsection{How Much Weight the Primary Result Can Bear}
+Three considerations limit it. First, multiplicity across the two registrations. Each registration
+controlled its own error rate, but together they ran \cconeNtests{} confirmatory tests in the
+first and a primary, \cctwoSecN{} secondary tests and H4 in the second. With that many tests, one
+result near $p = 0.05$ is close to what chance alone would produce, even though the second
+registration designated its primary test in advance. Second, the result met the threshold narrowly
+in a small sample. When power is low, estimates that pass a significance threshold overestimate the
+true effect \cite{ioannidis2008inflated,button2013power}; the 90\% CI of the partial correlation
+(\cctwoRlo{} to \cctwoRhi) is compatible with a correlation near zero. Third, the estimate depends on
+how batch is modeled. The registered medium covariate captured only \cctwoMediaShareD\% of the
+between-batch variance of the phenotype, and replacing it with batch dummies, a registered
+sensitivity analysis, made the estimate smaller and no longer significant.
+
+Other analyses point the same way but do not settle the question. The sign of $\hat\beta_3$ was
+negative in every sensitivity analysis and in every leave-one-out fit, and the all-cell SNCA
+estimate of the first registration had the same sign ($r = \cconeHoneR$, inconclusive). The
+estimate was strongest after composition adjustment ($p = \cctwoAdjP$) but weaker under the old
+label ($p = \cctwoOldP$), in idiopathic PD only ($p = \cctwoIdioP$, $n = \cctwoIdioN$) and with
+visits restricted to 5 years from diagnosis ($p = \cctwoFiveP$). The post-hoc batch decomposition
+found most of the per-donor association within batches ($r_W = \cctwoRwithin$ against
+$r = \cctwoRall$), but the five batch means were aligned with it ($r_B = \cctwoRbetween$), so a
+between-batch contribution cannot be excluded. Batch-adjusted and unadjusted estimates should
+therefore be read together, as we have reported them throughout.
+
+We do not interpret the direction of the association. SNCA triplication causes PD
+\cite{singleton2003triplication}, so a simple dosage view would expect the opposite sign. But SNCA
+expression in day-65 DA neurons from iPSCs is not the same quantity as $\alpha$-synuclein load in
+the nigra of a patient decades into disease, and reprogramming removes age-related features of the
+donor \cite{drouinouellet2022agerelated}. A cross-sectional association in vitro with a
+longitudinal clinical slope supports neither a mechanism nor a causal reading.
+
+\subsection{What the Gates Showed}
+The gates removed more phenotypes than the tests rejected. In the first registration the DA
+fraction failed technical stability and both pathway scores failed coherence; in the second, two of
+four DA-neuron phenotypes failed stability and the lysosome score failed coherence. Without the
+gates these phenotypes would have entered the linkage models, and their estimates (the largest was
+the descriptive OXPHOS correlation, $r = \cconeHthreeR$) would have competed with the registered
+ones. The OXPHOS case shows the value of this: the signal seen in the first registration was not
+seen in an independent bulk assay of the same lines (H4, $r = \cctwoHfourR$, equivalent).
+
+The positive controls were informative in a different way. The reproduction of the FOUNDIN-PD
+classifier reached a mean AUC of \cconeAuc{} rather than the published 0.85, and the DA-neuron
+calibration chose the lower edge of its grid. Both suggest that published cell-level summaries of
+iPSC cultures are harder to reproduce than the pipeline itself, which matched the published TH$^+$
+fractions almost exactly. The genetic positive control (G-eQTL) is the strongest evidence that the
+DA-neuron profiles carry donor-specific biology, but it passed for every label and therefore does
+not show that the refined label is more DA-specific than the others.
+
+\subsection{Implications for Study Design}
+Four lessons carry over to other studies that link iPSC phenotypes to donors. First, batch must be
+designed rather than modeled after the fact: donors should be balanced across differentiation
+batches, and the registered model should include batch as a factor rather than a proxy covariate.
+Second, technical stability should be measured within lines and across batches before linkage, as
+here, since an unstable phenotype cannot track differences between donors. Third, with a few dozen
+donors only large correlations are detectable, so equivalence bounds should be registered alongside
+the tests; they turned most of our null results into bounds rather than failures to reject. Fourth,
+each code version should be frozen before it sees the relevant data, and failed versions should be
+reported (Section~\ref{sec:deviations}).
+
+\subsection{Association, Not Prediction}
+The study tests association. It does not show that iPSC phenotypes can forecast a new patient's
+progression. A predictive claim would need a model frozen before testing, evaluation on donors
+outside the fitting sample (ideally an independent cohort), the gain over clinical covariates alone,
+and several hundred donors. FOUNDIN-PD provides neither an independent cohort nor that many donors.
+A frozen model and external evaluation are the natural next steps, once a second cohort with iPSC
+lines and longitudinal follow-up is available.
+
+\subsection{Limitations}
+The sample of \cctwoN{} donors gives low power for moderate associations, and all donors come from
+one cohort and one differentiation protocol; there is no external replication yet. Phenotypes were
+measured at a single time point in vitro and do not reflect the aged, diseased environment of the
+patient's brain. The FOUNDIN-PD positive control was met only partially. The registered decision
+rule and equivalence margin of $\pm 0.40$ are conventions, and a different margin would change some
+classes. Implementation choices not fixed by the registration text were made before linkage but
+accepted by the first author without independent review (Table~\ref{tab:c2c2_deviations}). Finally,
+the batch decomposition was specified after the primary result was seen and is exploratory.

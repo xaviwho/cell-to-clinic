@@ -8,6 +8,16 @@ Progress record for the FOUNDIN-PD (PPMI Project 150) cell-to-clinic analysis. T
 
 ---
 
+## 2026-12-26 (local session): Discussion written
+
+- New paper/sections/discussion.tex (Section VI), input from main.tex. Subsections: weight of the primary result (multiplicity across both registrations, winner's curse for a narrowly met primary, batch modelling; primary and batch-adjusted estimates stated together); consistency across sensitivity analyses and registration 1; direction not interpreted (reprogramming caveat, Drouin-Ouellet); what the gates showed; design implications; association, not prediction; limitations.
+- All numbers are generated macros; no new numbers typed by hand.
+- Three references added, metadata from Crossref by DOI: Button et al. 2013 (power failure), Ioannidis 2008 (inflated associations), Singleton et al. 2003 (SNCA triplication). bib_clean.py applied.
+- EMBC companion still not cited (user decision); placeholder comment kept in main.tex.
+- Build: 0 errors, 0 undefined references, 0 overfull boxes. Paper is now 11 pages (J-BHI charges beyond 8; ~10 expected).
+
+---
+
 ## 2026-12-26 (local session): Abstract written; minus signs fixed
 
 - Abstract (paper/main.tex): one paragraph, 248 words, no citations. All numbers are generated macros. Covers data (FOUNDIN-PD / PPMI), the gated pre-registered design (osf.io/s6w9c, osf.io/4pzxa), the registration-1 null (0/10 supported, 6 equivalent, 4 inconclusive), the G-eQTL positive control, and the registration-II primary estimate stated together with its batch-adjusted estimate. Framed as association, not prediction.
