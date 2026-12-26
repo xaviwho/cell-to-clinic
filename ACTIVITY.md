@@ -8,6 +8,14 @@ Progress record for the FOUNDIN-PD (PPMI Project 150) cell-to-clinic analysis. T
 
 ---
 
+## 2026-12-26 (local session): Abstract written; minus signs fixed
+
+- Abstract (paper/main.tex): one paragraph, 248 words, no citations. All numbers are generated macros. Covers data (FOUNDIN-PD / PPMI), the gated pre-registered design (osf.io/s6w9c, osf.io/4pzxa), the registration-1 null (0/10 supported, 6 equivalent, 4 inconclusive), the G-eQTL positive control, and the registration-II primary estimate stated together with its batch-adjusted estimate. Framed as association, not prediction.
+- Minus signs: scripts/paper_c2c1.py and paper_c2c2.py now format negatives as `\ensuremath{-}` instead of `$-$`, so they print as a true minus in both text and math. Regenerated generated/*.tex and tables/*.tex from committed results/; diff checked: only the minus encoding changed, no values. PDF text has 0 hyphen-negatives.
+- Build: 0 errors, 0 undefined references, 0 overfull boxes; 10 pages.
+
+---
+
 ## 2026-12-23 (local session): EMBC companion citation removed (user decision)
 
 - The placeholder `kanu2027embc` entry was removed from `c2c_refs.bib`, together with its Introduction sentence and the Discussion-outline cite.

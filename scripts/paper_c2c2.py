@@ -18,7 +18,7 @@ def load(n):
 
 
 def f2(x):
-    return f"{x:.2f}".replace("-", "$-$")
+    return f"{x:.2f}".replace("-", r"\ensuremath{-}")
 
 
 def fp(p):
