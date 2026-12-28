@@ -8,6 +8,20 @@ Progress record for the FOUNDIN-PD (PPMI Project 150) cell-to-clinic analysis. T
 
 ---
 
+## 2026-12-28 (local session): Data and Code Availability; Acknowledgment updated
+
+- Data and Code Availability (paper/main.tex): OSF s6w9c and 4pzxa; GitHub repo; Zenodo 24156791, 24494010, 24526514; participant-level data not shareable by the authors; PPMI (Study Data downloaded 2026-11-12, Curated Data Cut v.2026-08-10) and FOUNDIN-PD under their DUAs; Jerber eQTL summary statistics (Zenodo 4651413).
+- Acknowledgment: the user's funding paragraph first, unchanged. Then the PPMI data-source and funding statements, verbatim from the PPMI Publication Policy (Sept. 2024, requirement 1), with date, RRID:SCR_006431 and the full partner list from "PPMI Funding Partners" (May 2026). Then a FOUNDIN-PD statement that is **not** verbatim (foundinpd.org is a JS app; no wording retrievable).
+- Build: 0 errors, 0 undefined, 0 overfull; 12 pages (page 12 has 6 lines of references).
+
+**User items:**
+- [ ] Check the FOUNDIN-PD acknowledgment wording against the FOUNDIN-PD DUA.
+- [ ] Read the AI-tools appendix in the PPMI policy PDF (v6.0, Dec. 2026; titled "Conflict of Interest Policy", presented as a DUA appendix). It states that applying AI agents to individual-level PPMI data is prohibited even where sharing is prevented. Decide whether earlier local runs are affected; contact PPMI.Publications@indd.org if needed.
+- [ ] Before journal submission: upload to the PPMI DPC ("Submit a Manuscript or Abstract"; two-week review). After publication: email the DPC with subject "Upcoming Publication from PPMI Analysis" (policy gives both PPMI.Publications@ and PPMI.Publication@indd.org; confirm which).
+- [ ] Re-check the PPMI partner list just before submission.
+
+---
+
 ## 2026-12-28 (local session): Conclusion written
 
 - Conclusion (paper/main.tex, Section VII), two paragraphs as requested: (1) conclusion: the design, the single supported test stated with its batch-adjusted estimate, bounded nulls and gate failures, association not prediction, needs replication; (2) future work: independent cohort with a frozen model and gain over clinical covariates, batch-balanced design with repeated differentiations, more stable protocols for gate-failing phenotypes, age-retaining methods.
