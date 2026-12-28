@@ -109,6 +109,25 @@ pre-registration, disease progression, dopaminergic neurons, equivalence testing
 
 % ---------------------------------------------------------------------------
 \section{Conclusion}\label{sec:conclusion}
+% Two paragraphs: conclusion, then future work. Numbers are generated macros.
+We linked phenotypes of iPSC-derived DA neurons from FOUNDIN-PD to the clinical progression of the
+same \cctwoN{} PPMI donors, with every analysis gated and pre-registered. Of the confirmatory tests,
+one was supported: higher SNCA expression in DA neurons was associated with slower motor progression
+($\hat\beta_3 = \cctwoBeta$, $p = \cctwoP$), but the estimate fell to \cctwoBatchBeta{}
+($p = \cctwoBatchP$) after adjustment for differentiation batch. Most other associations were
+bounded within $\pm 0.40$, and several phenotypes failed a stability or coherence gate before they
+could be tested. Donor-level signal in iPSC neurons can therefore be tested against clinical
+progression, but at this sample size only large associations are detectable, and differentiation
+batch decides how much of an association survives. The result is an association, not a prediction,
+and it needs replication.
+
+Future work will test the SNCA association in an independent cohort of iPSC lines with
+longitudinal clinical follow-up, using a model frozen before it sees those donors and reporting its
+gain over clinical covariates alone. Such a cohort should balance donors across differentiation
+batches and include repeated differentiations of each line, so that batch can be separated from
+donor by design rather than by adjustment. Phenotypes that failed the gates here may become testable
+with more stable protocols or longer culture, and methods that restore age-related features of the
+donor could bring the cellular phenotypes closer to the disease they are meant to reflect.
 
 % ---------------------------------------------------------------------------
 \section*{Data and Code Availability}

@@ -8,6 +8,14 @@ Progress record for the FOUNDIN-PD (PPMI Project 150) cell-to-clinic analysis. T
 
 ---
 
+## 2026-12-28 (local session): Conclusion written
+
+- Conclusion (paper/main.tex, Section VII), two paragraphs as requested: (1) conclusion: the design, the single supported test stated with its batch-adjusted estimate, bounded nulls and gate failures, association not prediction, needs replication; (2) future work: independent cohort with a frozen model and gain over clinical covariates, batch-balanced design with repeated differentiations, more stable protocols for gate-failing phenotypes, age-retaining methods.
+- Numbers are generated macros. No new references.
+- Build: 0 errors, 0 undefined references, 0 overfull boxes; 11 pages.
+
+---
+
 ## 2026-12-26 (local session): Discussion written
 
 - New paper/sections/discussion.tex (Section VI), input from main.tex. Subsections: weight of the primary result (multiplicity across both registrations, winner's curse for a narrowly met primary, batch modelling; primary and batch-adjusted estimates stated together); consistency across sensitivity analyses and registration 1; direction not interpreted (reprogramming caveat, Drouin-Ouellet); what the gates showed; design implications; association, not prediction; limitations.
