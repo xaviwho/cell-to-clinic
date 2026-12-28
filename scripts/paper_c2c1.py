@@ -12,6 +12,7 @@ Step 2, default (no argument): writes the paper pieces from results/ only:
   paper/generated/c2c1_numbers.tex   \\newcommand macros (prefix \\ccone)
   paper/tables/tab_gates.tex         every gate of both registrations: rule, value, verdict
   paper/tables/tab_c2c1_tests.tex    the 10 registration-1 confirmatory tests
+  paper/tables/tab_c2c1_deviations.tex  registration-1 deviations, pre-filing decisions, exploratory additions
 """
 import collections, json, sys
 from pathlib import Path
@@ -175,6 +176,45 @@ def tests_table(r1):
     return "".join(out)
 
 
+def deviations_table(r1):
+    a4 = r1["A0_4"]
+    rows = [
+        ("A0-4 positive control",
+         "Day-0 CV AUC $\\ge 0.75$ (pass) or $\\ge 0.65$ with $p < 0.05$ (partial); a failure stops clinical testing.",
+         f"\\texttt{{day0-gate-v0.1.0}} (own TH$^+$ outcome) failed, AUC {f2(a4['v010_auc'])}; "
+         f"\\texttt{{v0.2.0}} (exact replication of the published classifier) partial, AUC {f2(a4['cv_auc_mean'])} vs.\\ 0.85.",
+         "Both ran before filing. That a partial result allows linkage, with the shortfall reported, was decided after "
+         "v0.2.0 and before any clinical data; both versions are reported."),
+        ("A0-4 analysis set", "All rows of the published yield table.",
+         f"{a4['n']} donor lines ({a4['n_high']} high / {a4['n_low']} low yield).",
+         "Control line excluded: its rows cannot be linked to its batch-specific day-0 samples, and it would leak across folds."),
+        ("Primary DA phenotype", "\\%TH$^+$ cells (draft).",
+         "Published DA-neuron fraction (P1); \\%TH$^+$ kept as the reproduction gate A0-6.",
+         "Changed before filing, on cellular evidence only (\\%TH$^+$ batch-sensitive)."),
+        ("Power", "Analytic power in the registration.",
+         "Simulation added after filing; both reported.",
+         "The analytic figures ignored the slope parameters and slope-estimation noise and overstated power; "
+         "noted before any clinical result."),
+        ("Implementation readings", "Not specified in the registered text.",
+         "H2 fitted on donors with $\\ge 1$ scan; age at symptom onset; NSD-ISS integer stage; month/year dates set to day 15.",
+         "Fixed in \\texttt{prereg-v1.0.0} before clinical data were accessed."),
+        ("Prior exposure", "--",
+         "Reliability values known at drafting; two rows of a public table and one aggregate A0-3 count seen before the tag.",
+         "Disclosed; no clinical variable was examined before filing."),
+        ("Exploratory analyses", "--",
+         "E1--E5 and a composition check (\\texttt{explore-v0.2.1}, \\texttt{v0.3.0}).",
+         "Labelled exploratory and tagged before running; \\texttt{v0.2.0} superseded after an ID-mapping fix. "
+         "Not reported here; logged in the repository."),
+    ]
+    out = [HEADER, "\\begin{table*}[t]\n\\centering\n\\caption{Deviations from the Cell-to-Clinic~1 registration "
+                   "(osf.io/s6w9c), decisions made before filing, and exploratory additions.}\n",
+           "\\label{tab:c2c1_deviations}\n\\footnotesize\n\\begin{tabular}{p{2.4cm}p{4.0cm}p{4.6cm}p{5.2cm}}\n\\toprule\n",
+           "Item & Registered & Done & Reason / note \\\\\n\\midrule\n"]
+    out += [" & ".join(r) + " \\\\\n" for r in rows]
+    out.append("\\bottomrule\n\\end{tabular}\n\\end{table*}\n")
+    return "".join(out)
+
+
 def main():
     if sys.argv[1:] == ["export"]:
         return export()
@@ -184,7 +224,8 @@ def main():
     (PAPER / "generated" / "c2c1_numbers.tex").write_text(numbers(r1, pre, c2), encoding="utf-8")
     (PAPER / "tables" / "tab_gates.tex").write_text(gates_table(r1, pre, c2), encoding="utf-8")
     (PAPER / "tables" / "tab_c2c1_tests.tex").write_text(tests_table(r1), encoding="utf-8")
-    print("written generated/c2c1_numbers.tex, tables/tab_gates.tex, tables/tab_c2c1_tests.tex")
+    (PAPER / "tables" / "tab_c2c1_deviations.tex").write_text(deviations_table(r1), encoding="utf-8")
+    print("written generated/c2c1_numbers.tex, tables/tab_gates.tex, tables/tab_c2c1_tests.tex, tables/tab_c2c1_deviations.tex")
 
 
 if __name__ == "__main__":

@@ -75,6 +75,10 @@ def deviations(g, L):
          "H4 composition adjustment as for P3 in registration~1; A0-3 kept with G-cells; registration-1 SAA rule; "
          "sensitivity scope; D1/D3 descriptive.",
          "Fixed in \\texttt{models-da-v1.0.0} before linkage; accepted by the first author without independent review."),
+        ("Prior exposure", "--",
+         "All-cell SNCA, OXPHOS and lysosome phenotypes were linked to clinical data in registration~1; "
+         "phenotype choice used reliability values known at drafting.",
+         "Disclosed in the registration. No DA-neuron phenotype was linked to any clinical, imaging or SAA variable before filing."),
         ("Post-hoc additions", "--",
          "Batch check (\\texttt{explore-II-v0.1.0}); eQTL attrition counts.",
          "Labelled exploratory; specified and tagged before running."),

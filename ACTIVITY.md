@@ -8,6 +8,16 @@ Progress record for the FOUNDIN-PD (PPMI Project 150) cell-to-clinic analysis. T
 
 ---
 
+## 2026-12-28 (local session): Section V (Deviations from the Registrations) written
+
+- New paper/sections/deviations.tex: intro paragraph (tags before data, failed versions listed, no registered hypothesis/model/threshold/rule changed after clinical data), one paragraph per registration, then both tables.
+- New generated table tables/tab_c2c1_deviations.tex (scripts/paper_c2c1.py, `deviations_table`), from this log: A0-4 v0.1.0 fail / v0.2.0 partial and the "partial allows linkage" decision (after v0.2.0, before clinical data); A0-4 analysis set (79 donor lines, control excluded); primary DA phenotype changed before filing; analytic power overstated, simulation added after filing; implementation readings fixed in `prereg-v1.0.0`; prior exposure; exploratory E1-E5 / composition check not reported in the paper.
+- tables/tab_c2c2_deviations.tex: new "Prior exposure" row (all-cell phenotypes linked in registration 1; no DA-neuron phenotype linked before filing).
+- The data-handling disclosures (identifiers printed to the local chat) are **not** in the paper; that is the user's decision.
+- Build: 0 errors, 0 undefined, 0 overfull; 13 pages (page 13: 6 lines of references).
+
+---
+
 ## 2026-12-28 (local session): Data and Code Availability; Acknowledgment updated
 
 - Data and Code Availability (paper/main.tex): OSF s6w9c and 4pzxa; GitHub repo; Zenodo 24156791, 24494010, 24526514; participant-level data not shareable by the authors; PPMI (Study Data downloaded 2026-11-12, Curated Data Cut v.2026-08-10) and FOUNDIN-PD under their DUAs; Jerber eQTL summary statistics (Zenodo 4651413).
