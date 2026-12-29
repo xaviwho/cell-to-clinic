@@ -8,6 +8,17 @@ Progress record for the FOUNDIN-PD (PPMI Project 150) cell-to-clinic analysis. T
 
 ---
 
+## 2026-12-29 (local session): Review-3 results written into the paper
+
+- **New generator** `scripts/paper_review3.py` (reads committed `results/` only). It writes `paper/generated/c2c_rthree_numbers.tex` and `paper/tables/tab_robust.tex`, one table combining the earlier post-hoc re-analyses (multiplicity, equivalence) with the batch and model checks. `tab_posthoc.tex` is removed; `posthoc_revision.py` no longer writes a table (v1.0.3, output only; its results file is byte-identical).
+- **Results IV-E:** batch-structure paragraph (batches 1-2 pooled; batch 5 all genetic PD, highest D2, slowest progression, longest duration). It states that donor characteristics and batch move together and this design cannot separate them, and gives the leave-one-batch-out ranges.
+- **Results IV-F**, renamed "...Classifications and the Model": the multiplicity/equivalence paragraph is shortened, and a model paragraph is added (specification, convergence, heavy-tailed residuals, influence, quadratic time, covariate sensitivity, type-I error, coverage, donor bootstrap).
+- **Abstract, Discussion, Conclusion:** "donor and batch effects could not be separated" added. The Discussion adds the convergent post-hoc evidence; Limitations adds the heavy-tailed residuals and model SE < bootstrap SE.
+- **Section V history and deviations table:** list the batch/model checks.
+- **Build:** 0 errors, 0 undefined, 0 overfull. Abstract 249 words. **14 pages (limit), page 14 nearly full.**
+
+---
+
 ## 2026-12-29 (local session): review-3 results committed (full run by the user, exported with batches 1-2 pooled)
 
 **EXPLORATORY, POST HOC.** The user ran `scripts/review3_batch_model.py` at commit `ce88440`; the analysis code there is identical to tag `review3-v1.0.0`. It ran with 500 replicates, in 2,444 s. Claude ran only `review3_export.py` on the aggregate output; the public `results/c2c2_review3.json` has batch groups 1-2 (13), 3 (15), 4 (13) and 5 (6). The refit reproduces the registered primary beta3 (−0.566).

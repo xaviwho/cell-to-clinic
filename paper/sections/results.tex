@@ -138,21 +138,42 @@ consistent with the change in the estimate when it was replaced by batch dummies
 correlation was not significant and $r_B$ rests on five points, so the decomposition does not show
 that within-batch donor variation supports the association.
 
-\subsection{Exploratory, Post Hoc: Robustness of the Classifications}\label{sec:res_posthoc}
-These re-analyses use only the committed estimates (code tagged before running) and were not
-registered (Table~\ref{tab:posthoc}). \emph{Outcome-dependent gate.} With the tests removed by A0-5
-restored, the registration-1 motor family ($m = \ccrevHoneM$) and the registration-II secondary
-family ($m = \ccrevSecM$) had \ccrevHoneSup{} and \ccrevSecSup{} supported tests, so the gate changed
-no supported/not-supported decision. \emph{Study-wide multiplicity.} Over all \ccrevAllM{}
-confirmatory tests of both registrations, the primary H1-DA had BH $q = \ccrevAllQ$ (Holm
-$p = \ccrevAllHolm$), and no test had $q < 0.05$; with the gate-removed tests added
-($m = \ccrevAllMplus$), $q = \ccrevAllQplus$. \emph{Equivalence.} At $\Delta = 0.30$ no test was
-equivalent; at 0.50, \ccrevEqOneFifty{} registration-1 and \ccrevEqTwoFifty{} registration-II tests
-were. With Bonferroni-adjusted TOST within each family at 0.40, \ccrevEqOneAdj{} registration-1 and
-\ccrevEqTwoAdj{} registration-II tests remained equivalent. The equivalence classes are therefore
-per test and depend on the margin.
+\emph{Batch structure and influence.} With the two smallest batches pooled, so that no summary rests
+on fewer than five donors, the \ccrtNbatchGroups{} batch groups differed in donor characteristics
+as well as in D2. Batch~5 (\ccrtBfiveN{} donors) consisted of genetic PD only, had the highest mean
+D2 (\ccrtBfiveDtwo{} SD), the slowest mean progression (\ccrtBfiveSlope{} against \ccrtOtherSlope{}
+UPDRS~III points per year in the other batches) and the longest disease duration at baseline
+(\ccrtBfiveDur{} years); batch~4 had the lowest mean D2 (\ccrtBfourDtwo). Donor characteristics and
+batch therefore move together, and this design cannot separate them. Leaving out one batch at a time
+gave $\hat\beta_3$ from \ccrtLoboPmax{} ($p = \ccrtLoboPmaxP$, without batch~\ccrtLoboPmaxB) to
+\ccrtLoboPmin{} ($p = \ccrtLoboPminP$, without batch~\ccrtLoboPminB), and from \ccrtLoboSmax{} to
+\ccrtLoboSmin{} with batch dummies, none of the latter with $p < 0.05$; the sign was negative in all
+\ccrtLoboNfits{} fits.
 
-\input{tables/tab_posthoc}
+\subsection{Exploratory, Post Hoc: Robustness of the Classifications and the Model}\label{sec:res_posthoc}
+These checks were not registered; each ran from code tagged before running, and the first three
+use only the committed estimates (Table~\ref{tab:robust}). With the tests removed by the
+outcome-dependent gate A0-5 restored, no family gained a supported test. Over all \ccrevAllM{}
+confirmatory tests of both registrations, no test had $q < 0.05$ (primary: BH $q = \ccrevAllQ$; with
+the gate-removed tests, $q = \ccrevAllQplus$). No test was equivalent at $\Delta = 0.30$, and with
+family-adjusted TOST at 0.40 only \ccrevEqOneAdj{} and \ccrevEqTwoAdj{} remained so, so the
+equivalence classes are per test and depend on the margin.
+
+\emph{Model.} The primary model has \ccrtNfixed{} fixed effects (\ccrtNfixedB{} with batch dummies)
+and correlated random intercepts and slopes; both fits converged without a fallback. Conditional
+residuals were symmetric but heavy-tailed (excess kurtosis \ccrtKurt; \ccrtGtThree\% beyond
+$\pm 3$ SD), and no donor moved $\hat\beta_3$ by more than \ccrtInfl{} SE. Quadratic time terms were
+not needed ($p = \ccrtQuadP$ and \ccrtQuadPP), but adding them reduced $\hat\beta_3$ to
+\ccrtQuadBeta. With fewer covariates the estimate was smaller: \ccrtCovNone{} ($p = \ccrtCovNoneP$)
+with none, \ccrtCovOd{} ($p = \ccrtCovOdP$) with age at onset and disease duration only, and
+\ccrtCovOdb{} ($p = \ccrtCovOdbP$) with batch added. In \ccrtReps{} simulations on the observed
+design, the test had a type-I error of \ccrtTypeOne\% (MC SE \ccrtTypeOneSE\%; \ccrtTypeOneB\% with
+batch dummies) and the 95\% CI covered the true value in \ccrtCover\%. A donor-level bootstrap,
+which does not assume normal residuals, gave a standard error of \ccrtBootSE{} against the model's
+\ccrtModelSE{} and a 95\% interval of \ccrtBootLo{} to \ccrtBootHi{} (\ccrtBootLoB{} to \ccrtBootHiB{}
+with batch dummies).
+
+\input{tables/tab_robust}
 
 \subsection{Exploratory, Post Hoc: Simulations of the Stability Gate}\label{sec:res_sim}
 To see what the stability gate can and cannot do under this sampling design, we simulated

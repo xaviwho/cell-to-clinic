@@ -5,7 +5,6 @@ Reads only committed results/ (no participant-level data, no data/ access):
 Writes:
   results/c2c_posthoc_revision.json   all numbers below
   paper/generated/c2c_rev_numbers.tex \\newcommand macros (prefix \\ccrev)
-  paper/tables/tab_posthoc.tex        one table of the re-analyses
 
 Analyses (none registered; all labelled post hoc in the paper):
   A  Gate-restored families: BH q recomputed with the tests removed by the outcome-dependent
@@ -182,9 +181,9 @@ def main():
                    "\\footnotesize\n\\begin{tabular}{p{3.1cm}p{4.8cm}}\n\\toprule\nAnalysis & Result \\\\\n\\midrule\n"]
     tab += [f"{a} & {b} \\\\\n" for a, b in rows]
     tab.append("\\bottomrule\n\\end{tabular}\n\\end{table}\n")
-    (PAPER / "tables" / "tab_posthoc.tex").write_text("".join(tab), encoding="utf-8")
+    # v1.0.3: the table moved to scripts/paper_review3.py (tables/tab_robust.tex); not written here.
     print("CI rebuild max |diff|:", f"{worst:.1e}")
-    print("written results/c2c_posthoc_revision.json, generated/c2c_rev_numbers.tex, tables/tab_posthoc.tex")
+    print("written results/c2c_posthoc_revision.json, generated/c2c_rev_numbers.tex")
 
 
 if __name__ == "__main__":

@@ -26,8 +26,13 @@ true effect \cite{ioannidis2008inflated,button2013power}; the 90\% CI of the par
 how batch is modeled. The registered medium covariate captured only \cctwoMediaShareD\% of the
 between-batch variance of the phenotype, and replacing it with batch dummies, a registered
 sensitivity analysis, gave partial $r = \ccrevBatchR$ (90\% CI \ccrevBatchRlo{} to
-\ccrevBatchRhi), which would be classed \ccrevBatchClass. We regard this batch-adjusted estimate as
-the better guide to the donor-level association.
+\ccrevBatchRhi), which would be classed \ccrevBatchClass. We regard this batch-adjusted estimate as the better guide to the donor-level association. The
+post-hoc checks point the same way (Sections~\ref{sec:res_batch} and~\ref{sec:res_posthoc}): fewer
+covariates, quadratic time and \ccrtLoboNsmaller{} of the \ccrtLoboN{} leave-one-batch-out fits gave
+smaller estimates, and a donor-level bootstrap put the standard error about half again above the
+model's. Batch~5 combined genetic PD only, the highest SNCA and the slowest progression, so donor
+characteristics and batch move together, and this design cannot separate a donor-level association
+from batch structure.
 
 Other analyses point the same way but do not settle the question. The sign of $\hat\beta_3$ was
 negative in every sensitivity analysis and in every leave-one-out fit, and the all-cell SNCA
@@ -101,6 +106,7 @@ measured at a single time point in vitro and do not reflect the aged, diseased e
 patient's brain. The FOUNDIN-PD positive control was met only partially. The registered decision rule and equivalence margin of $\pm 0.40$ are conventions: at $\pm 0.30$ no
 test was equivalent, and with family adjustment few remained so. The stability gate of
 registration~1 rests on one control line, and the DA-neuron label was not validated against an
-independent cell-identity reference. Implementation choices not fixed by the registration text were made before linkage but
+independent cell-identity reference. Residuals of the linkage model were heavy-tailed, and the
+model-based standard error was smaller than the donor-bootstrap one. Implementation choices not fixed by the registration text were made before linkage but
 accepted by the first author without independent review (Table~\ref{tab:deviations}). Finally,
 the batch decomposition was specified after the primary result was seen and is exploratory.

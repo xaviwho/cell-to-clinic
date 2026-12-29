@@ -80,7 +80,7 @@ def deviations(g, L):
          "phenotype choice used reliability values known at drafting.",
          "Disclosed in the registration. No DA-neuron phenotype was linked to any clinical, imaging or SAA variable before filing."),
         ("Post-hoc additions", "--",
-         "Batch check (\\texttt{explore-II-v0.1.0}); eQTL attrition counts; re-analyses of the committed estimates (\\texttt{posthoc-rev}).",
+         "Batch check (\\texttt{explore-II-v0.1.0}); eQTL attrition counts; re-analyses of the committed estimates (\\texttt{posthoc-rev}); batch and model checks (\\texttt{review3}).",
          "Labelled exploratory; specified and tagged before running."),
     ]
     out = [HEADER, "% Rows only; the table is assembled in paper/sections/deviations.tex.\n"]
