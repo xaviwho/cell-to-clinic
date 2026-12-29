@@ -8,6 +8,29 @@ Progress record for the FOUNDIN-PD (PPMI Project 150) cell-to-clinic analysis. T
 
 ---
 
+## 2026-12-29 (local session): review 4, part B scripts written (for the user to run; tag review4-v1.0.0)
+
+**EXPLORATORY, POST HOC.** Claude wrote these scripts but did not run them on any real data, because of the PPMI AI-tools policy. The user runs them, and Claude reads only the aggregate output in `results/`.
+
+- `scripts/review4_cell.py` (no clinical data) has three steps:
+  - `thresholds`: DA-label threshold sweep. It recomputes D2 at t* = -0.10 and at stricter thresholds from the stored cell scores, and checks that the value at t* reproduces `lines_da.csv`. It reports the ICC, DA cells per run and G-cells exclusions per threshold. Per-run values stay local in `data/derived/review4/`.
+  - `eqtl`: G-eQTL restricted to the pairs testable in all three pseudobulks (kappa, pi1, null, effect-size correlation).
+  - `a04`: A0-4 cross-validation details. It reports the per-repeat AUC distribution, skipped folds, low-yield lines per fold, the permutation null 95th percentile and a stratified-fold sensitivity, and checks that the registered AUC reproduces 0.72.
+- `scripts/review4_clinical.py` (same inputs as review 3) covers:
+  - cohort and visit flow, and a baseline table (NSD-ISS categories merged to at least 5 donors each);
+  - OFF visits split into untreated vs treated-but-OFF, plus a primary refit on untreated visits only;
+  - NSD-ISS, with a dichotomised H3;
+  - batch overlap (groups 1-2/3/4/5; SMDs; R^2 of batch);
+  - within-batch-centred D2 (alone, with batch dummies, and within + between together);
+  - the 44 A0-1 donors;
+  - SBR with at least 2 scans (registration II D2/D4, registration 1 P2-P4);
+  - a donor bootstrap stratified by batch;
+  - primary refits at each DA threshold.
+  - It checks that the refit equals the committed beta3 and stops if any donor ID appears in the output.
+- A smoke test of the clinical functions on fake data passed. The cell script could not be tested without the data.
+
+---
+
 ## 2026-12-29 (local session): review 4 (three-reviewer report), part A: text, figures, aggregate and synthetic analyses
 
 All of this work uses committed aggregates (`results/`) or synthetic data only. Nothing touched participant-level data.
