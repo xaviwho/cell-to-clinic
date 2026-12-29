@@ -50,7 +50,7 @@ control: call rate $\ge 0.95$, MAF $\ge 0.05$, Hardy--Weinberg $p \ge 10^{-6}$; 
 autosomal SNPs).
 
 \emph{Clinical data:} PPMI \cite{marek2011ppmi} provides longitudinal follow-up of the same donors.
-The primary outcome is the OFF-state MDS-UPDRS Part~III total \cite{goetz2008mdsupdrs}; a visit is
+The primary outcome is the OFF-state MDS-UPDRS Part~III total (MDS-UPDRS~III) \cite{goetz2008mdsupdrs}; a visit is
 OFF if the donor was untreated or the exam was recorded in the OFF state, and repeated exams on one
 date are averaged. Secondary outcomes are the mean left/right putamen specific binding ratio (SBR)
 from DaTscan, CSF $\alpha$-synuclein seed amplification (SAA) status (earliest valid assay)
@@ -219,7 +219,7 @@ Y_{ij} = \beta_0 + \beta_1 t_{ij} + \beta_2 P_i + \beta_3 P_i t_{ij}
 \end{multline}
 with $(b_{0i}, b_{1i})^\top \sim \mathcal{N}(\mathbf{0}, \boldsymbol{\Sigma}_b)$ and
 $\varepsilon_{ij} \sim \mathcal{N}(0, \sigma^2)$. The parameter of interest is $\beta_3$: the
-difference in progression rate (UPDRS~III points per year) between donors whose phenotypes differ
+difference in progression rate (MDS-UPDRS~III points per year) between donors whose phenotypes differ
 by one SD, with the covariates held fixed. In matrix form,
 $\mathbf{y}_i \sim \mathcal{N}(\mathbf{X}_i\boldsymbol{\beta}, \mathbf{V}_i)$ with
 $\mathbf{V}_i = \mathbf{Z}_i\boldsymbol{\Sigma}_b\mathbf{Z}_i^\top + \sigma^2\mathbf{I}$ and
@@ -257,23 +257,21 @@ least squares, $P_i = \alpha_0 + \alpha_1 Z_i + \boldsymbol\gamma^\top\mathbf{c}
 with $\nu = n - p$ residual degrees of freedom.
 
 \subsection{Effect Size, Equivalence and Decision Rule}\label{sec:decision}
-Each test is reported as a partial correlation,
+Each test is reported as a $t$-derived standardised effect size (the partial correlation for least squares),
 \begin{equation}
 r = \frac{t}{\sqrt{t^2 + \nu}},
 \label{eq:partialr}
 \end{equation}
 which is monotone in $t$. The 90\% CI of the coefficient,
 $\hat\beta \pm t_{0.95,\nu}\,\widehat{\mathrm{SE}}$, therefore maps to a 90\% CI
-$[r_{\mathrm{lo}}, r_{\mathrm{hi}}]$ of $r$. The test is \emph{equivalent} to zero within the
-bound $\Delta = 0.40$ if
+$[r_{\mathrm{lo}}, r_{\mathrm{hi}}]$ of $r$. The test is classed \emph{equivalent}, i.e.\ within the prespecified test-scale margin $\Delta = 0.40$, if
 \begin{equation}
 E = \mathbb{1}\!\left[-\Delta < r_{\mathrm{lo}}\ \wedge\ r_{\mathrm{hi}} < \Delta\right],
 \label{eq:tost}
 \end{equation}
-which is the two one-sided tests (TOST) procedure at $\alpha = 0.05$ \cite{lakens2017equivalence}.
+which is the two one-sided tests (TOST) procedure at $\alpha = 0.05$ \cite{lakens2017equivalence}: equivalently, $p_{\mathrm{TOST}} = \max\{F_\nu(t - t_\Delta),\, 1 - F_\nu(t + t_\Delta)\} < 0.05$, with $t_\Delta = \Delta\sqrt{\nu/(1-\Delta^2)}$ the $t$ at which $r = \Delta$.
 Equivalence is assessed per test, without adjustment within a family. The mapping (\ref{eq:partialr}) is exact for least squares and approximate for the mixed model with
-Satterthwaite $\nu$, so $r$ is read as a standardised effect size, not as a share of explained
-variance. The margin $\Delta = 0.40$ is a convention for a large correlation, not a clinically
+Satterthwaite $\nu$, so $r$ is a $t$-derived standardised effect size, not a share of explained variance. The margin $\Delta = 0.40$ is a convention for a large correlation, not a clinically
 derived threshold; classes at
 other margins and with family adjustment are given in Section~\ref{sec:res_posthoc}.
 Within a family of $m$ tests, $p$-values are converted to BH $q$-values \cite{benjamini1995fdr},
@@ -309,12 +307,11 @@ exploratory.
 
 \subsection{Hypotheses}\label{sec:hypotheses}
 \emph{Registration~1} tests the all-cell phenotypes retained by A0-2 against four outcomes, each a
-BH family: H1, UPDRS~III slope; H2, SBR slope; H3, SAA status and NSD-ISS stage.
-\emph{Registration~II} has one primary test, H1-DA: $\beta_3$ for D2 on the OFF-state UPDRS~III,
-two-sided $\alpha = 0.05$. A secondary BH family holds D4 on UPDRS~III (if A0-5 passes), D2 and D4 on
-SBR slope, SAA and NSD-ISS. A separate single test, H4, asks whether the registration-1 exploratory
-OXPHOS signal survives a change of assay: HALLMARK OXPHOS in day-65 bulk RNA, composition-adjusted
-as in (\ref{eq:resid}), on UPDRS~III. The registered sensitivity analyses of H1-DA are: old DA label;
+BH family: H1, MDS-UPDRS~III slope; H2, SBR slope; H3, SAA status and NSD-ISS stage.
+\emph{Registration~II} has one primary test, H1-DA: $\beta_3$ for D2 on the OFF-state MDS-UPDRS~III,
+two-sided $\alpha = 0.05$. A secondary BH family holds D4 on MDS-UPDRS~III (if A0-5 passes), D2 and D4 on
+SBR slope, SAA and NSD-ISS. A separate single test, H4, is a cross-assay check in the same lines of whether the registration-1 exploratory OXPHOS signal survives a change of assay: HALLMARK OXPHOS in day-65 bulk RNA, composition-adjusted
+as in (\ref{eq:resid}), on MDS-UPDRS~III. The registered sensitivity analyses of H1-DA are: old DA label;
 composition-adjusted D2; idiopathic PD only; five-level batch dummies in place of the medium
 covariate; leave-one-donor-out range of $\hat\beta_3$; and visits within 5 years of diagnosis.
 Registration~II was written after the results of registration~1 were known and uses the same donors
@@ -323,7 +320,7 @@ outcomes had already been examined, not an independent replication.
 
 \subsection{Exploratory Batch Decomposition}\label{sec:batchmethod}
 After the primary result was seen to weaken under batch adjustment, one post-hoc analysis was
-specified and tagged before it ran. With per-donor OLS slopes $\hat s_i$ of UPDRS~III on time
+specified and tagged before it ran. With per-donor OLS slopes $\hat s_i$ of MDS-UPDRS~III on time
 ($\ge 3$ OFF visits), batch $b(i) \in \{1,\dots,5\}$ and $x_i$ = standardised D2, it measures
 batch structure, $R^2_x = \sum_b n_b(\bar x_b - \bar x)^2 / \sum_i (x_i - \bar x)^2$ (and likewise
 for $\hat s$), and splits the association into within- and between-batch parts:

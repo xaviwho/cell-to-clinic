@@ -131,14 +131,15 @@ def gates_table(r1, pre, c2):
         ("\\multicolumn{4}{l}{\\emph{Registration 1 (all-cell phenotypes)}}",),
         ("A0-6 Reproduction", "$r(\\%\\mathrm{TH}^+) \\ge 0.80$ vs.\\ published",
          f"$r = {r1['reproduction']['r_th']:.3f}$ ($n={r1['reproduction']['n']}$)", r1["reproduction"]["verdict"]),
-        ("A0-4 Positive control", "day-0 CV AUC $\\ge 0.75$, $p<0.05$",
-         f"AUC {r1['A0_4']['cv_auc_mean']:.2f}, $p={fp(r1['A0_4']['perm_p'])}$", r1["A0_4"]["verdict"]),
+        ("A0-4 Positive control", "day-0 CV AUC $\\ge 0.75$, $p<0.05$ (partial: $\\ge 0.65$)",
+         f"AUC {r1['A0_4']['cv_auc_mean']:.2f}, $p={fp(r1['A0_4']['perm_p'])}$ (v0.1.0 failed, AUC {f2(r1['A0_4']['v010_auc'])})",
+         f"{r1['A0_4']['verdict']}; proceeding amended$^\\dagger$"),
         ("A0-2 Stability", "$\\mathrm{ICC} \\ge 0.5$",
          ", ".join(f"{k} {f2(a2[k]['icc'])}" for k in ("P1", "P2", "P3", "P4")), "P1 fail; P2--P4 pass"),
         ("A0-3 Cells", "$\\ge 1{,}000$ QC cells per run", f"{r1['A0_3']['n_donor_lines_excluded']} line excluded", "pass"),
         ("A0-1 Linkage", "$\\ge 30$ donors with $\\ge 3$ OFF visits over $\\ge 2$\\,y",
          f"{r1['A0_1']['n_meeting_rule']}/{r1['A0_1']['n_pd_donors']}", ok(r1["A0_1"]["pass"])),
-        ("A0-5 Coherence", "$\\ge 80\\%$ member genes share sign",
+        ("A0-5 Coherence$^\\ddagger$", "$\\ge 80\\%$ member genes share sign",
          f"P3 {pct(r1['A0_5']['P3']['share_same_sign'])}\\%, P4 {pct(r1['A0_5']['P4']['share_same_sign'])}\\%", "fail (both)"),
         ("\\multicolumn{4}{l}{\\emph{Registration II (DA-neuron phenotypes)}}",),
         ("G-cells", "$\\ge 100$ DA cells per run", f"{pre['G_cells']['donor_lines_excluded']} lines excluded", "pass"),
@@ -148,10 +149,10 @@ def gates_table(r1, pre, c2):
         ("G-eQTL", "concordance $\\ge 0.70$, $\\pi_1 \\ge 0.30$, both $>$ null P95",
          f"{f2(g['sign_concordance'])}, {f2(g['pi1'])} ($m={g['n_tested']}$)", "pass"),
         ("A0-1 Linkage", "as registration 1", f"{c2['m']['A0_1']['n_meeting_rule']}/{c2['m']['sample']['n_after_G_cells']}", "pass"),
-        ("A0-5 Coherence (D4)", "$\\ge 80\\%$ member genes share sign",
+        ("A0-5 Coherence (D4)$^\\ddagger$", "$\\ge 80\\%$ member genes share sign",
          f"{pct(c2['m']['A0_5_D4']['share_same_sign'])}\\% of {c2['m']['A0_5_D4']['n_genes']}", "fail"),
     ]
-    out = [HEADER, "\\begin{table*}[t]\n\\centering\n\\caption{Gates of both registrations: rule fixed before the data were seen, observed value, verdict.}\n",
+    out = [HEADER, "\\begin{table*}[t]\n\\centering\n\\caption{Gates of both registrations: registered rule, observed value, verdict. $^\\dagger$What a partial A0-4 result allows was not registered and was decided after the result, before clinical data (Section~\\ref{sec:deviations}). $^\\ddagger$Outcome-dependent: refits the linkage model.}\n",
            "\\label{tab:gates}\n\\footnotesize\n\\begin{tabular}{p{2.9cm}p{5.4cm}p{5.6cm}p{2.4cm}}\n\\toprule\n",
            "Gate & Rule & Observed & Verdict \\\\\n\\midrule\n"]
     out += [(r[0] if len(r) == 1 else " & ".join(r)) + " \\\\\n" for r in rows]
@@ -177,31 +178,33 @@ def tests_table(r1):
 
 
 def deviations_table(r1):
+    """Rows in chronological order; the stage of each is printed under its item."""
     a4 = r1["A0_4"]
+    st = lambda item, stage: f"{item}\\newline{{\\scriptsize\\itshape {stage}}}"
     rows = [
-        ("A0-4 positive control",
+        (st("Primary DA phenotype", "drafting"), "\\%TH$^+$ cells (draft).",
+         "Published DA-neuron fraction (P1); \\%TH$^+$ kept as the reproduction gate A0-6.",
+         "Changed before filing, on cellular evidence only (\\%TH$^+$ batch-sensitive)."),
+        (st("A0-4 positive control", "before filing"),
          "Day-0 CV AUC $\\ge 0.75$ (pass) or $\\ge 0.65$ with $p < 0.05$ (partial); a failure stops clinical testing.",
          f"\\texttt{{day0-gate-v0.1.0}} (own TH$^+$ outcome) failed, AUC {f2(a4['v010_auc'])}; "
          f"\\texttt{{v0.2.0}} (exact replication of the published classifier) partial, AUC {f2(a4['cv_auc_mean'])} vs.\\ 0.85.",
          "Both ran before filing. That a partial result allows linkage, with the shortfall reported, was decided after "
          "v0.2.0 and before any clinical data; both versions are reported."),
-        ("A0-4 analysis set", "All rows of the published yield table.",
+        (st("A0-4 analysis set", "before filing"), "All rows of the published yield table.",
          f"{a4['n']} donor lines ({a4['n_high']} high / {a4['n_low']} low yield).",
          "Control line excluded: its rows cannot be linked to its batch-specific day-0 samples, and it would leak across folds."),
-        ("Primary DA phenotype", "\\%TH$^+$ cells (draft).",
-         "Published DA-neuron fraction (P1); \\%TH$^+$ kept as the reproduction gate A0-6.",
-         "Changed before filing, on cellular evidence only (\\%TH$^+$ batch-sensitive)."),
-        ("Power", "Analytic power in the registration.",
+        (st("Prior exposure", "before filing"), "--",
+         "Reliability values known at drafting; two rows of a public table and one aggregate A0-3 count seen before the tag.",
+         "Disclosed; no clinical variable was examined before filing."),
+        (st("Implementation readings", "after filing, before clinical data"), "Not specified in the registered text.",
+         "H2 fitted on donors with $\\ge 1$ scan; age at symptom onset; NSD-ISS integer stage; month/year dates set to day 15.",
+         "Fixed in \\texttt{prereg-v1.0.0} before clinical data were accessed."),
+        (st("Power", "after filing, before clinical results"), "Analytic power in the registration.",
          "Simulation added after filing; both reported.",
          "The analytic figures ignored the slope parameters and slope-estimation noise and overstated power; "
          "noted before any clinical result."),
-        ("Implementation readings", "Not specified in the registered text.",
-         "H2 fitted on donors with $\\ge 1$ scan; age at symptom onset; NSD-ISS integer stage; month/year dates set to day 15.",
-         "Fixed in \\texttt{prereg-v1.0.0} before clinical data were accessed."),
-        ("Prior exposure", "--",
-         "Reliability values known at drafting; two rows of a public table and one aggregate A0-3 count seen before the tag.",
-         "Disclosed; no clinical variable was examined before filing."),
-        ("Exploratory analyses", "--",
+        (st("Exploratory analyses", "after registration-1 results"), "--",
          "E1--E5 and a composition check (\\texttt{explore-v0.2.1}, \\texttt{v0.3.0}).",
          "Labelled exploratory and tagged before running; \\texttt{v0.2.0} superseded after an ID-mapping fix. "
          "Not reported here; logged in the repository."),

@@ -8,6 +8,35 @@ Progress record for the FOUNDIN-PD (PPMI Project 150) cell-to-clinic analysis. T
 
 ---
 
+## 2026-12-29 (local session): review 4 (three-reviewer report), part A: text, figures, aggregate and synthetic analyses
+
+All of this work uses committed aggregates (`results/`) or synthetic data only. Nothing touched participant-level data.
+
+- **Whole-workflow simulation** (`scripts/sim_workflow.py`, tags `sim-workflow-v1.0.0`; `v1.0.1` changed only the table layout, results identical; synthetic; post hoc):
+  - Design: 79 lines in 5 batches of the observed sizes, a 20-gene pathway score with D2's batch share (0.20), about 11 irregular visits per donor (slope reliability 0.60), and a two-stage analysis.
+  - Arms: ungated, stability, outcome-free (stability plus a genetic positive control) and full (plus coherence). Classes are reported **among the tests run**, and a test not run counts as an abstention.
+  - Results: the outcome-free gates abstain but leave the classes of the tests they admit unchanged. With a true association, an unstable phenotype was classed equivalent in 60% of tests run vs 62% ungated. The earlier claim "the gate reduces false equivalence" held only per study, through abstention, and is corrected.
+  - The outcome-dependent coherence gate raised false positives among the tests it admitted: 5% to 9% under the null, and 13% to 20% under batch confounding. Batch dummies brought the ungated rate back to 5%.
+  - Output: `results/c2c_sim_workflow.json`. Table IV(b) is replaced.
+- **Per-test estimates** (`scripts/test_estimates.py`): beta with 95% CI in outcome units, r with 90% CI to 3 decimals, and an exact TOST p for all 28 rows. Output: `results/c2c_test_estimates.csv/.md`.
+  - The TOST call reproduces the registered equivalence call for every tested row (asserted).
+  - H4: upper bound 0.3997, p_TOST 0.0498.
+- **Figures 2-3:** CI endpoints within 0.005 of ±0.40 are printed to 3-4 decimals. The band is renamed "registered equivalence margin", and labels now read MDS-UPDRS III.
+  - `svg2pdf.py` now fails loudly if Edge does not rewrite the PDF. Edge only prints from PowerShell here, not from the sandboxed shell.
+- **Fig. 1:** shows the A0-4 verdicts (fail, then partial; the proceeding decision was amended), marks A0-5 as outcome-dependent, and reads "excluded from confirmatory testing; descriptive estimate".
+- **Table II:** the caption is qualified, and daggers mark the A0-4 amendment and the outcome-dependent A0-5. **Table V:** rows are chronological, with a stage line under each item.
+- **Text:**
+  - "within the prespecified ±0.40 margin per test" replaces "equivalent to zero".
+  - "t-derived standardised effect size" is used for r, and the TOST p is defined.
+  - MDS-UPDRS III is used throughout.
+  - H4 is described as a cross-assay check.
+  - The abstract and conclusion qualify "thresholds fixed in advance" / "every analysis".
+  - 95% CIs are given in outcome units for the primary (-1.10 to -0.03) and for S4 (-0.95 to 0.21).
+- **Not done here (needs the user):** the ethics/consent statement; the user-run analyses (part B).
+- **Build:** 0 errors, 0 undefined, 0 overfull. Abstract 249 words. **14 pages.**
+
+---
+
 ## 2026-12-29 (local session): Review-3 results written into the paper
 
 - **New generator** `scripts/paper_review3.py` (reads committed `results/` only). It writes `paper/generated/c2c_rthree_numbers.tex` and `paper/tables/tab_robust.tex`, one table combining the earlier post-hoc re-analyses (multiplicity, equivalence) with the batch and model checks. `tab_posthoc.tex` is removed; `posthoc_revision.py` no longer writes a table (v1.0.3, output only; its results file is byte-identical).

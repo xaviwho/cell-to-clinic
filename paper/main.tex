@@ -27,6 +27,8 @@
 \input{generated/c2c_rev_numbers}
 \input{generated/c2c_sim_numbers}
 \input{generated/c2c_rthree_numbers}
+\input{generated/c2c_wf_numbers}
+\input{generated/c2c_est_numbers}
 
 \begin{document}
 % IEEE reference style: more than 6 authors -> first author et al. (entry in c2c_refs.bib)
@@ -65,16 +67,14 @@ course has not been tested with pre-specified analyses in Parkinson's disease (P
 single-cell RNA-sequencing phenotypes of iPSC-derived dopaminergic (DA) neuron cultures from
 FOUNDIN-PD to the same donors' longitudinal progression in the Parkinson's Progression
 Markers Initiative (PPMI). Linkage was the last of a series of gates (pipeline reproduction,
-technical stability, cell sufficiency, a genetic positive control and coherence), each with a threshold fixed in advance. Hypotheses, mixed models and decision rules were
+technical stability, cell sufficiency, a genetic positive control and coherence) with preset thresholds, one decision amended after its result. Hypotheses, mixed models and decision rules were
 pre-registered in two registrations (osf.io/s6w9c, osf.io/4pzxa), and each test was classed supported, equivalent or inconclusive. In the first registration, none of \cconeNtests{} confirmatory tests was
-supported; \cconeNeq{} were equivalent to zero and \cconeNinc{} inconclusive. The second, written
-after the first and in the same \cctwoN{} donors, tested DA-neuron phenotypes that passed a genetic
+supported; \cconeNeq{} lay within the $\pm 0.40$ margin and \cconeNinc{} were inconclusive. The second, written after the first in the same \cctwoN{} donors, tested DA-neuron phenotypes that passed a genetic
 positive control (published DA-neuron eQTLs replicated with sign concordance \cctwoConc). Its
 primary test associated higher SNCA expression in DA neurons with slower motor progression
-(\cctwoBeta{} MDS-UPDRS III points per year per SD, $p = \cctwoP$), but the estimate fell to
+(\cctwoBeta{} MDS-UPDRS Part III points per year per SD, $p = \cctwoP$), but the estimate fell to
 \cctwoBatchBeta{} ($p = \cctwoBatchP$) under the registered adjustment for differentiation batch,
-and correction across both registrations gave $q = \ccrevAllQ$. No association survived that correction, and donor and batch effects could not be separated; the
-SNCA signal is hypothesis-generating. Only large associations are
+and correction across both registrations gave $q = \ccrevAllQ$. Donor and batch effects could not be separated, and the SNCA signal is hypothesis-generating. Only large associations are
 detectable at this size, and batch must be balanced by design.
 \end{abstract}
 
@@ -109,12 +109,11 @@ pre-registration, disease progression, dopaminergic neurons, equivalence testing
 \section{Conclusion}\label{sec:conclusion}
 % Two paragraphs: conclusion, then future work. Numbers are generated macros.
 We linked phenotypes of iPSC-derived DA neurons from FOUNDIN-PD to the clinical progression of the
-same \cctwoN{} PPMI donors, with every analysis gated and pre-registered. Of the confirmatory tests, one was supported within its registration: higher SNCA expression in DA neurons was associated with slower motor progression
+same \cctwoN{} PPMI donors, with every confirmatory test pre-registered and gated; one gate decision was amended after its result, and all other analyses are labelled post hoc. Of the confirmatory tests, one was supported within its registration: higher SNCA expression in DA neurons was associated with slower motor progression
 ($\hat\beta_3 = \cctwoBeta$, $p = \cctwoP$), but the estimate fell to \cctwoBatchBeta{}
 ($p = \cctwoBatchP$) after adjustment for differentiation batch and was not significant after
 correction across both registrations; in this design donor and batch effects could not be
-separated. Most other associations were bounded within $\pm 0.40$ per
-test, and several phenotypes failed a stability or coherence gate before they
+separated. Most other associations lay within the prespecified $\pm 0.40$ margin per test, and several phenotypes failed a stability or coherence gate before they
 could be tested. Donor-level signal in iPSC neurons can therefore be tested against clinical
 progression, but at this sample size only large associations are detectable, and differentiation
 batch decides how much of an association survives. No association survived correction across both registrations: the SNCA result is a

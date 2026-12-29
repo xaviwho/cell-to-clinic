@@ -81,7 +81,7 @@ def main():
          f"R1 {e['R1']['0.30']['equivalent']}/{e['R1']['0.40']['equivalent']}/{e['R1']['0.50']['equivalent']}, "
          f"R2 {e['R2']['0.30']['equivalent']}/{e['R2']['0.40']['equivalent']}/{e['R2']['0.50']['equivalent']}; "
          f"family-adj.\\ 0.40: {C['family_adjusted_040']['R1']['equivalent']}, {C['family_adjusted_040']['R2']['equivalent']}"),
-        ("\\multicolumn{2}{l}{\\emph{Batch and model ($\\hat\\beta_3$, UPDRS~III points/y per SD)}}",),
+        ("\\multicolumn{2}{l}{\\emph{Batch and model ($\\hat\\beta_3$, MDS-UPDRS~III points/y per SD)}}",),
         ("Batch dummies (S4)", f"{f2(D['estimate'])} ($p = {fp(D['p'])}$); $r = {f2(D['r'])}$, 90\\% CI {f2(D['ci90'][0])} to {f2(D['ci90'][1])}"),
         ("Leave one batch out", f"{f2(pmax['estimate'])} to {f2(pmin['estimate'])}; with batch dummies "
                                 f"{f2(smax['estimate'])} to {f2(smin['estimate'])}"),

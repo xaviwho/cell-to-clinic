@@ -43,7 +43,7 @@ Ng et al.~\cite{ng2022neurons} & AD (early) & iPSC cortical neurons & Synapse lo
 Page et al.~\cite{page2022electrophysiological} & SCZ & iPSC neurons (28) & Electrophysiology & Per donor: clinical status, cognition \\
 Bye et al.~\cite{bye2025largescale} & ALS (sporadic) & iPSC motor neurons (100) & Survival, neurite degeneration & Per donor: survival \\
 \midrule
-\textbf{This work} & PD & iPSC DA neurons, FOUNDIN-PD (\cctwoN{} PD donors linked) & scRNA-seq: DA-neuron SNCA, OXPHOS, lysosome scores & Per donor, longitudinal: UPDRS~III slope, putamen SBR slope, SAA status, NSD-ISS; pre-registered, gated before linkage, classified by equivalence \\
+\textbf{This work} & PD & iPSC DA neurons, FOUNDIN-PD (\cctwoN{} PD donors linked) & scRNA-seq: DA-neuron SNCA, OXPHOS, lysosome scores & Per donor, longitudinal: MDS-UPDRS~III slope, putamen SBR slope, SAA status, NSD-ISS; pre-registered, gated before linkage, classified by equivalence \\
 \bottomrule
 \end{tabular}}
 \end{table*}
@@ -55,8 +55,7 @@ features of the donor \cite{drouinouellet2022agerelated}. A phenotype that is no
 a line cannot track differences between donors, and with a few dozen donors a flexible analysis can
 produce an association by chance. We therefore treat linkage as the last step of a sequence of
 \emph{gates}: tests of pipeline reproduction, technical stability, cell sufficiency, a positive
-control and coherence, each with a threshold fixed in advance and, except for one coherence check, computed before any
-clinical data are touched. Hypotheses,
+control and coherence, each with a registered threshold and, except for the coherence check, computed before any clinical data are touched; what a partial positive-control result allows was decided after that result. Hypotheses,
 models and decision rules were pre-registered \cite{nosek2018prereg}, and every test is classified by
 an equivalence rule \cite{lakens2017equivalence}, so that a null result can be reported as evidence
 against a large association rather than as a mere failure to reject.
@@ -67,18 +66,16 @@ The contributions of this paper are as follows.
 (Section~\ref{sec:methods}, Fig.~\ref{fig:gates}). Its components are established: donor-level
 pseudobulk analysis \cite{zimmerman2021practical}, reliability and positive-control checks, mixed
 models and equivalence tests. What the design adds is their arrangement into gates whose thresholds
-and consequences are registered, with every failure reported. Simulations on synthetic data show
-what the stability gate does and does not achieve.
+and consequences are registered, with every failure reported. Simulations on synthetic data show what each layer of gates does and does not achieve.
 \item A first registration on all-cell phenotypes of the FOUNDIN-PD lines: none of
-\cconeNtests{} confirmatory tests was supported; \cconeNeq{} were equivalent to zero within
-$\pm 0.40$ and \cconeNinc{} were inconclusive.
+\cconeNtests{} confirmatory tests was supported; \cconeNeq{} lay within the prespecified $\pm 0.40$ margin per test and \cconeNinc{} were inconclusive.
 \item A marker-module DA-neuron label and a genetic positive control (G-eQTL) showing that
 published DA-neuron eQTLs replicate in the labelled cells (and in the alternatives), used as gates
 for a second registration.
 \item A second registration on DA-neuron phenotypes, specified after the first in the same donors,
 reported with all registered sensitivity analyses, deviations and post-hoc robustness checks. Higher
 SNCA expression in DA neurons was associated with slower motor progression
-($\hat\beta_3 = \cctwoBeta$ UPDRS~III points per year per SD, $p = \cctwoP$, $n = \cctwoN$ donors),
+($\hat\beta_3 = \cctwoBeta$ MDS-UPDRS~III points per year per SD, $p = \cctwoP$, $n = \cctwoN$ donors),
 but the estimate fell to $\cctwoBatchBeta$ ($p = \cctwoBatchP$) when differentiation batch was
 adjusted for, and it was not significant after correction across both registrations
 ($q = \ccrevAllQ$).

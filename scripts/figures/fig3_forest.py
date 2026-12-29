@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "results" / "c2c1_registration1.json"
 OUT = ROOT / "paper" / "figures" / "fig3_forest.svg"
 NAMES = {"P2": "SNCA (P2)", "P3": "OXPHOS (P3)", "P4": "Lysosome (P4)"}
-FAMILIES = [("H1", "H1  UPDRS III slope (OFF state)"),
+FAMILIES = [("H1", "H1  MDS-UPDRS III slope (OFF state)"),
             ("H2", "H2  DaTscan putamen SBR slope"),
             ("H3_SAA", "H3  CSF α-syn SAA status"),
             ("H3_NSDISS", "H3  NSD-ISS stage")]

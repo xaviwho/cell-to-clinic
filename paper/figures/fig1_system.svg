@@ -3,66 +3,69 @@
 <rect width="1080" height="600" fill="#ffffff"/>
 <rect x="20" y="40" width="215" height="200" rx="6" fill="#ffffff" stroke="#222222" stroke-width="1.6"/>
 <text x="127.5" y="66" font-size="18" font-weight="bold" fill="#111111" text-anchor="middle">FOUNDIN-PD</text>
-<text x="127.5" y="92" font-size="17" fill="#444444" text-anchor="middle">iPSC-derived neurons</text>
-<text x="127.5" y="114" font-size="17" fill="#444444" text-anchor="middle">day-65 scRNA-seq</text>
-<text x="127.5" y="136" font-size="17" fill="#444444" text-anchor="middle">bulk RNA, day 0/65</text>
-<text x="127.5" y="158" font-size="17" fill="#444444" text-anchor="middle">SNP genotypes</text>
+<text x="127.5" y="90" font-size="17" fill="#444444" text-anchor="middle">iPSC-derived neurons</text>
+<text x="127.5" y="112" font-size="17" fill="#444444" text-anchor="middle">day-65 scRNA-seq</text>
+<text x="127.5" y="134" font-size="17" fill="#444444" text-anchor="middle">bulk RNA, day 0/65</text>
+<text x="127.5" y="156" font-size="17" fill="#444444" text-anchor="middle">SNP genotypes</text>
 <rect x="265" y="40" width="215" height="200" rx="6" fill="#f1f1f1" stroke="#222222" stroke-width="1.6"/>
 <text x="372.5" y="66" font-size="18" font-weight="bold" fill="#111111" text-anchor="middle">Single-cell processing</text>
-<text x="372.5" y="92" font-size="17" fill="#444444" text-anchor="middle">QC filter (3)</text>
-<text x="372.5" y="114" font-size="17" fill="#444444" text-anchor="middle">module scores (4)</text>
-<text x="372.5" y="136" font-size="17" fill="#444444" text-anchor="middle">DA-neuron label (5)</text>
-<text x="372.5" y="158" font-size="17" fill="#444444" text-anchor="middle">threshold t* (6)</text>
+<text x="372.5" y="90" font-size="17" fill="#444444" text-anchor="middle">QC filter (3)</text>
+<text x="372.5" y="112" font-size="17" fill="#444444" text-anchor="middle">module scores (4)</text>
+<text x="372.5" y="134" font-size="17" fill="#444444" text-anchor="middle">DA-neuron label (5)</text>
+<text x="372.5" y="156" font-size="17" fill="#444444" text-anchor="middle">threshold t* (6)</text>
 <rect x="510" y="40" width="215" height="200" rx="6" fill="#f1f1f1" stroke="#222222" stroke-width="1.6"/>
 <text x="617.5" y="66" font-size="18" font-weight="bold" fill="#111111" text-anchor="middle">Phenotype construction</text>
-<text x="617.5" y="92" font-size="17" fill="#444444" text-anchor="middle">pseudobulk (7)</text>
-<text x="617.5" y="114" font-size="17" fill="#444444" text-anchor="middle">gene-set score (8)</text>
-<text x="617.5" y="136" font-size="17" fill="#444444" text-anchor="middle">composition adj. (9)</text>
-<text x="617.5" y="158" font-size="17" fill="#444444" text-anchor="middle">z-score per model</text>
+<text x="617.5" y="90" font-size="17" fill="#444444" text-anchor="middle">pseudobulk (7)</text>
+<text x="617.5" y="112" font-size="17" fill="#444444" text-anchor="middle">gene-set score (8)</text>
+<text x="617.5" y="134" font-size="17" fill="#444444" text-anchor="middle">composition adj. (9)</text>
+<text x="617.5" y="156" font-size="17" fill="#444444" text-anchor="middle">z-score per model</text>
 <rect x="755" y="40" width="215" height="200" rx="6" fill="#e6eef8" stroke="#2b5797" stroke-width="1.6"/>
 <text x="862.5" y="66" font-size="18" font-weight="bold" fill="#111111" text-anchor="middle">Pre-link gates</text>
-<text x="862.5" y="92" font-size="17" fill="#444444" text-anchor="middle">A0-6 reproduction</text>
-<text x="862.5" y="114" font-size="17" fill="#444444" text-anchor="middle">A0-4 pos. control (10)</text>
-<text x="862.5" y="136" font-size="17" fill="#444444" text-anchor="middle">A0-2, G-icc (11)–(12)</text>
-<text x="862.5" y="158" font-size="17" fill="#444444" text-anchor="middle">A0-3, G-cells</text>
-<text x="862.5" y="180" font-size="17" fill="#444444" text-anchor="middle">G-eQTL (14)–(16)</text>
+<text x="862.5" y="90" font-size="17" fill="#444444" text-anchor="middle">A0-6 reproduction</text>
+<text x="862.5" y="110" font-size="17" fill="#444444" text-anchor="middle">A0-4 pos. control (10)</text>
+<text x="862.5" y="130" font-size="17" fill="#444444" text-anchor="middle">A0-4: fail, then partial*</text>
+<text x="862.5" y="150" font-size="17" fill="#444444" text-anchor="middle">A0-2, G-icc (11)–(12)</text>
+<text x="862.5" y="170" font-size="17" fill="#444444" text-anchor="middle">A0-3, G-cells</text>
+<text x="862.5" y="190" font-size="17" fill="#444444" text-anchor="middle">G-eQTL (14)–(16)</text>
 <rect x="20" y="270" width="215" height="105" rx="6" fill="#ffffff" stroke="#222222" stroke-width="1.6"/>
 <text x="127.5" y="296" font-size="18" font-weight="bold" fill="#111111" text-anchor="middle">PPMI</text>
-<text x="127.5" y="322" font-size="17" fill="#444444" text-anchor="middle">MDS-UPDRS III</text>
-<text x="127.5" y="344" font-size="17" fill="#444444" text-anchor="middle">DaTscan, SAA, NSD-ISS</text>
+<text x="127.5" y="320" font-size="17" fill="#444444" text-anchor="middle">MDS-UPDRS III</text>
+<text x="127.5" y="342" font-size="17" fill="#444444" text-anchor="middle">DaTscan, SAA, NSD-ISS</text>
 <rect x="265" y="270" width="215" height="105" rx="6" fill="#f1f1f1" stroke="#222222" stroke-width="1.6"/>
 <text x="372.5" y="296" font-size="18" font-weight="bold" fill="#111111" text-anchor="middle">Outcome derivation</text>
-<text x="372.5" y="322" font-size="17" fill="#444444" text-anchor="middle">OFF state, time since dx</text>
-<text x="372.5" y="344" font-size="17" fill="#444444" text-anchor="middle">SBR, SAA, NSD-ISS stage</text>
+<text x="372.5" y="320" font-size="17" fill="#444444" text-anchor="middle">OFF state, time since dx</text>
+<text x="372.5" y="342" font-size="17" fill="#444444" text-anchor="middle">SBR, SAA, NSD-ISS stage</text>
 <rect x="510" y="270" width="215" height="105" rx="6" fill="#e6eef8" stroke="#2b5797" stroke-width="1.6"/>
 <text x="617.5" y="296" font-size="18" font-weight="bold" fill="#111111" text-anchor="middle">A0-1 clinical gate (13)</text>
-<text x="617.5" y="322" font-size="17" fill="#444444" text-anchor="middle">≥ 30 donors with ≥ 3</text>
-<text x="617.5" y="344" font-size="17" fill="#444444" text-anchor="middle">OFF visits over ≥ 2 y</text>
+<text x="617.5" y="320" font-size="17" fill="#444444" text-anchor="middle">≥ 30 donors with ≥ 3</text>
+<text x="617.5" y="342" font-size="17" fill="#444444" text-anchor="middle">OFF visits over ≥ 2 y</text>
 <rect x="755" y="270" width="215" height="105" rx="6" fill="#ffffff" stroke="#222222" stroke-width="1.6" stroke-dasharray="6 4"/>
 <text x="862.5" y="296" font-size="18" font-weight="bold" fill="#111111" text-anchor="middle">Not tested</text>
-<text x="862.5" y="322" font-size="17" fill="#444444" text-anchor="middle">phenotype removed;</text>
-<text x="862.5" y="344" font-size="17" fill="#444444" text-anchor="middle">estimate descriptive</text>
+<text x="862.5" y="320" font-size="17" fill="#444444" text-anchor="middle">excluded from</text>
+<text x="862.5" y="342" font-size="17" fill="#444444" text-anchor="middle">confirmatory testing;</text>
+<text x="862.5" y="364" font-size="17" fill="#444444" text-anchor="middle">descriptive estimate</text>
 <rect x="755" y="425" width="215" height="150" rx="6" fill="#f1f1f1" stroke="#222222" stroke-width="1.6"/>
 <text x="862.5" y="451" font-size="18" font-weight="bold" fill="#111111" text-anchor="middle">Linkage models</text>
-<text x="862.5" y="477" font-size="17" fill="#444444" text-anchor="middle">LMM, REML (17)–(18)</text>
-<text x="862.5" y="499" font-size="17" fill="#444444" text-anchor="middle">Satterthwaite df (19)</text>
-<text x="862.5" y="521" font-size="17" fill="#444444" text-anchor="middle">OLS for H3</text>
-<text x="862.5" y="543" font-size="17" fill="#444444" text-anchor="middle">A0-5 coherence (24)</text>
+<text x="862.5" y="475" font-size="17" fill="#444444" text-anchor="middle">LMM, REML (17)–(18)</text>
+<text x="862.5" y="497" font-size="17" fill="#444444" text-anchor="middle">Satterthwaite df (19)</text>
+<text x="862.5" y="519" font-size="17" fill="#444444" text-anchor="middle">OLS for H3</text>
+<text x="862.5" y="541" font-size="17" fill="#444444" text-anchor="middle">A0-5 coherence (24)</text>
+<text x="862.5" y="563" font-size="17" fill="#444444" text-anchor="middle">(outcome-dependent)</text>
 <rect x="510" y="425" width="215" height="150" rx="6" fill="#f1f1f1" stroke="#222222" stroke-width="1.6"/>
 <text x="617.5" y="451" font-size="18" font-weight="bold" fill="#111111" text-anchor="middle">Decision rule</text>
-<text x="617.5" y="477" font-size="17" fill="#444444" text-anchor="middle">partial r (20)</text>
-<text x="617.5" y="499" font-size="17" fill="#444444" text-anchor="middle">TOST, Δ = 0.40 (21)</text>
-<text x="617.5" y="521" font-size="17" fill="#444444" text-anchor="middle">BH q-values (22)</text>
-<text x="617.5" y="543" font-size="17" fill="#444444" text-anchor="middle">class (23)</text>
+<text x="617.5" y="475" font-size="17" fill="#444444" text-anchor="middle">t-derived r (20)</text>
+<text x="617.5" y="497" font-size="17" fill="#444444" text-anchor="middle">TOST, Δ = 0.40 (21)</text>
+<text x="617.5" y="519" font-size="17" fill="#444444" text-anchor="middle">BH q-values (22)</text>
+<text x="617.5" y="541" font-size="17" fill="#444444" text-anchor="middle">class (23)</text>
 <rect x="265" y="425" width="215" height="150" rx="6" fill="#ffffff" stroke="#222222" stroke-width="1.6"/>
 <text x="372.5" y="451" font-size="18" font-weight="bold" fill="#111111" text-anchor="middle">Reported result</text>
-<text x="372.5" y="477" font-size="17" fill="#444444" text-anchor="middle">supported</text>
-<text x="372.5" y="499" font-size="17" fill="#444444" text-anchor="middle">equivalent</text>
-<text x="372.5" y="521" font-size="17" fill="#444444" text-anchor="middle">inconclusive</text>
+<text x="372.5" y="475" font-size="17" fill="#444444" text-anchor="middle">supported</text>
+<text x="372.5" y="497" font-size="17" fill="#444444" text-anchor="middle">equivalent</text>
+<text x="372.5" y="519" font-size="17" fill="#444444" text-anchor="middle">inconclusive</text>
 <rect x="20" y="425" width="215" height="150" rx="6" fill="#ffffff" stroke="#222222" stroke-width="1.6" stroke-dasharray="6 4"/>
 <text x="127.5" y="451" font-size="18" font-weight="bold" fill="#111111" text-anchor="middle">Exploratory</text>
-<text x="127.5" y="477" font-size="17" fill="#444444" text-anchor="middle">post hoc, labelled:</text>
-<text x="127.5" y="499" font-size="17" fill="#444444" text-anchor="middle">batch decomposition (25)</text>
+<text x="127.5" y="475" font-size="17" fill="#444444" text-anchor="middle">post hoc, labelled:</text>
+<text x="127.5" y="497" font-size="17" fill="#444444" text-anchor="middle">batch decomposition (25)</text>
 <path d="M 235 140.0 L 263 140.0" fill="none" stroke="#222222" stroke-width="1.6" marker-end="url(#ah)"/>
 <path d="M 480 140.0 L 508 140.0" fill="none" stroke="#222222" stroke-width="1.6" marker-end="url(#ah)"/>
 <path d="M 725 140.0 L 753 140.0" fill="none" stroke="#222222" stroke-width="1.6" marker-end="url(#ah)"/>
@@ -76,6 +79,7 @@
 <text x="823" y="261" font-size="16" fill="#111111" text-anchor="start">fail</text>
 <path d="M 915 425 L 915 377" fill="none" stroke="#222222" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
 <text x="923" y="419" font-size="16" fill="#111111" text-anchor="start">A0-5 fail</text>
+<text x="1070" y="594" font-size="14" fill="#111111" text-anchor="end" font-style="italic">* partial: proceeding was decided after the result, before clinical data</text>
 <path d="M 755 500.0 L 727 500.0" fill="none" stroke="#222222" stroke-width="1.6" marker-end="url(#ah)"/>
 <path d="M 510 500.0 L 482 500.0" fill="none" stroke="#222222" stroke-width="1.6" marker-end="url(#ah)"/>
 <path d="M 265 500.0 L 237 500.0" fill="none" stroke="#222222" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>

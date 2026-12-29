@@ -19,8 +19,11 @@ def convert(svg):
         page = Path(tmp) / "page.html"
         page.write_text(html, encoding="utf-8")
         pdf = svg.with_suffix(".pdf")
-        subprocess.run([EDGE, "--headless", "--disable-gpu", "--no-pdf-header-footer",
+        old = pdf.stat().st_mtime if pdf.exists() else None
+        subprocess.run([EDGE, "--headless", "--disable-gpu", "--no-pdf-header-footer", f"--user-data-dir={tmp}",
                         f"--print-to-pdf={pdf}", page.as_uri()], check=True, capture_output=True)
+    if old is not None and pdf.stat().st_mtime == old:
+        raise SystemExit(f"Edge did not rewrite {pdf} (an Edge instance may have taken the job)")
     head = pdf.read_bytes()[:5]
     if head != b"%PDF-":
         raise SystemExit(f"not a PDF: {pdf}")

@@ -1,0 +1,29 @@
+registration,test,units,status,cls,n_donors,beta,se,df,ci95_lo,ci95_hi,p,r,r90_lo,r90_hi,p_tost
+1,H1 P2,MDS-UPDRS Part III points/year per SD of phenotype,tested,inconclusive,47,-0.27339,0.27631,30.677,-0.83716,0.29039,0.3302,-0.17585,-0.43628,0.12656,0.081718
+1,H1 P3,MDS-UPDRS Part III points/year per SD of phenotype,descriptive (A0-5),dropped_by_A0-5,47,-0.49164,0.26022,29.342,-1.0236,0.04031,0.068772,-0.32932,-0.5522,-0.035204,0.31922
+1,H1 P4,MDS-UPDRS Part III points/year per SD of phenotype,descriptive (A0-5),dropped_by_A0-5,47,-0.17584,0.26437,27.321,-0.71798,0.3663,0.51154,-0.12623,-0.41262,0.19468,0.058782
+1,H2 P2,putamen SBR units/year per SD of phenotype,tested,equivalent,38,0.0020944,0.0045876,34.518,-0.0072236,0.011412,0.65087,0.07747,-0.2055,0.3432,0.0212
+1,H2 P3,putamen SBR units/year per SD of phenotype,tested,equivalent,38,0.0030014,0.0044308,32.845,-0.0060147,0.012017,0.5029,0.11738,-0.17443,0.38215,0.038644
+1,H2 P4,putamen SBR units/year per SD of phenotype,tested,equivalent,38,0.00067956,0.0044018,26.108,-0.0083666,0.0097257,0.87849,0.030201,-0.29046,0.34202,0.023958
+1,H3_SAA P2,"SD of phenotype, SAA-positive vs negative",tested,inconclusive,45,0.69313,0.4354,37,-0.18907,1.5753,0.1199,0.25319,-0.015639,0.47452,0.14738
+1,H3_SAA P3,"SD of phenotype, SAA-positive vs negative",tested,inconclusive,45,-0.44843,0.44594,37,-1.352,0.45514,0.32116,-0.1631,-0.40478,0.11135,0.053789
+1,H3_SAA P4,"SD of phenotype, SAA-positive vs negative",tested,equivalent,45,-0.4025,0.43081,37,-1.2754,0.47041,0.35622,-0.15181,-0.39576,0.12283,0.046852
+1,H3_NSDISS P2,SD of phenotype per NSD-ISS stage,tested,equivalent,39,-0.056656,0.30686,31,-0.68251,0.5692,0.85472,-0.033142,-0.31994,0.26189,0.01601
+1,H3_NSDISS P3,SD of phenotype per NSD-ISS stage,tested,equivalent,39,-0.041484,0.31681,31,-0.68762,0.60465,0.89667,-0.023512,-0.3117,0.27053,0.014202
+1,H3_NSDISS P4,SD of phenotype per NSD-ISS stage,tested,inconclusive,39,0.22777,0.29847,31,-0.38096,0.8365,0.45115,0.13579,-0.16516,0.40396,0.05281
+II,H1-DA D2 (primary),MDS-UPDRS Part III points/year per SD of phenotype,tested,supported,47,-0.5659,0.26152,26.523,-1.1029,-0.028858,0.039651,-0.38736,-0.60057,-0.088874,0.46693
+II,"H1-DA D2, sensitivity S1_old_label",MDS-UPDRS Part III points/year per SD of phenotype,sensitivity,inconclusive,47,-0.50283,0.26943,27.65,-1.055,0.049387,0.072643,-0.33448,-0.5615,-0.031251,0.33575
+II,"H1-DA D2, sensitivity S2_composition_adjusted",MDS-UPDRS Part III points/year per SD of phenotype,sensitivity,supported,47,-0.6594,0.26485,26.766,-1.203,-0.11575,0.0193,-0.43364,-0.62969,-0.15018,0.59077
+II,"H1-DA D2, sensitivity S3_idiopathic",MDS-UPDRS Part III points/year per SD of phenotype,sensitivity,inconclusive,28,-0.54308,0.33146,18.725,-1.2375,0.15137,0.11802,-0.35411,-0.61431,0.021254,0.40262
+II,"H1-DA D2, sensitivity S4_batch",MDS-UPDRS Part III points/year per SD of phenotype,sensitivity,inconclusive,47,-0.37032,0.28191,24.706,-0.95129,0.21064,0.20105,-0.25551,-0.51957,0.079284,0.2002
+II,"H1-DA D2, sensitivity S6_first_5y",MDS-UPDRS Part III points/year per SD of phenotype,sensitivity,inconclusive,44,-0.34527,0.4818,25.219,-1.3371,0.64658,0.48019,-0.14127,-0.43473,0.19359,0.07628
+II,H1_D4 (secondary),MDS-UPDRS Part III points/year per SD of phenotype,descriptive (A0-5),dropped_by_A0-5,47,0.24662,0.28255,31.389,-0.32935,0.8226,0.38937,0.15394,-0.14517,0.41664,0.062953
+II,H2_D2 (secondary),putamen SBR units/year per SD of phenotype,tested,inconclusive,38,0.0071377,0.0047344,35.221,-0.0024715,0.016747,0.14057,0.24621,-0.030595,0.47425,0.14319
+II,H3_SAA_D2 (secondary),"SD of phenotype, SAA-positive vs negative",tested,inconclusive,45,0.93533,0.38089,37,0.16358,1.7071,0.018882,0.37435,0.12535,0.56291,0.42165
+II,H3_NSDISS_D2 (secondary),SD of phenotype per NSD-ISS stage,tested,equivalent,39,-0.042416,0.28614,31,-0.626,0.54117,0.88312,-0.026615,-0.31436,0.26775,0.014763
+II,H2_D4 (secondary),putamen SBR units/year per SD of phenotype,tested,equivalent,38,-0.0012334,0.0047703,27.934,-0.011006,0.0085392,0.79788,-0.048862,-0.34768,0.26334,0.025027
+II,H3_SAA_D4 (secondary),"SD of phenotype, SAA-positive vs negative",tested,equivalent,45,-0.31779,0.43337,37,-1.1959,0.56031,0.468,-0.11969,-0.36972,0.15491,0.031202
+II,H3_NSDISS_D4 (secondary),SD of phenotype per NSD-ISS stage,tested,inconclusive,39,0.24195,0.29664,31,-0.36305,0.84696,0.42093,0.14495,-0.15609,0.41114,0.058296
+II,H4 bulk OXPHOS,MDS-UPDRS Part III points/year per SD of phenotype,tested,equivalent,47,0.11718,0.26605,24.314,-0.43154,0.66589,0.66351,0.088967,-0.24934,0.39975,0.049849
+II,"H1 D1 (not tested, G-icc)",MDS-UPDRS Part III points/year per SD of phenotype,descriptive (G-icc),,47,0.092333,0.28476,28.14,-0.49085,0.67551,0.74815,0.061011,-0.25119,0.35665,0.02814
+II,"H1 D3 (not tested, G-icc)",MDS-UPDRS Part III points/year per SD of phenotype,descriptive (G-icc),,47,-0.43125,0.25488,25.455,-0.9557,0.093203,0.10285,-0.31796,-0.55872,0.0029674,0.30723

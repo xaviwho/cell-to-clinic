@@ -193,26 +193,27 @@ def main():
                       ("A3_shared_batch", "shared batch")):
         cells = " & ".join(f"{pc(A[scen][k]['coverage'])} / {pc(A[scen][k]['p_pass'])}" for k in ("0.3", "0.5", "0.7", "0.9"))
         rows_a.append(f"{lab} & {cells} \\\\\n")
-    alab = {"ungated": "ungated", "stability": "stability", "outcome_free": "outcome-free", "full": "full"}
+    short = {"null_unstable": "Null, ICC 0.2", "null_stable_conf": "Null, 0.8, conf.",
+             "true_unstable": "$\\rho$ 0.4, ICC 0.2", "true_stable": "$\\rho$ 0.4, ICC 0.8"}
     rows_b = []
     for sk, s in S.items():
-        rows_b.append(f"\\multicolumn{{5}}{{l}}{{\\emph{{{s['label']}}}}} \\\\\n")
-        for ak in ARMS:
-            a = s["arms"][ak]
-            rows_b.append(f"\\quad {alab[ak]} & {pc(a['p_tested'])} & {pc(a['supported_given_tested'])} & "
-                          f"{pc(a['equivalent_given_tested'])} & {pc(a['inconclusive_given_tested'])} \\\\\n")
+        cells = " & ".join(f"{pc(s['arms'][ak]['p_tested'])} & {pc(s['arms'][ak]['supported_given_tested'])}/"
+                           f"{pc(s['arms'][ak]['equivalent_given_tested'])}" for ak in ARMS)
+        rows_b.append(f"{short[sk]} & {cells} \\\\\n")
     tab = [HEADER, "\\begin{table}[t]\n\\centering\n\\caption{Simulations on synthetic data (post hoc; not registered). "
            "(a) Stability gate: 95\\% CI coverage / probability of passing ($\\widehat{\\mathrm{ICC}} \\ge 0.5$), \\%, "
-           "by true ICC. (b) Whole workflow, by scenario and gate layers applied: percentage of studies in which the "
-           "test was run, and its classes as a percentage \\emph{of the studies in which it was run}; a test "
-           "not run is an abstention. Null: no donor-level association ($\\rho = 0$); batch conf.: batch shifts both "
-           "the phenotype and progression. Monte Carlo SE at most \\ccsimSEa{} (a) and \\ccwfSEmax{} (b) "
-           "percentage points.}\n"
-           "\\label{tab:sim}\n\\scriptsize\n\\setlength{\\tabcolsep}{3pt}\n",
+           "by true ICC. (b) Whole workflow by gate layers (ungated; stability; outcome-free: stability and genetic "
+           "positive control; full: also coherence): T, \\% of studies in which the test was run; S/E, supported / "
+           "equivalent as \\% of the tests run (the rest inconclusive); a test not run is an abstention. Null: "
+           "$\\rho = 0$; conf.: batch shifts both phenotype and progression. Monte Carlo SE at most \\ccsimSEa{} (a) "
+           "and \\ccwfSEmax{} (b) points.}\n"
+           "\\label{tab:sim}\n\\scriptsize\n\\setlength{\\tabcolsep}{2.5pt}\n",
            "\\begin{tabular}{lcccc}\n\\toprule\n(a) Scenario & 0.3 & 0.5 & 0.7 & 0.9 \\\\\n\\midrule\n", *rows_a,
            "\\bottomrule\n\\end{tabular}\n\\vspace{4pt}\n\n",
-           "\\begin{tabular}{lcccc}\n\\toprule\n& & \\multicolumn{3}{c}{Among tested} \\\\\n\\cmidrule(lr){3-5}\n"
-           "(b) Gates & Tested & Sup. & Equiv. & Inconcl. \\\\\n\\midrule\n",
+           "\\begin{tabular}{lcccccccc}\n\\toprule\n& \\multicolumn{2}{c}{Ungated} & \\multicolumn{2}{c}{Stability} & "
+           "\\multicolumn{2}{c}{Outcome-free} & \\multicolumn{2}{c}{Full} \\\\\n"
+           "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\\cmidrule(lr){8-9}\n"
+           "(b) Scenario & T & S/E & T & S/E & T & S/E & T & S/E \\\\\n\\midrule\n",
            *rows_b, "\\bottomrule\n\\end{tabular}\n\\end{table}\n"]
     se_a = max(np.sqrt(v[k] * (1 - v[k]) / 20000) for sc in A.values() for v in sc.values() for k in ("coverage", "p_pass"))
     tab[1] = tab[1].replace("\\ccsimSEa{}", f"{100 * se_a:.1f}")

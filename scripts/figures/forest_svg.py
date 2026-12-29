@@ -10,7 +10,8 @@ Encoding (identical in both figures, grayscale-safe):
   supported    black filled square        equivalent  blue filled circle
   inconclusive orange filled diamond      not tested  grey open circle, grey text, no p/q
 Class is shown three ways: colour, marker shape and the word in the Class column.
-Shaded band = equivalence region |r| < 0.40 (dashed bounds); solid line = r = 0.
+Shaded band = registered test-scale equivalence margin |r| < 0.40 (dashed bounds); solid line = r = 0.
+CI endpoints within 0.005 of the margin are printed with 3-4 decimals so their side of it is visible.
 """
 import struct
 from pathlib import Path
@@ -98,6 +99,17 @@ def esc(s):
 
 def num(v, d=2):
     return f"{v:.{d}f}".replace("-", "\u2212")
+
+
+def cifmt(v):
+    """CI endpoint: 2 decimals, but near the +-0.40 margin enough decimals that the side of the
+    margin it lies on is visible (0.39975 prints as 0.3997, never as 0.40 or 0.400)."""
+    if abs(abs(v) - BOUND) >= 0.005:
+        return num(v)
+    for d in (3, 4, 5):
+        if abs(abs(round(v, d)) - BOUND) > 1e-9:
+            return num(v, d)
+    return num(v, 5)
 
 
 def pfmt(v):
@@ -190,7 +202,7 @@ def render(rows, out, stat_header="p or q"):
         d.e.append(marker(mk, X(v["r"]), yc, col, 1.3 if big else 1.0))
         d.text(C_N, yc + base, str(v["n"]), "end", col=tcol, lim=(P1 + 4, C_N))
         d.text(C_R, yc + base, num(v["r"]), "end", col=tcol, lim=(C_N + 4, C_R))
-        d.text(C_CI, yc + base, f"{num(v['lo'])}, {num(v['hi'])}", "end", col=tcol, lim=(C_R + 4, C_CI))
+        d.text(C_CI, yc + base, f"{cifmt(v['lo'])}, {cifmt(v['hi'])}", "end", col=tcol, lim=(C_R + 4, C_CI))
         d.text(C_P, yc + base, pfmt(v["stat"]) if v["stat"] is not None else "\u2013", "end", col=tcol,
                lim=(C_CI + 4, C_P))
         d.e.append(marker(mk, C_CLS + 3.5, yc, col, 0.9))
@@ -205,7 +217,7 @@ def render(rows, out, stat_header="p or q"):
     ky = y_end + 10.5
     d.e.append(f'<rect x="{C_INDENT:.2f}" y="{ky - 6.5:.2f}" width="11" height="7" fill="{BAND}" '
                f'stroke="{MUTED}" stroke-width="0.5" stroke-dasharray="2 1.5"/>')
-    d.text(C_INDENT + 15, ky, "Equivalence region, |r| < 0.40", size=FS_TICK, col=INK2, lim=(0, P0 - 6))
+    d.text(C_INDENT + 15, ky, "Registered equivalence margin, |r| < 0.40", size=FS_TICK, col=INK2, lim=(0, P0 - 6))
     if d.over:
         raise SystemExit("text overruns its column:\n  " + "\n  ".join(d.over))
     svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W * 4 / 3:.2f}" height="{H * 4 / 3:.2f}" '

@@ -62,25 +62,29 @@ def numbers(m, g, L, a, b):
 
 
 def deviations(g, L):
+    """Rows in chronological order; the stage of each is printed under its item."""
+    st = lambda item, stage: f"{item}\\newline{{\\scriptsize\\itshape {stage}}}"
     rows = [
-        ("G-eQTL lead source",
+        (st("Prior exposure", "drafting"), "--",
+         "All-cell SNCA, OXPHOS and lysosome phenotypes were linked to clinical data in registration~1; "
+         "phenotype choice used reliability values known at drafting.",
+         "Disclosed in the registration. No DA-neuron phenotype was linked to any clinical, imaging or SAA variable before filing."),
+        (st("G-eQTL lead source", "before FOUNDIN data used"),
          "Leads taken per gene from Jerber's all-SNP summary file (min-$p$ SNP, gene-level empirical $p$, BH).",
          f"Leads from Jerber et al.\\ Suppl.\\ Table~7 (context DA\\_D52; same rule, BH FDR $<$ 5\\%; {L['n_lead_bh_fdr05']} leads).",
          "The released all-SNP files carry no gene-level $p$ (value $-1$ on every row). Decided before any FOUNDIN data was used; "
          f"all {L['n_lead_bh_fdr05']} pairs found in the all-SNP file with identical $\\beta$."),
-        ("G-eQTL code version", "Tagged before the run.",
+        (st("G-eQTL code version", "before linkage"), "Tagged before the run.",
          "\\texttt{g-eqtl-v1.0.0} failed on the real file (no leads); \\texttt{g-eqtl-v1.1.0} used.",
          "Failed version reported, not hidden."),
-        ("Implementation readings", "Not specified in the registered text.",
+        (st("Implementation readings", "before linkage"), "Not specified in the registered text.",
          "H4 composition adjustment as for P3 in registration~1; A0-3 kept with G-cells; registration-1 SAA rule; "
          "sensitivity scope; D1/D3 descriptive.",
          "Fixed in \\texttt{models-da-v1.0.0} before linkage; accepted by the first author without independent review."),
-        ("Prior exposure", "--",
-         "All-cell SNCA, OXPHOS and lysosome phenotypes were linked to clinical data in registration~1; "
-         "phenotype choice used reliability values known at drafting.",
-         "Disclosed in the registration. No DA-neuron phenotype was linked to any clinical, imaging or SAA variable before filing."),
-        ("Post-hoc additions", "--",
-         "Batch check (\\texttt{explore-II-v0.1.0}); eQTL attrition counts; re-analyses of the committed estimates (\\texttt{posthoc-rev}); batch and model checks (\\texttt{review3}).",
+        (st("Post-hoc additions", "after the primary result"), "--",
+         "Batch check (\\texttt{explore-II-v0.1.0}); eQTL attrition counts; re-analyses of the committed estimates "
+         "(\\texttt{posthoc-rev}); batch and model checks (\\texttt{review3}); simulations (\\texttt{sim-gates}, "
+         "\\texttt{sim-workflow}); per-test estimates and TOST $p$.",
          "Labelled exploratory; specified and tagged before running."),
     ]
     out = [HEADER, "% Rows only; the table is assembled in paper/sections/deviations.tex.\n"]

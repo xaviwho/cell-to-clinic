@@ -26,11 +26,10 @@ leaving \cconeN{} PD donors with linked PPMI data, of whom \cconeAzeroOne{} met 
 (\ref{eq:a01}). Both pathway scores then failed coherence (\ref{eq:a05}): only
 \cconeAfivePthree\% of \cconeAfivePthreeN{} OXPHOS genes and \cconeAfivePfour\% of
 \cconeAfivePfourN{} lysosome genes shared the composite's sign, so P3 and P4 were not tested on
-UPDRS~III.
+MDS-UPDRS~III.
 
 \emph{Tests.} None of the \cconeNtests{} confirmatory tests was supported
-(Fig.~\ref{fig:reg1}): \cconeNeq{} were equivalent to zero within $\pm 0.40$ and \cconeNinc{} were
-inconclusive. For the motor outcome, all-cell SNCA gave $\hat\beta_3 = \cconeHoneBeta$
+(Fig.~\ref{fig:reg1}): \cconeNeq{} lay within the prespecified $\pm 0.40$ margin per test and \cconeNinc{} were inconclusive. Estimates in outcome units with 95\% CIs and exact TOST $p$-values for every test of both registrations are in the repository (results/c2c\_test\_estimates); for the equivalent tests $p_{\mathrm{TOST}}$ ranged from \ccestTostMin{} to \ccestTostMax. For the motor outcome, all-cell SNCA gave $\hat\beta_3 = \cconeHoneBeta$
 ($p = \cconeHoneP$; partial $r = \cconeHoneR$, 90\% CI \cconeHoneRlo{} to \cconeHoneRhi;
 \cconeVisits{} visits). The OXPHOS estimate removed by A0-5 was larger ($r = \cconeHthreeR$,
 $p = \cconeHthreeP$) and is reported descriptively only. All three SBR tests
@@ -41,9 +40,9 @@ produced a supported result (\cconeSensSup{} of all sensitivity tests).
 \centering
 \includegraphics[width=0.75\textwidth]{fig3_forest.pdf}
 \caption{Registration~1: confirmatory tests of the all-cell phenotypes. Each row gives the partial
-correlation $r$ (\ref{eq:partialr}) with its 90\% CI, the number of donors $n$, the BH $q$-value
+$t$-derived standardised effect size $r$ (\ref{eq:partialr}) with its 90\% CI, the number of donors $n$, the BH $q$-value
 (\ref{eq:bh}) within the outcome family and the class (\ref{eq:class}), which is also shown by
-marker shape and colour. Shaded: equivalence region $|r| < 0.40$ (\ref{eq:tost}). Grey rows
+marker shape and colour. Shaded: registered test-scale equivalence margin $|r| < 0.40$ (\ref{eq:tost}); interval ends within 0.005 of it are printed to 3--4 decimals. Grey rows
 failed coherence (\ref{eq:a05}) and are descriptive only.}
 \label{fig:reg1}
 \end{figure*}
@@ -86,20 +85,17 @@ DA-specific than the alternatives.
 
 \subsection{Registration II: Confirmatory Tests}\label{sec:res_reg2}
 \emph{Primary (H1-DA).} In these donors, higher SNCA expression in DA neurons was associated
-with slower motor progression: $\hat\beta_3 = \cctwoBeta$ UPDRS~III points per year per SD (SE \cctwoSE,
+with slower motor progression: $\hat\beta_3 = \cctwoBeta$ MDS-UPDRS~III points per year per SD (95\% CI \ccestPrimLo{} to \ccestPrimHi; SE \cctwoSE,
 $\nu = \cctwoDF$, $p = \cctwoP$), partial $r = \cctwoR$ (90\% CI \cctwoRlo{} to \cctwoRhi;
-$n = \cctwoN$ donors, \cctwoVisits{} visits). Under (\ref{eq:class}) the primary hypothesis is supported within registration~II. Its CI excludes zero but does not exclude correlations near zero, and it overlaps the
-equivalence region (Fig.~\ref{fig:reg2}). The estimate is an in-sample association; it was not evaluated as a predictor on donors outside this sample.
+$n = \cctwoN$ donors, \cctwoVisits{} visits). Under (\ref{eq:class}) the primary hypothesis is supported within registration~II. Its CI excludes zero but does not exclude correlations near zero, and it overlaps the equivalence margin (Fig.~\ref{fig:reg2}). The estimate is an in-sample association; it was not evaluated as a predictor on donors outside this sample.
 Donors were spread unevenly over \ccrevNbatch{} differentiation batches (\ccrevBatchMin{} to
 \ccrevBatchMax{} donors per batch). With batch dummies in place of the medium covariate, a registered
-sensitivity analysis, the estimate was \cctwoBatchBeta{} (SE \ccrevBatchSE, $p = \cctwoBatchP$;
+sensitivity analysis, the estimate was \cctwoBatchBeta{} (95\% CI \ccestSfourLo{} to \ccestSfourHi; SE \ccrevBatchSE, $p = \cctwoBatchP$;
 partial $r = \ccrevBatchR$, 90\% CI \ccrevBatchRlo{} to \ccrevBatchRhi), which would be classed
 \ccrevBatchClass.
 
 \emph{Secondary and H4.} No secondary test was supported. The largest was SNCA by SAA status
-($r = \cctwoSaaR$, $p = \cctwoSaaP$, $q = \cctwoSaaQ$; inconclusive). Bulk OXPHOS (H4) was
-equivalent to zero within $\pm 0.40$ ($r = \cctwoHfourR$, $p = \cctwoHfourP$), so the
-registration-1 exploratory OXPHOS signal was not seen in an independent assay of the same lines.
+($r = \cctwoSaaR$, $p = \cctwoSaaP$, $q = \cctwoSaaQ$; inconclusive). Bulk OXPHOS (H4) lay within the $\pm 0.40$ margin, but only just (upper 90\% bound \ccestHfourRhi, $p_{\mathrm{TOST}} = \ccestHfourTost$; $r = \cctwoHfourR$, $p = \cctwoHfourP$). In this cross-assay check, bulk RNA of the same lines rather than an independent sample, the registration-1 exploratory OXPHOS signal was not seen.
 
 \emph{Sensitivity.} The direction of the primary estimate held in every registered sensitivity
 analysis, but its strength did not:
@@ -142,7 +138,7 @@ that within-batch donor variation supports the association.
 on fewer than five donors, the \ccrtNbatchGroups{} batch groups differed in donor characteristics
 as well as in D2. Batch~5 (\ccrtBfiveN{} donors) consisted of genetic PD only, had the highest mean
 D2 (\ccrtBfiveDtwo{} SD), the slowest mean progression (\ccrtBfiveSlope{} against \ccrtOtherSlope{}
-UPDRS~III points per year in the other batches) and the longest disease duration at baseline
+MDS-UPDRS~III points per year in the other batches) and the longest disease duration at baseline
 (\ccrtBfiveDur{} years); batch~4 had the lowest mean D2 (\ccrtBfourDtwo). Donor characteristics and
 batch therefore move together, and this design cannot separate them. Leaving out one batch at a time
 gave $\hat\beta_3$ from \ccrtLoboPmax{} ($p = \ccrtLoboPmaxP$, without batch~\ccrtLoboPmaxB) to
@@ -175,25 +171,27 @@ with batch dummies).
 
 \input{tables/tab_robust}
 
-\subsection{Exploratory, Post Hoc: Simulations of the Stability Gate}\label{sec:res_sim}
-To see what the stability gate can and cannot do under this sampling design, we simulated
-synthetic data (\ccsimReps{} and \ccsimRepsB{} replicates; code tagged before running;
-Table~\ref{tab:sim}). The linkage part uses donor-level least squares of the clinical slope, with an
-assumed slope reliability of \ccsimLambda, as a simplification of (\ref{eq:lmm}). \emph{Interval.}
-When the control line's run variance was typical of all lines, the exact-$F$ interval
-(\ref{eq:icc_ci}) had \ccsimCovAssumed\% coverage; with heterogeneous run variance or with control
-runs sharing a batch, coverage fell to \ccsimCovHetMin\% and \ccsimCovBatchMin\%. \emph{Gate.} The
-gate is a weak filter: a phenotype with true ICC 0.3 passed in \ccsimPassThreeAssumed\% of studies
-(\ccsimPassThreeBatch\% when the control runs shared a batch), and one with ICC 0.7 in
-\ccsimPassSevenAssumed\%. \emph{Linkage.} The gate did not change the false-positive rate (at most
-\ccsimFpNoGate\% without and \ccsimFpGate\% with it when $\rho = 0$). Its effect is on the
-equivalence class. For an unstable phenotype (ICC 0.2) whose donor trait correlates 0.4 with
-progression, the measured phenotype was classed equivalent to zero in \ccsimEqLowNoGate\% of studies
-without the gate and \ccsimEqLowGate\% with it, because \ccsimNtLow\% were not tested; for a stable
-phenotype (ICC 0.8) the gate cost little power (\ccsimSupHighNoGate\% vs.\ \ccsimSupHighGate\%
-supported). With four control runs the gate therefore reduces, but does not prevent, false claims of
-equivalence. A stricter rule would not have helped here: none of the \ccsimNgating{} gating
-phenotypes of either registration had a lower 95\% bound $\ge 0.5$ (\ccsimNpassPoint{} passed on
-the point estimate).
+\subsection{Exploratory, Post Hoc: Simulations of the Gates}\label{sec:res_sim}
+To see what the gates can and cannot do under this sampling design, we simulated synthetic data
+(code tagged before running; Table~\ref{tab:sim}). \emph{Interval.} When the control line's run
+variance was typical of all lines, the exact-$F$ interval (\ref{eq:icc_ci}) had \ccsimCovAssumed\%
+coverage; with heterogeneous run variance or with control runs sharing a batch, coverage fell to
+\ccsimCovHetMin\% and \ccsimCovBatchMin\%. \emph{Stability gate.} The gate is a weak filter: a
+phenotype with true ICC 0.3 passed in \ccsimPassThreeAssumed\% of studies (\ccsimPassThreeBatch\%
+when the control runs shared a batch), and one with ICC 0.7 in \ccsimPassSevenAssumed\%.
+\emph{Whole workflow.} \ccwfReps{} studies per scenario mimic the design (79 lines in five
+batches of the observed sizes, a \ccwfK-gene pathway score with the batch share of D2, about 11
+irregular visits per donor, slope reliability \ccwfRel) and use a two-stage analysis as a
+simplification of (\ref{eq:lmm}). Classes are given among the studies in which the test was run; a
+test not run is an abstention. The stability gate and an outcome-free genetic positive control
+abstained often for an unstable phenotype (run in \ccwfNUFreeTested\% of studies) but left the
+classes of the admitted tests unchanged: with a true association, an unstable phenotype was classed
+equivalent in \ccwfTUFreeEq\% of the tests run (\ccwfTUUngEq\% ungated), so these gates reduce false
+equivalence only by abstaining. Coherence, which uses the outcome, raised false positives among the
+tests it admitted from \ccwfNUUngSup\% to \ccwfNUFullSup\% under the null and from \ccwfNCUngSup\% to
+\ccwfNCFullSup\% under batch confounding, where batch dummies restored the ungated rate to
+\ccwfNCUngSupB\%. A stricter stability rule would not have helped
+here: none of the \ccsimNgating{} gating phenotypes of either registration had a lower 95\% bound
+$\ge 0.5$ (\ccsimNpassPoint{} passed on the point estimate).
 
-\input{tables/tab_sim}
+\input{tables/tab_sim_workflow}

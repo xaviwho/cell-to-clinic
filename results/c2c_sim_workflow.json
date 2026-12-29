@@ -1,0 +1,285 @@
+{
+ "label": "EXPLORATORY, POST HOC; synthetic data only",
+ "seed": 20261230,
+ "reps": 4000,
+ "params": {
+  "n_lines": 79,
+  "n_donors": 47,
+  "batch_sizes": [
+   3,
+   10,
+   15,
+   13,
+   6
+  ],
+  "n_control_runs": 4,
+  "k_genes": 20,
+  "h_gene": 0.5,
+  "gamma": 0.2,
+  "batch_r2": 0.2,
+  "conf_share": 0.15,
+  "sd_visit": 4.7,
+  "delta": 0.4,
+  "tau": 0.5,
+  "coherence": 0.8
+ },
+ "scenarios": {
+  "null_unstable": {
+   "label": "Null, ICC 0.2",
+   "icc": 0.2,
+   "rho": 0.0,
+   "confounded": false,
+   "arms": {
+    "ungated": {
+     "p_tested": 1.0,
+     "p_tested_se": 0.0,
+     "n_tested": 4000,
+     "supported_given_tested": 0.04725,
+     "supported_given_tested_se": 0.003354751760562918,
+     "supported_given_tested_batch": 0.046,
+     "equivalent_given_tested": 0.78425,
+     "equivalent_given_tested_se": 0.006503882254084863,
+     "equivalent_given_tested_batch": 0.72925,
+     "inconclusive_given_tested": 0.1685,
+     "inconclusive_given_tested_se": 0.005918355979492954,
+     "inconclusive_given_tested_batch": 0.22475
+    },
+    "stability": {
+     "p_tested": 0.4655,
+     "p_tested_se": 0.007886852192097935,
+     "n_tested": 1862,
+     "supported_given_tested": 0.047261009667024706,
+     "supported_given_tested_se": 0.004917548239040037,
+     "supported_given_tested_batch": 0.04457572502685284,
+     "equivalent_given_tested": 0.7787325456498388,
+     "equivalent_given_tested_se": 0.009619734683395699,
+     "equivalent_given_tested_batch": 0.7314715359828142,
+     "inconclusive_given_tested": 0.17400644468313642,
+     "inconclusive_given_tested_se": 0.008785796866531356,
+     "inconclusive_given_tested_batch": 0.22395273899033297
+    },
+    "outcome_free": {
+     "p_tested": 0.234,
+     "p_tested_se": 0.006694101881507332,
+     "n_tested": 936,
+     "supported_given_tested": 0.04700854700854701,
+     "supported_given_tested_se": 0.006918229937386552,
+     "supported_given_tested_batch": 0.03952991452991453,
+     "equivalent_given_tested": 0.7873931623931624,
+     "equivalent_given_tested_se": 0.013373543942217422,
+     "equivalent_given_tested_batch": 0.7361111111111112,
+     "inconclusive_given_tested": 0.1655982905982906,
+     "inconclusive_given_tested_se": 0.012150036788538389,
+     "inconclusive_given_tested_batch": 0.22435897435897437
+    },
+    "full": {
+     "p_tested": 0.11825,
+     "p_tested_se": 0.005105559163793913,
+     "n_tested": 473,
+     "supported_given_tested": 0.09302325581395349,
+     "supported_given_tested_se": 0.013355595994936686,
+     "supported_given_tested_batch": 0.07610993657505286,
+     "equivalent_given_tested": 0.5792811839323467,
+     "equivalent_given_tested_se": 0.022699176851933647,
+     "equivalent_given_tested_batch": 0.5306553911205074,
+     "inconclusive_given_tested": 0.3276955602536998,
+     "inconclusive_given_tested_se": 0.021581801708784192,
+     "inconclusive_given_tested_batch": 0.39323467230443976
+    }
+   }
+  },
+  "null_stable_conf": {
+   "label": "Null, ICC 0.8, batch conf.",
+   "icc": 0.8,
+   "rho": 0.0,
+   "confounded": true,
+   "arms": {
+    "ungated": {
+     "p_tested": 1.0,
+     "p_tested_se": 0.0,
+     "n_tested": 4000,
+     "supported_given_tested": 0.12575,
+     "supported_given_tested_se": 0.005242540831982141,
+     "supported_given_tested_batch": 0.048,
+     "equivalent_given_tested": 0.662,
+     "equivalent_given_tested_se": 0.007479237929094113,
+     "equivalent_given_tested_batch": 0.72225,
+     "inconclusive_given_tested": 0.21225,
+     "inconclusive_given_tested_se": 0.006465290741722292,
+     "inconclusive_given_tested_batch": 0.22975
+    },
+    "stability": {
+     "p_tested": 0.9615,
+     "p_tested_se": 0.003042110698183088,
+     "n_tested": 3846,
+     "supported_given_tested": 0.12766510660426417,
+     "supported_given_tested_se": 0.005381125098145298,
+     "supported_given_tested_batch": 0.04784191367654706,
+     "equivalent_given_tested": 0.6601664066562662,
+     "equivalent_given_tested_se": 0.007637570364044819,
+     "equivalent_given_tested_batch": 0.7223088923556942,
+     "inconclusive_given_tested": 0.2121684867394696,
+     "inconclusive_given_tested_se": 0.006592535449599492,
+     "inconclusive_given_tested_batch": 0.2298491939677587
+    },
+    "outcome_free": {
+     "p_tested": 0.91475,
+     "p_tested_se": 0.004415383264791405,
+     "n_tested": 3659,
+     "supported_given_tested": 0.12325772068871277,
+     "supported_given_tested_se": 0.005434528072942882,
+     "supported_given_tested_batch": 0.047827275211806505,
+     "equivalent_given_tested": 0.661929488931402,
+     "equivalent_given_tested_se": 0.007820388078293305,
+     "equivalent_given_tested_batch": 0.7209620114785461,
+     "inconclusive_given_tested": 0.2148127903798852,
+     "inconclusive_given_tested_se": 0.006789463717014804,
+     "inconclusive_given_tested_batch": 0.23121071330964743
+    },
+    "full": {
+     "p_tested": 0.55075,
+     "p_tested_se": 0.007864865502664365,
+     "n_tested": 2203,
+     "supported_given_tested": 0.2047208352246936,
+     "supported_given_tested_se": 0.008596735724422875,
+     "supported_given_tested_batch": 0.06718111665910123,
+     "equivalent_given_tested": 0.4389468906037222,
+     "equivalent_given_tested_se": 0.010573060728987987,
+     "equivalent_given_tested_batch": 0.6241488878801634,
+     "inconclusive_given_tested": 0.3563322741715842,
+     "inconclusive_given_tested_se": 0.010203547676259602,
+     "inconclusive_given_tested_batch": 0.30866999546073537
+    }
+   }
+  },
+  "true_unstable": {
+   "label": "$\\rho$ 0.4, ICC 0.2",
+   "icc": 0.2,
+   "rho": 0.4,
+   "confounded": false,
+   "arms": {
+    "ungated": {
+     "p_tested": 1.0,
+     "p_tested_se": 0.0,
+     "n_tested": 4000,
+     "supported_given_tested": 0.1305,
+     "supported_given_tested_se": 0.005326109039439579,
+     "supported_given_tested_batch": 0.1395,
+     "equivalent_given_tested": 0.6205,
+     "equivalent_given_tested_se": 0.007672674729193203,
+     "equivalent_given_tested_batch": 0.546,
+     "inconclusive_given_tested": 0.249,
+     "inconclusive_given_tested_se": 0.006837378883753627,
+     "inconclusive_given_tested_batch": 0.3145
+    },
+    "stability": {
+     "p_tested": 0.46575,
+     "p_tested_se": 0.007887124594869793,
+     "n_tested": 1863,
+     "supported_given_tested": 0.13150831991411702,
+     "supported_given_tested_se": 0.007829842361438893,
+     "supported_given_tested_batch": 0.14707461084272677,
+     "equivalent_given_tested": 0.6113794954374665,
+     "equivalent_given_tested_se": 0.011293065909016324,
+     "equivalent_given_tested_batch": 0.5292538915727322,
+     "inconclusive_given_tested": 0.2571121846484165,
+     "inconclusive_given_tested_se": 0.010125500965817352,
+     "inconclusive_given_tested_batch": 0.32367149758454106
+    },
+    "outcome_free": {
+     "p_tested": 0.24075,
+     "p_tested_se": 0.00675998220226947,
+     "n_tested": 963,
+     "supported_given_tested": 0.14330218068535824,
+     "supported_given_tested_se": 0.011290861672915166,
+     "supported_given_tested_batch": 0.1557632398753894,
+     "equivalent_given_tested": 0.6033229491173416,
+     "equivalent_given_tested_se": 0.015764504214581664,
+     "equivalent_given_tested_batch": 0.5129802699896158,
+     "inconclusive_given_tested": 0.2533748701973001,
+     "inconclusive_given_tested_se": 0.014015865707713446,
+     "inconclusive_given_tested_batch": 0.3312564901349948
+    },
+    "full": {
+     "p_tested": 0.1595,
+     "p_tested_se": 0.005789208711041605,
+     "n_tested": 638,
+     "supported_given_tested": 0.21630094043887146,
+     "supported_given_tested_se": 0.016300222299969375,
+     "supported_given_tested_batch": 0.2335423197492163,
+     "equivalent_given_tested": 0.4012539184952978,
+     "equivalent_given_tested_se": 0.019405312727429076,
+     "equivalent_given_tested_batch": 0.3275862068965517,
+     "inconclusive_given_tested": 0.3824451410658307,
+     "inconclusive_given_tested_se": 0.019240307381137103,
+     "inconclusive_given_tested_batch": 0.438871473354232
+    }
+   }
+  },
+  "true_stable": {
+   "label": "$\\rho$ 0.4, ICC 0.8",
+   "icc": 0.8,
+   "rho": 0.4,
+   "confounded": false,
+   "arms": {
+    "ungated": {
+     "p_tested": 1.0,
+     "p_tested_se": 0.0,
+     "n_tested": 4000,
+     "supported_given_tested": 0.40325,
+     "supported_given_tested_se": 0.007756278706635032,
+     "supported_given_tested_batch": 0.4275,
+     "equivalent_given_tested": 0.30925,
+     "equivalent_given_tested_se": 0.007307777321114813,
+     "equivalent_given_tested_batch": 0.25,
+     "inconclusive_given_tested": 0.2875,
+     "inconclusive_given_tested_se": 0.007156181768233671,
+     "inconclusive_given_tested_batch": 0.3225
+    },
+    "stability": {
+     "p_tested": 0.9605,
+     "p_tested_se": 0.0030797625720175243,
+     "n_tested": 3842,
+     "supported_given_tested": 0.4018740239458615,
+     "supported_given_tested_se": 0.007909747490779159,
+     "supported_given_tested_batch": 0.42608016657990627,
+     "equivalent_given_tested": 0.308172826652785,
+     "equivalent_given_tested_se": 0.0074493314592240486,
+     "equivalent_given_tested_batch": 0.24908901613742843,
+     "inconclusive_given_tested": 0.28995314940135347,
+     "inconclusive_given_tested_se": 0.007320297606077107,
+     "inconclusive_given_tested_batch": 0.3248308172826653
+    },
+    "outcome_free": {
+     "p_tested": 0.92475,
+     "p_tested_se": 0.004170954252326439,
+     "n_tested": 3699,
+     "supported_given_tested": 0.40632603406326034,
+     "supported_given_tested_se": 0.008075495160582216,
+     "supported_given_tested_batch": 0.4293052176263855,
+     "equivalent_given_tested": 0.30305487969721545,
+     "equivalent_given_tested_se": 0.007556449178862625,
+     "equivalent_given_tested_batch": 0.24655312246553124,
+     "inconclusive_given_tested": 0.2906190862395242,
+     "inconclusive_given_tested_se": 0.007465512904588868,
+     "inconclusive_given_tested_batch": 0.32414165990808325
+    },
+    "full": {
+     "p_tested": 0.7905,
+     "p_tested_se": 0.006434472589109383,
+     "n_tested": 3162,
+     "supported_given_tested": 0.47533206831119545,
+     "supported_given_tested_se": 0.00888095940524918,
+     "supported_given_tested_batch": 0.4993674889310563,
+     "equivalent_given_tested": 0.18564199873497786,
+     "equivalent_given_tested_se": 0.006914565085584882,
+     "equivalent_given_tested_batch": 0.1473750790638836,
+     "inconclusive_given_tested": 0.3390259329538267,
+     "inconclusive_given_tested_se": 0.008418364720060929,
+     "inconclusive_given_tested_batch": 0.3532574320050601
+    }
+   }
+  }
+ },
+ "median_slope_reliability": 0.6006843732119749
+}

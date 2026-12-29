@@ -42,13 +42,14 @@ def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def block(x, y0, y1, title, lines, kind, dashed=False, w=CW):
+def block(x, y0, y1, title, lines, kind, dashed=False, w=CW, tall=False):
     e = EDGE.get(kind, LINE)
     dash = ' stroke-dasharray="6 4"' if dashed else ""
     out = [f'<rect x="{x}" y="{y0}" width="{w}" height="{y1 - y0}" rx="6" fill="{FILL[kind]}" stroke="{e}" stroke-width="1.6"{dash}/>']
     out.append(f'<text x="{x + w / 2}" y="{y0 + 26}" font-size="{FT}" font-weight="bold" fill="{INK}" text-anchor="middle">{esc(title)}</text>')
     for i, s in enumerate(lines):
-        out.append(f'<text x="{x + w / 2}" y="{y0 + 52 + 22 * i}" font-size="{FS}" fill="{INK2}" text-anchor="middle">{esc(s)}</text>')
+        pitch = 20 if tall else 22
+        out.append(f'<text x="{x + w / 2}" y="{y0 + 50 + pitch * i}" font-size="{FS}" fill="{INK2}" text-anchor="middle">{esc(s)}</text>')
     return out
 
 
@@ -77,17 +78,17 @@ def build(q):
                                                   f"DA-neuron label {r('dalabel')}", f"threshold t* {r('calib')}"], "proc")
     e += block(c2, *TA, "Phenotype construction", [f"pseudobulk {r('pseudobulk')}", f"gene-set score {r('geneset')}",
                                                   f"composition adj. {r('resid')}", "z-score per model"], "proc")
-    e += block(c3, *TA, "Pre-link gates", ["A0-6 reproduction", f"A0-4 pos. control {r('enet')}",
-                                          f"A0-2, G-icc {r('icc', 'icc_ci')}", "A0-3, G-cells", f"G-eQTL {r('eqtl', 'pi1')}"], "gate")
+    e += block(c3, *TA, "Pre-link gates", ["A0-6 reproduction", f"A0-4 pos. control {r('enet')}", "A0-4: fail, then partial*",
+                                          f"A0-2, G-icc {r('icc', 'icc_ci')}", "A0-3, G-cells", f"G-eQTL {r('eqtl', 'pi1')}"], "gate", tall=True)
     # tier B: clinical branch + sink
     e += block(c0, *TB, "PPMI", ["MDS-UPDRS III", "DaTscan, SAA, NSD-ISS"], "input")
     e += block(c1, *TB, "Outcome derivation", ["OFF state, time since dx", "SBR, SAA, NSD-ISS stage"], "proc")
     e += block(c2, *TB, f"A0-1 clinical gate {r('a01')}", ["≥ 30 donors with ≥ 3", "OFF visits over ≥ 2 y"], "gate")
-    e += block(c3, *TB, "Not tested", ["phenotype removed;", "estimate descriptive"], "sink", dashed=True)
+    e += block(c3, *TB, "Not tested", ["excluded from", "confirmatory testing;", "descriptive estimate"], "sink", dashed=True)
     # tier C: linkage (right to left)
     e += block(c3, *TC, "Linkage models", [f"LMM, REML {r('lmm', 'reml')}", f"Satterthwaite df {r('satt')}",
-                                          "OLS for H3", f"A0-5 coherence {r('a05')}"], "proc")
-    e += block(c2, *TC, "Decision rule", [f"partial r {r('partialr')}", f"TOST, Δ = 0.40 {r('tost')}",
+                                          "OLS for H3", f"A0-5 coherence {r('a05')}", "(outcome-dependent)"], "proc")
+    e += block(c2, *TC, "Decision rule", [f"t-derived r {r('partialr')}", f"TOST, Δ = 0.40 {r('tost')}",
                                          f"BH q-values {r('bh')}", f"class {r('class')}"], "decide")
     e += block(c1, *TC, "Reported result", ["supported", "equivalent", "inconclusive"], "out")
     e += block(c0, *TC, "Exploratory", ["post hoc, labelled:", f"batch decomposition {r('within')}"], "sink", dashed=True)
@@ -112,6 +113,8 @@ def build(q):
     e.append(label(c3 + 68, TA[1] + 21, "fail", size=16))
     e.append(path([(c3 + 160, TC[0]), (c3 + 160, TB[1] + 2)], dashed=True))
     e.append(label(c3 + 168, TC[0] - 6, "A0-5 fail", size=16))
+    note = "* partial: proceeding was decided after the result, before clinical data"
+    e.append(label(W - 10, H - 6, note, anchor="end", size=14, style=' font-style="italic"'))
     # tier C flow, right to left
     for a, b in ((c3, c2), (c2, c1)):
         e.append(path([(a, yc), (b + CW + 2, yc)]))
