@@ -8,6 +8,15 @@ Progress record for the FOUNDIN-PD (PPMI Project 150) cell-to-clinic analysis. T
 
 ---
 
+## 2026-12-29 (local session): Deviations tables merged
+
+- One table, `tab:deviations`, in paper/sections/deviations.tex, with "Registration 1" and "Registration II" blocks under a shared caption and header.
+- The scripts now write rows only: `scripts/paper_c2c1.py` writes `tables/tab_c2c1_deviations_rows.tex`, and `scripts/paper_c2c2.py` writes `tables/tab_c2c2_deviations_rows.tex`. The old `tab_c2c1_deviations.tex` and `tab_c2c2_deviations.tex` are removed. Row content is unchanged.
+- The rows are read with the TeX primitive `\@@input`, because LaTeX's `\input` breaks inside a tabular. Cross-references in Section V and in the Discussion now point to `tab:deviations`.
+- Build: 0 errors, 0 undefined, 0 overfull. Still 13 pages (page 13 is part-filled).
+
+---
+
 ## 2026-12-29 (local session): Reference URLs dropped
 
 - `CTLuse_url = {no}` added to the IEEEtranBSTCTL entry in paper/c2c_refs.bib, so "[Online]. Available: URL" no longer prints. The url fields stay in the bib.

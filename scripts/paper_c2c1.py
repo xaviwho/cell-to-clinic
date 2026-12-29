@@ -12,7 +12,7 @@ Step 2, default (no argument): writes the paper pieces from results/ only:
   paper/generated/c2c1_numbers.tex   \\newcommand macros (prefix \\ccone)
   paper/tables/tab_gates.tex         every gate of both registrations: rule, value, verdict
   paper/tables/tab_c2c1_tests.tex    the 10 registration-1 confirmatory tests
-  paper/tables/tab_c2c1_deviations.tex  registration-1 deviations, pre-filing decisions, exploratory additions
+  paper/tables/tab_c2c1_deviations_rows.tex  registration-1 deviations, pre-filing decisions, exploratory additions
 """
 import collections, json, sys
 from pathlib import Path
@@ -206,12 +206,8 @@ def deviations_table(r1):
          "Labelled exploratory and tagged before running; \\texttt{v0.2.0} superseded after an ID-mapping fix. "
          "Not reported here; logged in the repository."),
     ]
-    out = [HEADER, "\\begin{table*}[t]\n\\centering\n\\caption{Deviations from the Cell-to-Clinic~1 registration "
-                   "(osf.io/s6w9c), decisions made before filing, and exploratory additions.}\n",
-           "\\label{tab:c2c1_deviations}\n\\footnotesize\n\\begin{tabular}{p{2.4cm}p{4.0cm}p{4.6cm}p{5.2cm}}\n\\toprule\n",
-           "Item & Registered & Done & Reason / note \\\\\n\\midrule\n"]
+    out = [HEADER, "% Rows only; the table is assembled in paper/sections/deviations.tex.\n"]
     out += [" & ".join(r) + " \\\\\n" for r in rows]
-    out.append("\\bottomrule\n\\end{tabular}\n\\end{table*}\n")
     return "".join(out)
 
 
@@ -224,8 +220,8 @@ def main():
     (PAPER / "generated" / "c2c1_numbers.tex").write_text(numbers(r1, pre, c2), encoding="utf-8")
     (PAPER / "tables" / "tab_gates.tex").write_text(gates_table(r1, pre, c2), encoding="utf-8")
     (PAPER / "tables" / "tab_c2c1_tests.tex").write_text(tests_table(r1), encoding="utf-8")
-    (PAPER / "tables" / "tab_c2c1_deviations.tex").write_text(deviations_table(r1), encoding="utf-8")
-    print("written generated/c2c1_numbers.tex, tables/tab_gates.tex, tables/tab_c2c1_tests.tex, tables/tab_c2c1_deviations.tex")
+    (PAPER / "tables" / "tab_c2c1_deviations_rows.tex").write_text(deviations_table(r1), encoding="utf-8")
+    print("written generated/c2c1_numbers.tex, tables/tab_gates.tex, tables/tab_c2c1_tests.tex, tables/tab_c2c1_deviations_rows.tex")
 
 
 if __name__ == "__main__":

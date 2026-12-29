@@ -1,6 +1,6 @@
 """Writes the Cell-to-Clinic II pieces of the paper from committed results/ (no hand-typed numbers):
   paper/generated/c2c2_numbers.tex     \\newcommand macros for every number quoted in the text
-  paper/tables/tab_c2c2_deviations.tex deviations from osf.io/4pzxa and post-hoc additions
+  paper/tables/tab_c2c2_deviations_rows.tex deviations from osf.io/4pzxa and post-hoc additions
   paper/sections/c2c2_geqtl_methods.tex methods paragraph for gate G-eQTL
 Inputs: results/c2c2_models_da.json, c2c2_g_eqtl.json, c2c2_jerber_leads.json, c2c2_eqtl_attrition.json,
 c2c2_explore_batch.json.
@@ -83,11 +83,8 @@ def deviations(g, L):
          "Batch check (\\texttt{explore-II-v0.1.0}); eQTL attrition counts; re-analyses of the committed estimates (\\texttt{posthoc-rev}).",
          "Labelled exploratory; specified and tagged before running."),
     ]
-    out = [HEADER, "\\begin{table*}[t]\n\\centering\n\\caption{Deviations from the Cell-to-Clinic~II registration (osf.io/4pzxa) and post-hoc additions.}\n",
-           "\\label{tab:c2c2_deviations}\n\\footnotesize\n\\begin{tabular}{p{2.4cm}p{4.0cm}p{4.6cm}p{5.2cm}}\n\\toprule\n",
-           "Item & Registered & Done & Reason / note \\\\\n\\midrule\n"]
+    out = [HEADER, "% Rows only; the table is assembled in paper/sections/deviations.tex.\n"]
     out += [" & ".join(r) + " \\\\\n" for r in rows]
-    out.append("\\bottomrule\n\\end{tabular}\n\\end{table*}\n")
     return "".join(out)
 
 
@@ -113,9 +110,9 @@ def main():
     m, g, L, a, b = (load(n) for n in ("models_da", "g_eqtl", "jerber_leads", "eqtl_attrition", "explore_batch"))
     (PAPER / "sections").mkdir(exist_ok=True)
     (PAPER / "generated" / "c2c2_numbers.tex").write_text(numbers(m, g, L, a, b), encoding="utf-8")
-    (PAPER / "tables" / "tab_c2c2_deviations.tex").write_text(deviations(g, L), encoding="utf-8")
+    (PAPER / "tables" / "tab_c2c2_deviations_rows.tex").write_text(deviations(g, L), encoding="utf-8")
     (PAPER / "sections" / "c2c2_geqtl_methods.tex").write_text(METHODS, encoding="utf-8")
-    print("written: generated/c2c2_numbers.tex, tables/tab_c2c2_deviations.tex, sections/c2c2_geqtl_methods.tex")
+    print("written: generated/c2c2_numbers.tex, tables/tab_c2c2_deviations_rows.tex, sections/c2c2_geqtl_methods.tex")
 
 
 if __name__ == "__main__":
