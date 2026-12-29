@@ -5,8 +5,9 @@
 Tables~\ref{tab:c2c1_deviations} and~\ref{tab:c2c2_deviations} list every departure from the two
 registrations, the decisions made before filing that a reader could not infer from the registered
 text, and every analysis that was not registered. Each step ran from a git tag created before it saw
-the relevant data, and versions that failed are listed rather than replaced. No registered
-hypothesis, model, threshold or decision rule was changed after clinical data had been accessed.
+the relevant data, and versions that failed are listed rather than replaced. No registered hypothesis, model, threshold or decision rule was changed after clinical data had
+been accessed. The coherence gate, applied as registered, uses the linkage outcome; we report it as
+outcome-dependent selection (Section~\ref{sec:res_posthoc}).
 
 \emph{Registration~1.} The registration was filed after some of the cellular data had been
 examined, and it says so. The most consequential decision concerns the positive control A0-4. Its
@@ -14,7 +15,9 @@ first version, which used our own TH$^+$ fraction as the outcome, failed (CV AUC
 second, an exact replication of the published classifier, gave a partial result (\cconeAuc). That a
 partial result allows linkage, with the shortfall reported as a limitation, was decided after the
 second version and before any clinical data were accessed; both versions are reported here and in
-Section~\ref{sec:res_pipeline}. The pipeline was therefore not validated to the published standard. The
+Section~\ref{sec:res_pipeline}. This was an amended gate decision: the registered rule stopped linkage only on a fail and did not
+define what a partial result allows, so registration~1 did not apply a fully prespecified gate
+sequence, and the pipeline was not validated to the published standard. The
 power figures in the registration were computed analytically and overstated power; a simulation,
 added after filing but before any clinical result, gave lower values, and both are
 reported in the repository. A few implementation details not fixed by the

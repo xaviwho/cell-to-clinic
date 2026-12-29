@@ -55,7 +55,8 @@ features of the donor \cite{drouinouellet2022agerelated}. A phenotype that is no
 a line cannot track differences between donors, and with a few dozen donors a flexible analysis can
 produce an association by chance. We therefore treat linkage as the last step of a sequence of
 \emph{gates}: tests of pipeline reproduction, technical stability, cell sufficiency, a positive
-control and coherence, each with a threshold fixed before any clinical data are touched. Hypotheses,
+control and coherence, each with a threshold fixed in advance and, except for one coherence check, computed before any
+clinical data are touched. Hypotheses,
 models and decision rules were pre-registered \cite{nosek2018prereg}, and every test is classified by
 an equivalence rule \cite{lakens2017equivalence}, so that a null result can be reported as evidence
 against a large association rather than as a mere failure to reject.
@@ -69,11 +70,13 @@ of gates, linkage models and a registered decision rule (Section~\ref{sec:method
 $\pm 0.40$ and \cconeNinc{} were inconclusive.
 \item A refined DA-neuron label and a genetic positive control (G-eQTL) showing that published
 DA-neuron eQTLs replicate in the relabelled cells, used as gates for a second registration.
-\item A second registration on DA-neuron phenotypes, reported with all registered sensitivity
-analyses and deviations. Higher SNCA expression in DA neurons was associated with slower motor
-progression ($\hat\beta_3 = \cctwoBeta$ UPDRS~III points per year per SD, $p = \cctwoP$,
-$n = \cctwoN$ donors), but the estimate fell to $\cctwoBatchBeta$ ($p = \cctwoBatchP$) when
-differentiation batch was adjusted for.
+\item A second registration on DA-neuron phenotypes, specified after the first in the same donors,
+reported with all registered sensitivity analyses, deviations and post-hoc robustness checks. Higher
+SNCA expression in DA neurons was associated with slower motor progression
+($\hat\beta_3 = \cctwoBeta$ UPDRS~III points per year per SD, $p = \cctwoP$, $n = \cctwoN$ donors),
+but the estimate fell to $\cctwoBatchBeta$ ($p = \cctwoBatchP$) when differentiation batch was
+adjusted for, and it was not significant after correction across both registrations
+($q = \ccrevAllQ$).
 \end{itemize}
 
 
@@ -81,7 +84,7 @@ differentiation batch was adjusted for.
 The study tests association, not prediction. No model is built for use on new donors, and with
 \cctwoN{} donors only large correlations are detectable. The value of the results lies as much in
 the gates that phenotypes failed, and in the bounds placed on the associations that were tested, as
-in the single supported test.
+in the single test supported within its registration.
 
 The rest of the paper is organized as follows. Section~\ref{sec:related} reviews related work.
 Section~\ref{sec:methods} describes the data, the gates and the models, Section~\ref{sec:results}

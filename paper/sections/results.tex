@@ -11,8 +11,10 @@ A0-4, which predicted our own TH$^+$ fraction, failed (CV AUC \cconeAucv). An ex
 the published classifier (\ref{eq:enet}) on \cconeDayZeroGenes{} expressed genes reached a mean CV
 AUC of \cconeAuc{} (SD \cconeAucSD; permutation $p = \cconeAucP$; \cconeHigh{} high- and
 \cconeLow{} low-yield lines), against 0.85 reported in \cite{bressan2023foundin} and
-\cconeAucBatch{} for a batch-only model. This is the ``partial'' verdict (AUC between 0.65 and
-0.75 with $p < 0.05$). The analysis proceeded, with the shortfall reported as a limitation.
+\cconeAucBatch{} for a batch-only model. This is the ``partial'' verdict (AUC between 0.65 and 0.75 with $p < 0.05$). The registered rule
+stopped linkage only on a fail and did not say what a partial result allows; proceeding, with the
+shortfall reported as a limitation, was an amended gate decision made after this result was seen
+and before any clinical data were accessed (Section~\ref{sec:deviations}).
 
 \input{tables/tab_gates}
 
@@ -56,7 +58,10 @@ of the grid $[\cctwoGridMin, \cctwoGridMax]$. Agreement with the published DA fr
 than for the old rule ($r = \cctwoCalR$ vs.\ \cctwoCalRold), and kept rising as the rule broadened.
 This suggests that the published fractions partly reflect how many neurons a run makes rather
 than DA identity; we chose the new label for marker specificity, not for agreement. The median run had \cctwoDAcells{} DA
-neurons, and \cctwoDAlow{} runs fell below the G-cells threshold.
+neurons, and \cctwoDAlow{} runs fell below the G-cells threshold. Results for D1--D4 describe the
+cells that this procedure labels. Because the label is built from a DA marker module, marker
+enrichment is not independent evidence of DA identity, and no independent cell-identity reference
+was available.
 
 \emph{Stability.} FOUNDIN control-run ICCs and the across-batch ICCs from the independent dataset
 were \cctwoIccDone/\cctwoJerDone{} for D1, \cctwoIccDtwo/\cctwoJerDtwo{} for D2 (across-batch
@@ -83,10 +88,13 @@ DA-specific than the alternatives.
 \emph{Primary (H1-DA).} In these donors, higher SNCA expression in DA neurons was associated
 with slower motor progression: $\hat\beta_3 = \cctwoBeta$ UPDRS~III points per year per SD (SE \cctwoSE,
 $\nu = \cctwoDF$, $p = \cctwoP$), partial $r = \cctwoR$ (90\% CI \cctwoRlo{} to \cctwoRhi;
-$n = \cctwoN$ donors, \cctwoVisits{} visits). Under (\ref{eq:class}) the primary hypothesis is
-supported. Its CI excludes zero but does not exclude correlations near zero, and it overlaps the
-equivalence region (Fig.~\ref{fig:reg2}). The estimate is an in-sample association; it was not
-evaluated as a predictor on donors outside this sample.
+$n = \cctwoN$ donors, \cctwoVisits{} visits). Under (\ref{eq:class}) the primary hypothesis is supported within registration~II. Its CI excludes zero but does not exclude correlations near zero, and it overlaps the
+equivalence region (Fig.~\ref{fig:reg2}). The estimate is an in-sample association; it was not evaluated as a predictor on donors outside this sample.
+Donors were spread unevenly over \ccrevNbatch{} differentiation batches (\ccrevBatchMin{} to
+\ccrevBatchMax{} donors per batch). With batch dummies in place of the medium covariate, a registered
+sensitivity analysis, the estimate was \cctwoBatchBeta{} (SE \ccrevBatchSE, $p = \cctwoBatchP$;
+partial $r = \ccrevBatchR$, 90\% CI \ccrevBatchRlo{} to \ccrevBatchRhi), which would be classed
+\ccrevBatchClass.
 
 \emph{Secondary and H4.} No secondary test was supported. The largest was SNCA by SAA status
 ($r = \cctwoSaaR$, $p = \cctwoSaaP$, $q = \cctwoSaaQ$; inconclusive). Bulk OXPHOS (H4) was
@@ -126,4 +134,22 @@ association was $r = \cctwoRall$ overall and $r_W = \cctwoRwithin$ within batche
 The five batch means pointed the same way ($r_B = \cctwoRbetween$), so a partial between-batch
 contribution cannot be excluded. The registered medium covariate captured only
 \cctwoMediaShareD\% (D2) and \cctwoMediaShareS\% (slopes) of the between-batch variance, which is
-consistent with the change in the estimate when it was replaced by batch dummies.
+consistent with the change in the estimate when it was replaced by batch dummies. The within-batch
+correlation was not significant and $r_B$ rests on five points, so the decomposition does not show
+that within-batch donor variation supports the association.
+
+\subsection{Exploratory, Post Hoc: Robustness of the Classifications}\label{sec:res_posthoc}
+These re-analyses use only the committed estimates (code tagged before running) and were not
+registered (Table~\ref{tab:posthoc}). \emph{Outcome-dependent gate.} With the tests removed by A0-5
+restored, the registration-1 motor family ($m = \ccrevHoneM$) and the registration-II secondary
+family ($m = \ccrevSecM$) had \ccrevHoneSup{} and \ccrevSecSup{} supported tests, so the gate changed
+no supported/not-supported decision. \emph{Study-wide multiplicity.} Over all \ccrevAllM{}
+confirmatory tests of both registrations, the primary H1-DA had BH $q = \ccrevAllQ$ (Holm
+$p = \ccrevAllHolm$), and no test had $q < 0.05$; with the gate-removed tests added
+($m = \ccrevAllMplus$), $q = \ccrevAllQplus$. \emph{Equivalence.} At $\Delta = 0.30$ no test was
+equivalent; at 0.50, \ccrevEqOneFifty{} registration-1 and \ccrevEqTwoFifty{} registration-II tests
+were. With Bonferroni-adjusted TOST within each family at 0.40, \ccrevEqOneAdj{} registration-1 and
+\ccrevEqTwoAdj{} registration-II tests remained equivalent. The equivalence classes are therefore
+per test and depend on the margin.
+
+\input{tables/tab_posthoc}

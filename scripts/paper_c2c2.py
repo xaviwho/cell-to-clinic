@@ -80,7 +80,7 @@ def deviations(g, L):
          "phenotype choice used reliability values known at drafting.",
          "Disclosed in the registration. No DA-neuron phenotype was linked to any clinical, imaging or SAA variable before filing."),
         ("Post-hoc additions", "--",
-         "Batch check (\\texttt{explore-II-v0.1.0}); eQTL attrition counts.",
+         "Batch check (\\texttt{explore-II-v0.1.0}); eQTL attrition counts; re-analyses of the committed estimates (\\texttt{posthoc-rev}).",
          "Labelled exploratory; specified and tagged before running."),
     ]
     out = [HEADER, "\\begin{table*}[t]\n\\centering\n\\caption{Deviations from the Cell-to-Clinic~II registration (osf.io/4pzxa) and post-hoc additions.}\n",

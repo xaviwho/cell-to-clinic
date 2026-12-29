@@ -8,6 +8,32 @@ Progress record for the FOUNDIN-PD (PPMI Project 150) cell-to-clinic analysis. T
 
 ---
 
+## 2026-12-29 (local session): Review response, text fixes and **EXPLORATORY, POST HOC** aggregate re-analyses
+
+The user ran the HiTeX Review (mock J-BHI review, major revision, 7 major comments). This entry covers the text fixes and the analyses that need only committed aggregates. Items that need participant-level data (per-batch SNCA distributions and within-batch diagnostics; replicate-level control-run values; DA-label threshold sweep) are **on hold** pending the user's decision on the PPMI AI-tools appendix and the FOUNDIN-PD DUA.
+
+**Post-hoc script:** `scripts/posthoc_revision.py`. It reads committed `results/` only and writes `results/c2c_posthoc_revision.json`, `paper/generated/c2c_rev_numbers.tex` and `paper/tables/tab_posthoc.tex`. Tagged `posthoc-rev-v1.0.0` before running. `v1.0.1` (caption wording) and `v1.0.2` (table column width) are cosmetic and leave the numbers unchanged. The rebuilt 90% CIs of r match the stored ones (max diff 1e-16), and the recomputed classes match the registered ones.
+
+- **Gate-restored families (comment 2):** with the tests removed by A0-5 put back, R1 H1 (m = 3) and R2 secondary (m = 7) each have 0 supported tests.
+- **Study-wide (comment 3):** over all 18 confirmatory tests, the primary H1-DA has BH q = 0.36 and Holm p = 0.67, and no test has q < 0.05. With the gate-removed tests added (m = 21), q = 0.42.
+- **Equivalence (comment 7):** at Δ 0.30 / 0.40 / 0.50, equivalent counts are R1 0/6/10 and R2 0/4/6. With family-adjusted (Bonferroni) TOST at 0.40: R1 2, R2 1.
+- **Batch-adjusted primary (comment 1):** r = −0.26, 90% CI −0.52 to 0.08, which classes as inconclusive. 5 batches with 3 to 15 donors each (from the committed `c2c2_explore_batch.json`).
+
+**Text fixes:**
+- **Gates:** Methods no longer says all gates are computed without clinical outcomes; A0-5 is named as outcome-dependent selection.
+- **Registration II:** described as a prospectively specified analysis in an already-examined cohort, not an independent replication.
+- **Stability (comment 4):** the ICC is described as a limited technical proxy (four runs of one line, 3 df).
+- **DA label (comment 5):** claims narrowed to "cells this procedure labels"; marker enrichment is not independent validation.
+- **A0-4 (comment 6):** labelled an amended gate decision. The registered rule stopped linkage only on a fail and did not define what "partial" allows; the reviewer's "would have stopped linkage" is not quite right, and the text says exactly what happened.
+- **Equivalence (comment 7):** described as per test and margin-dependent; the ±0.40 margin is a convention.
+- **Batch (comment 1):** the batch-adjusted estimate is now central in the abstract, results, discussion and conclusion, and the SNCA result is called a candidate for replication.
+- **New Results subsection** IV-F "Exploratory, Post Hoc: Robustness of the Classifications", with Table `tab:posthoc`.
+- **Tables:** the registration-II deviations table lists the re-analyses.
+
+Build: 0 errors, 0 undefined, 0 overfull. Abstract 248 words. **14 pages** (page 14: 6 lines).
+
+---
+
 ## 2026-12-28 (local session): Section V (Deviations from the Registrations) written
 
 - New paper/sections/deviations.tex: intro paragraph (tags before data, failed versions listed, no registered hypothesis/model/threshold/rule changed after clinical data), one paragraph per registration, then both tables.

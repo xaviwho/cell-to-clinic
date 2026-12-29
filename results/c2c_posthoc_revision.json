@@ -1,0 +1,155 @@
+{
+ "label": "EXPLORATORY, POST HOC (review, 2026-12-29); aggregates only",
+ "ci_rebuild_max_abs_diff": 1.1102230246251565e-16,
+ "A_gate_restored": {
+  "R1 H1": {
+   "m": 3,
+   "tests": {
+    "R1 H1 P2": {
+     "p": 0.3301975934416336,
+     "q": 0.49529639016245036,
+     "class": "inconclusive"
+    },
+    "R1 H1 P3": {
+     "p": 0.06877188346147112,
+     "q": 0.20631565038441335,
+     "class": "inconclusive"
+    },
+    "R1 H1 P4": {
+     "p": 0.5115362292455337,
+     "q": 0.5115362292455337,
+     "class": "inconclusive"
+    }
+   },
+   "n_supported": 0
+  },
+  "R2 secondary": {
+   "m": 7,
+   "tests": {
+    "R2 H2_D2": {
+     "p": 0.14056829312764985,
+     "q": 0.49198902594677446,
+     "class": "inconclusive"
+    },
+    "R2 H3_SAA_D2": {
+     "p": 0.018881739133608137,
+     "q": 0.13217217393525696,
+     "class": "inconclusive"
+    },
+    "R2 H3_NSDISS_D2": {
+     "p": 0.8831155106629907,
+     "q": 0.8831155106629905,
+     "class": "equivalent"
+    },
+    "R2 H2_D4": {
+     "p": 0.7978753573894861,
+     "q": 0.8831155106629905,
+     "class": "equivalent"
+    },
+    "R2 H3_SAA_D4": {
+     "p": 0.468000352172303,
+     "q": 0.6552004930412243,
+     "class": "equivalent"
+    },
+    "R2 H3_NSDISS_D4": {
+     "p": 0.42092581902407655,
+     "q": 0.6552004930412243,
+     "class": "inconclusive"
+    },
+    "R2 H1_D4": {
+     "p": 0.3893692157996855,
+     "q": 0.6552004930412243,
+     "class": "inconclusive"
+    }
+   },
+   "n_supported": 0
+  }
+ },
+ "B_study_wide": {
+  "registered": {
+   "m": 18,
+   "primary_p": 0.039651299580876896,
+   "primary_bh_q": 0.35686169622789204,
+   "primary_holm_p": 0.6740720928749072,
+   "n_q_lt_05": 0,
+   "min_q": 0.33987130440494645
+  },
+  "with_gate_removed": {
+   "m": 21,
+   "primary_p": 0.039651299580876896,
+   "primary_bh_q": 0.4163386455992074,
+   "primary_holm_p": 0.793025991617538,
+   "n_q_lt_05": 0,
+   "min_q": 0.39651652180577085
+  }
+ },
+ "C_equivalence": {
+  "per_test": {
+   "R1": {
+    "0.30": {
+     "supported": 0,
+     "equivalent": 0,
+     "inconclusive": 10
+    },
+    "0.40": {
+     "supported": 0,
+     "equivalent": 6,
+     "inconclusive": 4
+    },
+    "0.50": {
+     "supported": 0,
+     "equivalent": 10,
+     "inconclusive": 0
+    }
+   },
+   "R2": {
+    "0.30": {
+     "supported": 1,
+     "equivalent": 0,
+     "inconclusive": 7
+    },
+    "0.40": {
+     "supported": 1,
+     "equivalent": 4,
+     "inconclusive": 3
+    },
+    "0.50": {
+     "supported": 1,
+     "equivalent": 6,
+     "inconclusive": 1
+    }
+   }
+  },
+  "family_adjusted_040": {
+   "R1": {
+    "supported": 0,
+    "equivalent": 2,
+    "inconclusive": 8
+   },
+   "R2": {
+    "supported": 1,
+    "equivalent": 1,
+    "inconclusive": 6
+   }
+  }
+ },
+ "D_batch": {
+  "estimate": -0.37032355553540186,
+  "se": 0.2819144495203388,
+  "df": 24.705509948113768,
+  "p": 0.20104878372311533,
+  "r": -0.25550929086072,
+  "ci90": [
+   -0.519574005905061,
+   0.07928376471046754
+  ],
+  "class_if_primary": "inconclusive",
+  "donors_per_batch": {
+   "1": 3,
+   "2": 10,
+   "3": 15,
+   "4": 13,
+   "5": 6
+  }
+ }
+}
