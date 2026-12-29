@@ -179,7 +179,7 @@ def main():
                      f"family-adj.\\ 0.40: {C['family_adjusted_040'][reg]['equivalent']}"))
     tab = [HEADER, "\\begin{table}[t]\n\\centering\n\\caption{Post-hoc re-analyses of the committed estimates "
                    "(not registered). R1, R2: registrations~1 and~II.}\n\\label{tab:posthoc}\n"
-                   "\\footnotesize\n\\begin{tabular}{p{3.1cm}p{5.0cm}}\n\\toprule\nAnalysis & Result \\\\\n\\midrule\n"]
+                   "\\footnotesize\n\\begin{tabular}{p{3.1cm}p{4.8cm}}\n\\toprule\nAnalysis & Result \\\\\n\\midrule\n"]
     tab += [f"{a} & {b} \\\\\n" for a, b in rows]
     tab.append("\\bottomrule\n\\end{tabular}\n\\end{table}\n")
     (PAPER / "tables" / "tab_posthoc.tex").write_text("".join(tab), encoding="utf-8")
