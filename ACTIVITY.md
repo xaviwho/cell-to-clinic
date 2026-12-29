@@ -8,6 +8,22 @@ Progress record for the FOUNDIN-PD (PPMI Project 150) cell-to-clinic analysis. T
 
 ---
 
+## 2026-12-29 (local session): `review3_batch_model.py` written for the USER to run (third mock review)
+
+The user decided to run the participant-level analyses in their own terminal; Claude reads only the aggregate output. Claude did **not** run this script on any real data. It was smoke-tested on synthetic data only (all steps ran; the donor-ID guard works).
+
+- **Script:** `scripts/review3_batch_model.py`, tagged `review3-v1.0.0`. It reuses the registered model code unchanged (`models.fit_long` design, `lmm_fit_fallback`, `satterthwaite`). It stops if its refit does not reproduce `fit_long` or the committed primary beta3.
+- **Analyses (all post hoc):**
+  1. per-batch donor counts and mean/SD of D2, per-donor UPDRS III slope, covariates, visits and follow-up span;
+  2. leave-one-batch-out beta3 (primary and S4);
+  3. model specification, fallback log, random-effect SDs, residual/BLUP shape, a quadratic-time check, donor influence;
+  4. covariate sensitivity (none; onset + duration; onset + duration + batch);
+  5. parametric null simulation (type-I error), coverage at the fitted beta3, and a donor-level bootstrap, for the primary and S4 models (500 replicates each; about 40 min).
+- **Output:** `data/derived/review3_batch_model.json` and `results/c2c2_review3.json` (aggregates only; nothing is written if any donor ID appears).
+- **Run with the same `--s1` and `--ppmi-dir` arguments as `explore_batch.py`.**
+
+---
+
 ## 2026-12-29 (local session): Second review response: text fixes and **EXPLORATORY, POST HOC** simulations (synthetic data)
 
 The second HiTeX mock review came back as major revision (one reviewer: reject). This entry covers the text fixes (step 1) and both simulations. The batch allocation/overlap tables still need participant-level data and stay **on hold**.
