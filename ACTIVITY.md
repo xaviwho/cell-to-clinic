@@ -8,6 +8,14 @@ Progress record for the FOUNDIN-PD (PPMI Project 150) cell-to-clinic analysis. T
 
 ---
 
+## 2026-12-29 (local session): review-3 export step (batch 1 merged into batch 2; user decision)
+
+- Batch 1 has only 3 donors, so its per-batch shares would reveal counts (e.g. sex, genetic status). **User decision:** pool batch 1 with batch 2 in everything published.
+- `scripts/review3_export.py` reads the local `data/derived/review3_batch_model.json` and writes the committed `results/c2c2_review3.json`. In `batch_structure`, batches 1 and 2 become one group "1-2" with exact pooling (n, combined mean, combined SD from within- and between-group sums of squares; shares weighted by donor count). It refuses to write if any group has fewer than 5 donors. Model estimates, including the leave-one-batch-out fits, are copied unchanged.
+- Tested on the 20-replicate trial output. The full 500-replicate run is in progress on the user's machine. **The results file is committed only after export of the full run.**
+
+---
+
 ## 2026-12-29 (local session): `review3_batch_model.py` written for the USER to run (third mock review)
 
 The user decided to run the participant-level analyses in their own terminal; Claude reads only the aggregate output. Claude did **not** run this script on any real data. It was smoke-tested on synthetic data only (all steps ran; the donor-ID guard works).
