@@ -8,6 +8,14 @@ Progress record for the FOUNDIN-PD (PPMI Project 150) cell-to-clinic analysis. T
 
 ---
 
+## 2026-12-29 (local session): Reference URLs dropped
+
+- `CTLuse_url = {no}` added to the IEEEtranBSTCTL entry in paper/c2c_refs.bib, so "[Online]. Available: URL" no longer prints. The url fields stay in the bib.
+- Checked: every cited entry still has a journal/DOI locator; the only url-only entry (wang2026cellmaster) is not cited.
+- Build: 0 errors, 0 undefined, 0 overfull. 14 → **13 pages** (page 13 is part-filled with references).
+
+---
+
 ## 2026-12-29 (local session): Review response, text fixes and **EXPLORATORY, POST HOC** aggregate re-analyses
 
 The user ran the HiTeX Review (mock J-BHI review, major revision, 7 major comments). This entry covers the text fixes and the analyses that need only committed aggregates. Items that need participant-level data (per-batch SNCA distributions and within-batch diagnostics; replicate-level control-run values; DA-label threshold sweep) are **on hold** pending the user's decision on the PPMI AI-tools appendix and the FOUNDIN-PD DUA.
