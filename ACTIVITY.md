@@ -8,6 +8,20 @@ Progress record for the FOUNDIN-PD (PPMI Project 150) cell-to-clinic analysis. T
 
 ---
 
+## 2026-12-29 (local session): review-3 results committed (full run by the user, exported with batches 1-2 pooled)
+
+**EXPLORATORY, POST HOC.** The user ran `scripts/review3_batch_model.py` at commit `ce88440`; the analysis code there is identical to tag `review3-v1.0.0`. It ran with 500 replicates, in 2,444 s. Claude ran only `review3_export.py` on the aggregate output; the public `results/c2c2_review3.json` has batch groups 1-2 (13), 3 (15), 4 (13) and 5 (6). The refit reproduces the registered primary beta3 (−0.566).
+
+- **Batch structure:** batch 5 is all genetic PD, with the highest SNCA (mean z +0.69), the slowest slopes (1.3 /y) and the longest duration at baseline (3.0 y). Batch 4 has the lowest SNCA (−0.62). Donor and batch characteristics are entangled.
+- **Leave-one-batch-out:** the primary model ranges from −0.30 (p 0.36; without batch 3) to −0.92 (p 0.008; without batch 4); the S4 model from −0.08 to −0.69 (never p < 0.05). The sign is negative in every fit.
+- **Covariates:** none −0.41 (p 0.08); onset + duration −0.38 (p 0.13); plus batch −0.36 (p 0.19). The registered −0.57 is the largest of these.
+- **Diagnostics:** converged, no fallback; residuals symmetric but heavy-tailed (excess kurtosis 2.8; 0.6% beyond |3|); random-effect estimates close to normal. Quadratic time terms are not significant (p 0.71, 0.49), but adding them moves beta3 to −0.35 (0.83 SE). Max single-donor influence is 0.69 SE (2 donors > 0.5, none > 1).
+- **Inference checks (500 reps):**
+  - Primary: type-I error 6.6% (MC SE 1.1%; KS p 0.036, mildly anticonservative); 95% CI coverage 95.4%; donor bootstrap SE 0.39 against model SE 0.26, percentile CI −1.49 to −0.03, same sign in 97.8%.
+  - S4: type-I error 4.0%; coverage 96.6%; bootstrap SE 0.39 against model SE 0.28, CI −1.22 to 0.28, same sign in 86%.
+
+---
+
 ## 2026-12-29 (local session): review-3 export step (batch 1 merged into batch 2; user decision)
 
 - Batch 1 has only 3 donors, so its per-batch shares would reveal counts (e.g. sex, genetic status). **User decision:** pool batch 1 with batch 2 in everything published.
