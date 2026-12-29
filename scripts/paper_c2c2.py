@@ -84,7 +84,7 @@ def deviations(g, L):
         (st("Post-hoc additions", "after the primary result"), "--",
          "Batch check (\\texttt{explore-II-v0.1.0}); eQTL attrition counts; re-analyses of the committed estimates "
          "(\\texttt{posthoc-rev}); batch and model checks (\\texttt{review3}); simulations (\\texttt{sim-gates}, "
-         "\\texttt{sim-workflow}); per-test estimates and TOST $p$.",
+         "\\texttt{sim-workflow}); per-test estimates and TOST $p$; further checks (\\texttt{review4}, Supplementary Material).",
          "Labelled exploratory; specified and tagged before running."),
     ]
     out = [HEADER, "% Rows only; the table is assembled in paper/sections/deviations.tex.\n"]

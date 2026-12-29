@@ -9,7 +9,7 @@ reproduced the published per-line TH$^+$ fractions almost exactly ($r = \cconeRe
 $n = \cconeReproN$ lines; A0-6 pass). The positive control was harder to meet. A first version of
 A0-4, which predicted our own TH$^+$ fraction, failed (CV AUC \cconeAucv). An exact replication of
 the published classifier (\ref{eq:enet}) on \cconeDayZeroGenes{} expressed genes reached a mean CV
-AUC of \cconeAuc{} (SD \cconeAucSD; permutation $p = \cconeAucP$; \cconeHigh{} high- and
+AUC of \cconeAuc{} (\ccrfAucStrat{} with stratified folds, Supplementary Table~S8; SD \cconeAucSD; permutation $p = \cconeAucP$; \cconeHigh{} high- and
 \cconeLow{} low-yield lines), against 0.85 reported in \cite{bressan2023foundin} and
 \cconeAucBatch{} for a batch-only model. This is the ``partial'' verdict (AUC between 0.65 and 0.75 with $p < 0.05$). The registered rule
 stopped linkage only on a fail and did not say what a partial result allows; proceeding, with the
@@ -131,8 +131,7 @@ The five batch means pointed the same way ($r_B = \cctwoRbetween$), so a partial
 contribution cannot be excluded. The registered medium covariate captured only
 \cctwoMediaShareD\% (D2) and \cctwoMediaShareS\% (slopes) of the between-batch variance, which is
 consistent with the change in the estimate when it was replaced by batch dummies. The within-batch
-correlation was not significant and $r_B$ rests on five points, so the decomposition does not show
-that within-batch donor variation supports the association.
+correlation was not significant and $r_B$ rests on five points, so the decomposition does not show that within-batch donor variation supports the association. Entered as separate terms of (\ref{eq:lmm}), the within-batch part of D2 gave $\hat\beta_3 = \ccrfWithin$ ($p = \ccrfWithinP$) and the batch mean of D2 \ccrfBetween{} ($p = \ccrfBetweenP$; five distinct values), and all \ccrfMediumN{} donors on medium E6 were in batches 4 and 5 (Supplementary Tables~S3--S4).
 
 \emph{Batch structure and influence.} With the two smallest batches pooled, so that no summary rests
 on fewer than five donors, the \ccrtNbatchGroups{} batch groups differed in donor characteristics
@@ -166,8 +165,7 @@ with none, \ccrtCovOd{} ($p = \ccrtCovOdP$) with age at onset and disease durati
 design, the test had a type-I error of \ccrtTypeOne\% (MC SE \ccrtTypeOneSE\%; \ccrtTypeOneB\% with
 batch dummies) and the 95\% CI covered the true value in \ccrtCover\%. A donor-level bootstrap,
 which does not assume normal residuals, gave a standard error of \ccrtBootSE{} against the model's
-\ccrtModelSE{} and a 95\% interval of \ccrtBootLo{} to \ccrtBootHi{} (\ccrtBootLoB{} to \ccrtBootHiB{}
-with batch dummies).
+\ccrtModelSE{} and a 95\% interval of \ccrtBootLo{} to \ccrtBootHi{} (\ccrtBootLoB{} to \ccrtBootHiB{} with batch dummies). Resampling within batches gave \ccrfBootLo{} to \ccrfBootHi{} (\ccrfBootLoB{} to \ccrfBootHiB{} with batch dummies). Stricter DA-label thresholds (up to $t = \ccrfThrMax$) gave \ccrfThrWeak{} to \ccrfThrStrong{} ($p \le \ccrfThrPmax$), the \ccrfAoneN{} donors meeting (\ref{eq:a01}) gave \ccrfAoneBeta{} ($p = \ccrfAoneP$; \ccrfAoneBetaB{} with batch dummies), and untreated visits alone (\ccrfUntrN{} donors) kept the sign ($r = \ccrfUntrR$, $p = \ccrfUntrP$). These checks, the cohort's baseline characteristics and the eQTL gate on common pairs are in the Supplementary Material, in the repository (paper/supplement.pdf).
 
 \input{tables/tab_robust}
 

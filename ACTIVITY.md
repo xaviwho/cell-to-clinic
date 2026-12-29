@@ -8,6 +8,31 @@ Progress record for the FOUNDIN-PD (PPMI Project 150) cell-to-clinic analysis. T
 
 ---
 
+## 2026-12-29 (local session): review 4, part B results into the paper and a Supplementary Material
+
+**EXPLORATORY, POST HOC.** The user ran `review4_cell.py` (steps thresholds, eqtl, a04) and `review4_clinical.py` in their own terminal at tag `review4-v1.0.0` (commit 6d987f0). Claude read only the two aggregate results files. All reproduction checks passed: primary β̂3 −0.566, D2 at t* (max difference 3×10⁻⁷), A0-4 AUC 0.720, D2 ICC 0.83.
+
+- **Public copy:** `scripts/paper_review4.py` replaces every donor count of 1–4 in `results/c2c_review4_clinical.json` with "<5" (5 values). It also withholds the 4 sex and genetic-PD SMDs of batch groups whose count is suppressed. The unsuppressed copy stays local in `data/derived/review4/`.
+- **Supplementary Material:** new `paper/supplement.tex`, built as `paper/supplement.pdf` (4 pages, 8 tables, all generated). It is hosted in the repository and not submitted as IEEE supplementary files, which count toward the 14-page limit. Contents:
+  - S1 cohort, visits and baseline;
+  - S2 OFF-state composition;
+  - S3 batch groups;
+  - S4 within/between-batch terms, the A0-1 donors and untreated-only refits;
+  - S5 batch-stratified bootstrap;
+  - S6 DA-label threshold sweep;
+  - S7 G-eQTL on the 24 common pairs;
+  - S8 A0-4 CV details;
+  - S9 NSD-ISS and SBR (uninformative).
+- **Main text, a few sentences only:**
+  - Results IV-A: stratified-fold AUC 0.71.
+  - Results IV-E: separate within- and between-batch terms give within −0.33 (p 0.19) and batch mean −0.86 (p 0.019, five values); all 19 medium-E6 donors are in batches 4–5.
+  - Results IV-F: within-batch bootstrap −1.39 to −0.01; thresholds up to t = 0.20 give −0.62 to −0.78; the 44 A0-1 donors give −0.58 (−0.38 with batch dummies); untreated visits alone give r −0.46, p 0.18; a pointer to the supplement.
+  - Discussion: the batch mean carries the larger estimate and also rests on five values.
+  - Deviations: the analysis history and the post-hoc row list the review-4 checks.
+- **Build:** 0 errors, 0 undefined, 0 overfull, **14 pages** (page 14: 48 lines). This includes the user's `\scalebox` on the deviations table. The abstract is unchanged.
+
+---
+
 ## 2026-12-29 (local session): review 4, part B scripts written (for the user to run; tag review4-v1.0.0)
 
 **EXPLORATORY, POST HOC.** Claude wrote these scripts but did not run them on any real data, because of the PPMI AI-tools policy. The user runs them, and Claude reads only the aggregate output in `results/`.

@@ -1,0 +1,149 @@
+% Supplementary Material for the J-BHI paper. Hosted in the repository (not submitted as IEEE
+% supplementary files, which count toward the page limit). Every number is a macro from
+% generated/c2c_rfour_numbers.tex or a table from supplement/, written by scripts/paper_review4.py
+% from results/c2c_review4_cell.json and results/c2c_review4_clinical.json. Do not type results by hand.
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\thetable}{S\arabic{table}}
+\captionsetup{font=small,labelfont=bf}
+\input{generated/c2c_rfour_numbers}
+
+\title{Cell-to-Clinic: Gated Linkage of iPSC Neuron Phenotypes to Parkinson's Progression\\[4pt]
+\large Supplementary Material: further exploratory, post-hoc checks}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Status.} Everything here is \emph{exploratory and post hoc}. None of it was
+registered; it was specified after the primary result was known, in response to review, and run
+from code frozen at tag \texttt{review4-v1.0.0} before it touched any data. The clinical scripts
+were run by the first author on a local machine; only aggregate results left it. Before any output
+was written, each script reproduced the committed values (primary $\hat\beta_3$; D2 at the
+calibrated threshold; the A0-4 AUC; D2's control-run ICC). Model fits use the five original
+differentiation batches; in every per-batch summary batches 1 and 2 are pooled, and any donor count
+below 5 is shown as $<$5. Rules and model terms are as defined in the main paper. Units: $\hat\beta_3$
+is in MDS-UPDRS~III points per year per SD of the phenotype; $r$ is the $t$-derived standardised
+effect size with its 90\% CI.
+
+\section*{S1. Cohort, visits and baseline characteristics}
+Table~\ref{tab:s1} describes the \ccrfDonors{} PD donors in the registration-II models and their
+\ccrfOffVisits{} OFF visits.
+
+\begin{table}[h]\centering\small
+\caption{Modelled cohort. IQR: interquartile range; LEDD: levodopa-equivalent daily dose; SAA:
+$\alpha$-synuclein seed amplification assay.}\label{tab:s1}
+\input{supplement/tab_s1_cohort}
+\end{table}
+
+\section*{S2. OFF-state composition}
+The registered OFF definition takes both visits of untreated donors and visits of treated donors
+examined in the practically defined OFF state. Untreated visits were \ccrfUntrShare\% of all OFF
+visits and dominated the first two years from diagnosis (Table~\ref{tab:s2}). Refitting the primary
+model on untreated visits only (\ccrfUntrN{} donors, \ccrfUntrVisits{} visits) kept the sign,
+$r = \ccrfUntrR$, but with $\nu = \ccrfUntrDF$ and $p = \ccrfUntrP$ it cannot decide
+(Table~\ref{tab:s4}). The larger $\hat\beta_3$ in that fit reflects the shorter, earlier follow-up
+of untreated visits and is not comparable in size with the primary estimate.
+
+\begin{table}[h]\centering\small
+\caption{OFF visits by treatment at the examination and years from diagnosis.}\label{tab:s2}
+\input{supplement/tab_s2_offstate}
+\end{table}
+
+\section*{S3. Batch groups}
+Table~\ref{tab:s3} compares each batch group with the other groups. All \ccrfMediumN{} donors
+differentiated in medium E6 were in batches 4 and 5, so the registered medium covariate is itself
+a function of batch.
+
+\begin{table}[h]\centering\small
+\caption{Batch groups (batches 1 and 2 pooled). Gen., Fem., E6: donors with genetic PD, female
+donors, donors differentiated in medium E6. D2 and the covariate columns: standardised mean
+difference of the group against the other groups. In 90\%: share of the group's donors whose D2 lies
+inside the central 90\% of the other groups' D2. Sex and genetic-PD differences are withheld (--)
+where the count is below 5, since they would reveal it. Last row: $R^2$ of the five batches.}
+\label{tab:s3}
+\input{supplement/tab_s3_batch}
+\end{table}
+
+\section*{S4. Within- and between-batch terms and other re-estimates}
+Model (a) replaces D2 by D2 centred within its batch, with the registered covariates; (b) adds batch
+dummies; (c) enters the within-batch part and the batch mean of D2 as separate terms, each with its
+interaction with time and each scaled to unit SD. (b) is a reparametrisation of the batch-dummy
+model S4 and has the same $t$, $p$ and $r$. In (c) the within-batch part gave
+$\hat\beta_3 = \ccrfWithin$ ($p = \ccrfWithinP$) and the between-batch part \ccrfBetween{}
+($p = \ccrfBetweenP$); the batch-mean term takes only five distinct values. On the
+\ccrfAoneN{} donors who met the clinical rule A0-1 ($\ge 3$ OFF visits over $\ge 2$ years) the primary estimate was
+\ccrfAoneBeta{} ($p = \ccrfAoneP$) and \ccrfAoneBetaB{} ($p = \ccrfAonePB$) with batch dummies.
+
+\begin{table}[h]\centering\small
+\caption{Re-estimates of the primary model. Rows (a)--(c) are described in Section~S4.}\label{tab:s4}
+\input{supplement/tab_s4_refits}
+\end{table}
+
+\section*{S5. Donor bootstrap within batches}
+Donors were resampled within each original batch, so every replicate keeps the batch sizes of the
+design (\ccrfBootReps{} replicates; Table~\ref{tab:s5}). The interval is wider than the model-based
+one but stays below zero for the primary model (\ccrfBootLo{} to \ccrfBootHi); with batch dummies it
+spans zero (\ccrfBootLoB{} to \ccrfBootHiB).
+
+\begin{table}[h]\centering\small
+\caption{Batch-stratified donor bootstrap of $\hat\beta_3$.}\label{tab:s5}
+\input{supplement/tab_s5_boot}
+\end{table}
+
+\section*{S6. DA-label threshold}
+The calibration of the DA label chose the lowest grid value $t^\star$. Table~\ref{tab:s6} repeats
+D2 at stricter thresholds. Columns 2--6 use FOUNDIN data only: median DA neurons per run, runs below
+the G-cells threshold, D2's control-run ICC, the number of control runs that remain, and the
+correlation of D2 with D2 at $t^\star$ over donor lines (at least \ccrfThrCorrMin). ICC intervals are
+not shown: with two or three control runs left they are uninformative. The primary model was refitted
+with D2 at each $t$, on the same donors and with G-cells applied at that $t$. The estimate did not
+weaken as the label became stricter (\ccrfThrWeak{} to \ccrfThrStrong{} on the same donors,
+$p \le \ccrfThrPmax$; with G-cells at $t = \ccrfThrMax$ only \ccrfThrGcNmin{} donors remain,
+$p = \ccrfThrGcPmax$). These refits share the batch structure of Section~S3 and were not repeated
+with batch dummies.
+
+\begin{table}[h]\centering\small
+\caption{D2 and the primary estimate across DA-score thresholds $t$. Same: the \ccrfDonors{}
+modelled donors; G-cells: donors whose runs pass G-cells at $t$ ($n$).}\label{tab:s6}
+\input{supplement/tab_s6_thresholds}
+\end{table}
+
+\section*{S7. Genetic positive control on common pairs}
+G-eQTL was tested on different numbers of testable pairs for the three pseudobulks. Restricted to the
+\ccrfEqtlCommon{} pairs testable in all three, every label passed (Table~\ref{tab:s7}). As in the main
+text, this shows genetic regulation in each pseudobulk, not that one label is more DA-specific.
+
+\begin{table}[h]\centering\small
+\caption{G-eQTL on the pairs testable in all three pseudobulks. Effect $r$: correlation of the
+FOUNDIN effect sizes with the reference effect sizes.}\label{tab:s7}
+\input{supplement/tab_s7_eqtl}
+\end{table}
+
+\section*{S8. A0-4 cross-validation}
+The registered scheme used unstratified folds, as \texttt{cv.glmnet} does. Test folds without a low-yield
+line are skipped, as the registered scheme prescribes (\ccrfFoldsSkipped{} of \ccrfFoldsTotal; Table~\ref{tab:s8}).
+Each permuted AUC comes from one CV repeat, the observed AUC from the mean of 100. Stratified folds gave a mean
+AUC of \ccrfAucStrat{} against \ccrfAucReg{} (Table~\ref{tab:s8}). In \ccrfPermN{} permutations the
+null had mean \ccrfPermMean{} and 95th percentile \ccrfPermNinetyfive; the largest permuted AUC
+(\ccrfPermMax) exceeded the observed one. The verdict ``partial'' is the same under both schemes.
+
+\begin{table}[h]\centering\small
+\caption{A0-4: cross-validated AUC over 100 repeats of 5-fold CV ($\alpha = 0.5$, fixed $\lambda$).}
+\label{tab:s8}
+\input{supplement/tab_s8_a04}
+\end{table}
+
+\section*{S9. Analyses that added nothing}
+\emph{NSD-ISS.} Dichotomised at the median stage, only \ccrfNsdAbove{} of \ccrfNsdN{} staged donors
+lay above it, so this test of H3 on D2 ($r = \ccrfNsdR$, $p = \ccrfNsdP$) is uninformative.
+\emph{SBR with repeat scans.} All \ccrfSbrOne{} donors with a DaT-SPECT scan had at least two
+(\ccrfSbrScans{} scans), so the $\ge 2$-scan analysis of H2 is identical to the registered one.
+
+\end{document}
