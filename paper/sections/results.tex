@@ -153,3 +153,26 @@ were. With Bonferroni-adjusted TOST within each family at 0.40, \ccrevEqOneAdj{}
 per test and depend on the margin.
 
 \input{tables/tab_posthoc}
+
+\subsection{Exploratory, Post Hoc: Simulations of the Stability Gate}\label{sec:res_sim}
+To see what the stability gate can and cannot do under this sampling design, we simulated
+synthetic data (\ccsimReps{} and \ccsimRepsB{} replicates; code tagged before running;
+Table~\ref{tab:sim}). The linkage part uses donor-level least squares of the clinical slope, with an
+assumed slope reliability of \ccsimLambda, as a simplification of (\ref{eq:lmm}). \emph{Interval.}
+When the control line's run variance was typical of all lines, the exact-$F$ interval
+(\ref{eq:icc_ci}) had \ccsimCovAssumed\% coverage; with heterogeneous run variance or with control
+runs sharing a batch, coverage fell to \ccsimCovHetMin\% and \ccsimCovBatchMin\%. \emph{Gate.} The
+gate is a weak filter: a phenotype with true ICC 0.3 passed in \ccsimPassThreeAssumed\% of studies
+(\ccsimPassThreeBatch\% when the control runs shared a batch), and one with ICC 0.7 in
+\ccsimPassSevenAssumed\%. \emph{Linkage.} The gate did not change the false-positive rate (at most
+\ccsimFpNoGate\% without and \ccsimFpGate\% with it when $\rho = 0$). Its effect is on the
+equivalence class. For an unstable phenotype (ICC 0.2) whose donor trait correlates 0.4 with
+progression, the measured phenotype was classed equivalent to zero in \ccsimEqLowNoGate\% of studies
+without the gate and \ccsimEqLowGate\% with it, because \ccsimNtLow\% were not tested; for a stable
+phenotype (ICC 0.8) the gate cost little power (\ccsimSupHighNoGate\% vs.\ \ccsimSupHighGate\%
+supported). With four control runs the gate therefore reduces, but does not prevent, false claims of
+equivalence. A stricter rule would not have helped here: none of the \ccsimNgating{} gating
+phenotypes of either registration had a lower 95\% bound $\ge 0.5$ (\ccsimNpassPoint{} passed on
+the point estimate).
+
+\input{tables/tab_sim}

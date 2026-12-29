@@ -8,6 +8,29 @@ Progress record for the FOUNDIN-PD (PPMI Project 150) cell-to-clinic analysis. T
 
 ---
 
+## 2026-12-29 (local session): Second review response: text fixes and **EXPLORATORY, POST HOC** simulations (synthetic data)
+
+The second HiTeX mock review came back as major revision (one reviewer: reject). This entry covers the text fixes (step 1) and both simulations. The batch allocation/overlap tables still need participant-level data and stay **on hold**.
+
+**Simulations:** `scripts/sim_gates.py`, synthetic data only, seed fixed. Tagged `sim-gates-v1.0.0` before running. It reads committed aggregates for one count only. Outputs: `results/c2c_sim_gates.json`, `paper/generated/c2c_sim_numbers.tex`, `paper/tables/tab_sim.tex`.
+- **A, ICC interval coverage** (79 lines measured once, 4 control runs; 20,000 reps): 95% as assumed, 92% with heterogeneous run variance, 93% when control runs share a batch. P(pass at ICC_hat ≥ 0.5) is 45% at true ICC 0.3 (76% with shared batch) and 82% at true ICC 0.7. The gate is a weak filter.
+- **B, what the gate does to linkage** (n = 47, assumed slope reliability 0.6, donor-level OLS, 5,000 reps): the false-positive rate is unchanged (≤ 5% either way). False "equivalent" claims for an unstable phenotype (ICC 0.2, ρ 0.4) drop from 62% to 25%, because 60% are not tested. For a stable phenotype (ICC 0.8) the power cost is small: 47% vs 44% supported.
+- **C:** 0 of 8 gating phenotypes (both registrations) have a 95% lower bound ≥ 0.5; 5 pass on the point estimate.
+
+**Text fixes:**
+- **Contribution (comment 2):** recast as a pre-registered, gated design built from established components. Zimmerman et al. 2021 (Nat. Commun. 12:738, doi 10.1038/s41467-021-21038-1, from Crossref) is cited in the Introduction and in Related Work (donor-level inference). The study is described as empirical and hypothesis-generating.
+- **Comment 1:** "no association survives correction across both registrations" is stated in the abstract, introduction, discussion and conclusion.
+- **Comment 3:** Section V has an "Analysis history" paragraph labelling each step P / A / H, and says that a strict reading of A0-4 would have stopped the study.
+- **Comment 4:** Methods gives the variance-component derivation of the F interval, states its assumptions, and says that the gate uses the point estimate.
+- **Comment 5:** "refined" label → "marker-module DA-neuron label".
+- **Comment 6:** Methods says no phenotype entered a family by passing A0-5 (P3, P4 and D4 all failed), so no reported estimate is conditional on passing it, and the removed pathway results are exploratory.
+- **Minor points:** the 47-donor linked sample and the fact that A0-1 excluded no donor are stated; the t-to-r mapping is called approximate for the LMM, and "16% of variance" is removed.
+- **New Results subsection** IV-G with Table `tab:sim`.
+
+Build: 0 errors, 0 undefined, 0 overfull. Abstract 246 words. **14 pages = the J-BHI regular-paper limit** (page 14 part-filled). No room left for growth in revision.
+
+---
+
 ## 2026-12-29 (local session): Deviations tables merged
 
 - One table, `tab:deviations`, in paper/sections/deviations.tex, with "Registration 1" and "Registration II" blocks under a shared caption and header.

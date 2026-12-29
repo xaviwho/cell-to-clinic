@@ -41,7 +41,10 @@ but not undifferentiated, cells of a partly dopaminergic neuronal line \cite{pie
 single-nucleus eQTL mapping in human brain assigns many PD risk genes to glia as well as neurons
 \cite{lin2026single-cell}. We use the replication of published DA-neuron eQTL as a positive control
 (G-eQTL): it shows that genetic regulation is measurable in our cells, not that a phenotype is
-relevant to disease.
+relevant to disease. Cells from one donor are not independent observations, so donor-level questions
+need donor-level inference, either by aggregating cells to a per-donor pseudobulk or by modelling
+donors as random effects \cite{zimmerman2021practical}. We use per-donor pseudobulk phenotypes, and
+the clinical models treat the donor, not the cell, as the unit.
 
 \subsection{Linking Cellular Phenotypes to the Donor}
 The closest prior work relates a phenotype measured in a donor's cells to that donor's clinical

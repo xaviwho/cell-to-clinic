@@ -63,13 +63,18 @@ against a large association rather than as a mere failure to reject.
 
 The contributions of this paper are as follows.
 \begin{itemize}
-\item A gated framework for linking cellular phenotypes to clinical outcomes, formulated as a system
-of gates, linkage models and a registered decision rule (Section~\ref{sec:methods}, Fig.~\ref{fig:gates}).
+\item A pre-registered, gated design for linking iPSC phenotypes to donors' clinical course
+(Section~\ref{sec:methods}, Fig.~\ref{fig:gates}). Its components are established: donor-level
+pseudobulk analysis \cite{zimmerman2021practical}, reliability and positive-control checks, mixed
+models and equivalence tests. What the design adds is their arrangement into gates whose thresholds
+and consequences are registered, with every failure reported. Simulations on synthetic data show
+what the stability gate does and does not achieve.
 \item A first registration on all-cell phenotypes of the FOUNDIN-PD lines: none of
 \cconeNtests{} confirmatory tests was supported; \cconeNeq{} were equivalent to zero within
 $\pm 0.40$ and \cconeNinc{} were inconclusive.
-\item A refined DA-neuron label and a genetic positive control (G-eQTL) showing that published
-DA-neuron eQTLs replicate in the relabelled cells, used as gates for a second registration.
+\item A marker-module DA-neuron label and a genetic positive control (G-eQTL) showing that
+published DA-neuron eQTLs replicate in the labelled cells (and in the alternatives), used as gates
+for a second registration.
 \item A second registration on DA-neuron phenotypes, specified after the first in the same donors,
 reported with all registered sensitivity analyses, deviations and post-hoc robustness checks. Higher
 SNCA expression in DA neurons was associated with slower motor progression
@@ -78,6 +83,8 @@ but the estimate fell to $\cctwoBatchBeta$ ($p = \cctwoBatchP$) when differentia
 adjusted for, and it was not significant after correction across both registrations
 ($q = \ccrevAllQ$).
 \end{itemize}
+The study is therefore empirical and hypothesis-generating: no association survives correction
+across both registrations.
 
 
 

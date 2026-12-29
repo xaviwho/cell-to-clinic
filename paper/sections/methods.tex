@@ -55,7 +55,10 @@ OFF if the donor was untreated or the exam was recorded in the OFF state, and re
 date are averaged. Secondary outcomes are the mean left/right putamen specific binding ratio (SBR)
 from DaTscan, CSF $\alpha$-synuclein seed amplification (SAA) status (earliest valid assay)
 \cite{siderowf2023saa}, and the neuronal $\alpha$-synuclein disease integrated stage (NSD-ISS;
-latest record, integer stage) \cite{simuni2024nsdiss}. Only aggregate results leave the
+latest record, integer stage) \cite{simuni2024nsdiss}. The linked sample is the \cctwoN{} donor
+lines from PPMI participants with a PD diagnosis; the other donor lines, from participants without
+PD, are used only for the cellular gates. The clinical rule A0-1 (\ref{eq:a01}) is a study-level
+check and excluded no donor: every model uses all PD donors with the relevant outcome. Only aggregate results leave the
 analysis machine.
 
 \subsection{\textbf{Single-Cell Processing and Cell Labels}}\label{sec:cells}
@@ -160,8 +163,13 @@ variance over the $n_w = 4$ control runs, the intraclass correlation and its 95\
 where $F_q$ is the $q$ quantile of $F(n_d - 1,\, n_w - 1)$, since
 $(1-\mathrm{ICC})\,S_d^2/S_w^2 \sim F(n_d-1, n_w-1)$. A phenotype passes at $\widehat{\mathrm{ICC}} \ge 0.5$ \cite{koo2016guideline}. Because $S_w^2$ comes
 from four runs of a single line, $\widehat{\mathrm{ICC}}$ is a limited technical proxy for
-repeatability: it assumes that this line's run-to-run variance is typical of all lines, and with
-$n_w - 1 = 3$ degrees of freedom its CI is wide. Because the control runs may share
+repeatability: it assumes that this line's run-to-run variance is typical of all lines, and with $n_w - 1 = 3$ degrees of freedom its CI is wide. Each donor line contributes one value,
+so with normal line and run effects $\mathrm{E}[S_d^2] = \sigma_b^2 + \sigma_w^2$ and
+$\mathrm{E}[S_w^2] = \sigma_w^2$; the two samples are independent, which gives the $F$ ratio above
+and $\mathrm{ICC} = \sigma_b^2/(\sigma_b^2 + \sigma_w^2)$. The interval is exact only if the control
+line's run variance equals the average over lines and its runs are independent; coverage when this
+fails is checked in Section~\ref{sec:res_sim}. The gate uses the point estimate, so the interval does
+not affect gate decisions. Because the control runs may share
 batch effects, registration~II also requires an across-batch ICC $\ge 0.40$ for the same phenotype
 in an independent dataset of 199 lines differentiated in many batches \cite{jerber2021population-scale}.
 
@@ -263,8 +271,10 @@ E = \mathbb{1}\!\left[-\Delta < r_{\mathrm{lo}}\ \wedge\ r_{\mathrm{hi}} < \Delt
 \label{eq:tost}
 \end{equation}
 which is the two one-sided tests (TOST) procedure at $\alpha = 0.05$ \cite{lakens2017equivalence}.
-Equivalence is assessed per test, without adjustment within a family. The margin $\Delta = 0.40$ is a
-convention for a large correlation (16\% of variance), not a clinically derived threshold; classes at
+Equivalence is assessed per test, without adjustment within a family. The mapping (\ref{eq:partialr}) is exact for least squares and approximate for the mixed model with
+Satterthwaite $\nu$, so $r$ is read as a standardised effect size, not as a share of explained
+variance. The margin $\Delta = 0.40$ is a convention for a large correlation, not a clinically
+derived threshold; classes at
 other margins and with family adjustment are given in Section~\ref{sec:res_posthoc}.
 Within a family of $m$ tests, $p$-values are converted to BH $q$-values \cite{benjamini1995fdr},
 \begin{equation}
@@ -291,8 +301,11 @@ and every test receives one of three classes (for single tests, $q$ is replaced 
 \end{equation}
 Because the refit uses the linkage outcome, A0-5 selects phenotypes on the same data as the test:
 it is outcome-dependent, and the families it shrinks are re-examined with the removed tests restored
-(Section~\ref{sec:res_posthoc}). Single-gene phenotypes, including both SNCA tests, are not subject
-to it.
+(Section~\ref{sec:res_posthoc}). Single-gene phenotypes, including both SNCA tests, are not subject to it. No phenotype entered a
+family by passing A0-5: every pathway phenotype it checked failed (P3, P4 and D4). The gate therefore
+only removed tests, no reported estimate, interval or class is conditional on passing it, and the
+restored families are the full-family analysis. Results for the removed pathway phenotypes are
+exploratory.
 
 \subsection{Hypotheses}\label{sec:hypotheses}
 \emph{Registration~1} tests the all-cell phenotypes retained by A0-2 against four outcomes, each a

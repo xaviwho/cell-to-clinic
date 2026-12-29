@@ -1,0 +1,329 @@
+{
+ "label": "EXPLORATORY, POST HOC; synthetic data only",
+ "seed": 20261229,
+ "reps_A": 20000,
+ "reps_B": 5000,
+ "params": {
+  "n_lines": 79,
+  "n_control_runs": 4,
+  "n_donors": 47,
+  "slope_reliability": 0.6,
+  "delta": 0.4,
+  "tau": 0.5
+ },
+ "A_icc": {
+  "A1_assumed": {
+   "0.3": {
+    "coverage": 0.94935,
+    "mean_est": 0.2805872710671244,
+    "p_pass": 0.4512
+   },
+   "0.5": {
+    "coverage": 0.9458,
+    "mean_est": 0.48460916570657064,
+    "p_pass": 0.6013
+   },
+   "0.7": {
+    "coverage": 0.9499,
+    "mean_est": 0.6923759425844737,
+    "p_pass": 0.8204
+   },
+   "0.9": {
+    "coverage": 0.9523,
+    "mean_est": 0.8967132371055595,
+    "p_pass": 0.99705
+   }
+  },
+  "A2_heterogeneous": {
+   "0.3": {
+    "coverage": 0.9185,
+    "mean_est": 0.2859168718830443,
+    "p_pass": 0.5228
+   },
+   "0.5": {
+    "coverage": 0.9155,
+    "mean_est": 0.4840022882301363,
+    "p_pass": 0.64705
+   },
+   "0.7": {
+    "coverage": 0.92,
+    "mean_est": 0.6925024056470186,
+    "p_pass": 0.82445
+   },
+   "0.9": {
+    "coverage": 0.91615,
+    "mean_est": 0.8966693601422893,
+    "p_pass": 0.98665
+   }
+  },
+  "A3_shared_batch": {
+   "0.3": {
+    "coverage": 0.93095,
+    "mean_est": 0.6408222474716613,
+    "p_pass": 0.7598
+   },
+   "0.5": {
+    "coverage": 0.9312,
+    "mean_est": 0.7442755430833194,
+    "p_pass": 0.87935
+   },
+   "0.7": {
+    "coverage": 0.93255,
+    "mean_est": 0.8474855822214428,
+    "p_pass": 0.97845
+   },
+   "0.9": {
+    "coverage": 0.93195,
+    "mean_est": 0.9486686429193635,
+    "p_pass": 0.99995
+   }
+  }
+ },
+ "B_gate": {
+  "icc0.20_rho0.0": {
+   "icc": 0.2,
+   "rho": 0.0,
+   "observed_r": 0.0,
+   "no_gate": {
+    "supported": 0.0486,
+    "equivalent": 0.788,
+    "inconclusive": 0.1634
+   },
+   "gate": {
+    "not_tested": 0.5966,
+    "supported": 0.0186,
+    "equivalent": 0.3166,
+    "inconclusive": 0.0682
+   }
+  },
+  "icc0.20_rho0.2": {
+   "icc": 0.2,
+   "rho": 0.2,
+   "observed_r": 0.06928203230275509,
+   "no_gate": {
+    "supported": 0.0736,
+    "equivalent": 0.7322,
+    "inconclusive": 0.1942
+   },
+   "gate": {
+    "not_tested": 0.6022000000000001,
+    "supported": 0.0324,
+    "equivalent": 0.2902,
+    "inconclusive": 0.0752
+   }
+  },
+  "icc0.20_rho0.4": {
+   "icc": 0.2,
+   "rho": 0.4,
+   "observed_r": 0.13856406460551018,
+   "no_gate": {
+    "supported": 0.1512,
+    "equivalent": 0.616,
+    "inconclusive": 0.2328
+   },
+   "gate": {
+    "not_tested": 0.5973999999999999,
+    "supported": 0.0638,
+    "equivalent": 0.2468,
+    "inconclusive": 0.092
+   }
+  },
+  "icc0.35_rho0.0": {
+   "icc": 0.35,
+   "rho": 0.0,
+   "observed_r": 0.0,
+   "no_gate": {
+    "supported": 0.046,
+    "equivalent": 0.7808,
+    "inconclusive": 0.1732
+   },
+   "gate": {
+    "not_tested": 0.5104,
+    "supported": 0.023,
+    "equivalent": 0.3858,
+    "inconclusive": 0.0808
+   }
+  },
+  "icc0.35_rho0.2": {
+   "icc": 0.35,
+   "rho": 0.2,
+   "observed_r": 0.0916515138991168,
+   "no_gate": {
+    "supported": 0.0978,
+    "equivalent": 0.6858,
+    "inconclusive": 0.2164
+   },
+   "gate": {
+    "not_tested": 0.538,
+    "supported": 0.049,
+    "equivalent": 0.3198,
+    "inconclusive": 0.0932
+   }
+  },
+  "icc0.35_rho0.4": {
+   "icc": 0.35,
+   "rho": 0.4,
+   "observed_r": 0.1833030277982336,
+   "no_gate": {
+    "supported": 0.2362,
+    "equivalent": 0.497,
+    "inconclusive": 0.2668
+   },
+   "gate": {
+    "not_tested": 0.525,
+    "supported": 0.1136,
+    "equivalent": 0.2242,
+    "inconclusive": 0.1372
+   }
+  },
+  "icc0.50_rho0.0": {
+   "icc": 0.5,
+   "rho": 0.0,
+   "observed_r": 0.0,
+   "no_gate": {
+    "supported": 0.0514,
+    "equivalent": 0.7752,
+    "inconclusive": 0.1734
+   },
+   "gate": {
+    "not_tested": 0.3994,
+    "supported": 0.0322,
+    "equivalent": 0.4668,
+    "inconclusive": 0.1016
+   }
+  },
+  "icc0.50_rho0.2": {
+   "icc": 0.5,
+   "rho": 0.2,
+   "observed_r": 0.10954451150103323,
+   "no_gate": {
+    "supported": 0.1142,
+    "equivalent": 0.6634,
+    "inconclusive": 0.2224
+   },
+   "gate": {
+    "not_tested": 0.39959999999999996,
+    "supported": 0.072,
+    "equivalent": 0.395,
+    "inconclusive": 0.1334
+   }
+  },
+  "icc0.50_rho0.4": {
+   "icc": 0.5,
+   "rho": 0.4,
+   "observed_r": 0.21908902300206645,
+   "no_gate": {
+    "supported": 0.3114,
+    "equivalent": 0.3884,
+    "inconclusive": 0.3002
+   },
+   "gate": {
+    "not_tested": 0.3944,
+    "supported": 0.1906,
+    "equivalent": 0.2374,
+    "inconclusive": 0.1776
+   }
+  },
+  "icc0.65_rho0.0": {
+   "icc": 0.65,
+   "rho": 0.0,
+   "observed_r": 0.0,
+   "no_gate": {
+    "supported": 0.0456,
+    "equivalent": 0.7932,
+    "inconclusive": 0.1612
+   },
+   "gate": {
+    "not_tested": 0.24260000000000004,
+    "supported": 0.0342,
+    "equivalent": 0.6056,
+    "inconclusive": 0.1176
+   }
+  },
+  "icc0.65_rho0.2": {
+   "icc": 0.65,
+   "rho": 0.2,
+   "observed_r": 0.12489995996796797,
+   "no_gate": {
+    "supported": 0.1412,
+    "equivalent": 0.6228,
+    "inconclusive": 0.236
+   },
+   "gate": {
+    "not_tested": 0.244,
+    "supported": 0.109,
+    "equivalent": 0.4706,
+    "inconclusive": 0.1764
+   }
+  },
+  "icc0.65_rho0.4": {
+   "icc": 0.65,
+   "rho": 0.4,
+   "observed_r": 0.24979991993593595,
+   "no_gate": {
+    "supported": 0.397,
+    "equivalent": 0.3032,
+    "inconclusive": 0.2998
+   },
+   "gate": {
+    "not_tested": 0.24239999999999995,
+    "supported": 0.3014,
+    "equivalent": 0.2294,
+    "inconclusive": 0.2268
+   }
+  },
+  "icc0.80_rho0.0": {
+   "icc": 0.8,
+   "rho": 0.0,
+   "observed_r": 0.0,
+   "no_gate": {
+    "supported": 0.0476,
+    "equivalent": 0.788,
+    "inconclusive": 0.1644
+   },
+   "gate": {
+    "not_tested": 0.0696,
+    "supported": 0.045,
+    "equivalent": 0.7316,
+    "inconclusive": 0.1538
+   }
+  },
+  "icc0.80_rho0.2": {
+   "icc": 0.8,
+   "rho": 0.2,
+   "observed_r": 0.13856406460551018,
+   "no_gate": {
+    "supported": 0.1548,
+    "equivalent": 0.5984,
+    "inconclusive": 0.2468
+   },
+   "gate": {
+    "not_tested": 0.07240000000000002,
+    "supported": 0.1436,
+    "equivalent": 0.5588,
+    "inconclusive": 0.2252
+   }
+  },
+  "icc0.80_rho0.4": {
+   "icc": 0.8,
+   "rho": 0.4,
+   "observed_r": 0.27712812921102037,
+   "no_gate": {
+    "supported": 0.4686,
+    "equivalent": 0.2462,
+    "inconclusive": 0.2852
+   },
+   "gate": {
+    "not_tested": 0.06779999999999997,
+    "supported": 0.4386,
+    "equivalent": 0.2266,
+    "inconclusive": 0.267
+   }
+  }
+ },
+ "C_ci_rule": {
+  "n_gating": 8,
+  "n_pass_point": 5,
+  "n_pass_ci_lower": 0
+ }
+}
