@@ -337,5 +337,8 @@ otherwise the association lies mainly within batches if $|r_W| \ge 0.75\,|r|$ wi
 \subsection{Implementation}\label{sec:impl}
 All steps are implemented in Python with NumPy, SciPy, pandas and h5py; the REML fit,
 Satterthwaite degrees of freedom, elastic net and gene-set scoring were implemented from their
-definitions and checked against planted-effect synthetic data. Each step ran from a git tag
+definitions and checked against planted-effect synthetic data. On \ccparReps{} synthetic data sets
+of the linkage design, the REML fit matched statsmodels MixedLM (fixed effects within \ccparBeta{} SE,
+standard errors within \ccparSE\%, equal REML likelihood), and on a balanced design the Satterthwaite
+$\nu$ for $\beta_3$ was \ccparDfLo{}, against the exact \ccparDfExact{} (lmm-parity tag). Each step ran from a git tag
 created before it saw the relevant data, and failed versions are reported (Section~\ref{sec:deviations}).

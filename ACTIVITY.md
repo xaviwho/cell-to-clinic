@@ -32,6 +32,7 @@ All of this work uses committed aggregates (`results/`) or synthetic data only. 
   - H4 is described as a cross-assay check.
   - The abstract and conclusion qualify "thresholds fixed in advance" / "every analysis".
   - 95% CIs are given in outcome units for the primary (-1.10 to -0.03) and for S4 (-0.95 to 0.21).
+- **LMM parity** (`scripts/lmm_parity.py`, tag `lmm-parity-v1.0.0`; synthetic). On 20 data sets of the linkage design, `lmm.py` matched statsmodels MixedLM: fixed effects within 0.0003 SE, SEs within 0.4%, equal REML likelihood. On a balanced design the Satterthwaite df for beta3 was 39.000, against the exact 39. R/lme4 is not installed, so lmerTest itself was not compared. Output: `results/c2c_lmm_parity.json`; one sentence added to Methods (Implementation).
 - **Not done here (needs the user):** the ethics/consent statement; the user-run analyses (part B).
 - **Build:** 0 errors, 0 undefined, 0 overfull. Abstract 249 words. **14 pages.**
 
